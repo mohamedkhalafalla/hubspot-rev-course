@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس 5: الأنظمة والبيانات | Grow With Khalaf</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#00273C;--soft:#48606E;--blue:#00273C;--band:#00273C;--grey:#EFFCFD;--line:#D3E1E6;--hot:#FF660F;--good:#16ECED}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Cairo,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#D2FFFF}
+.kicker{font:600 14px Cairo,sans-serif;letter-spacing:.06em;color:#16ECED;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#00273C;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#00273C}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#16ECED;margin-bottom:4px}
+.deal .side p{margin:0;color:#D2FFFF;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Cairo,sans-serif;color:#D2FFFF}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Cairo,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:#D2FFFF;border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:#FDEEE5;border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Cairo,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Cairo,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Cairo,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Cairo,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#16ECED}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Cairo,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#00273C;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:#00273C;color:#fff;border:0}
+.matrix .g2{background:#0A3A55;color:#fff;border:0}
+.matrix .g3{background:#D2FFFF;border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px Cairo,sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Cairo,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Cairo,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px Cairo,sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:#D2FFFF;border-color:#16ECED}
+.q button.no{background:#FAD9C6;border-color:#FF660F}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Cairo,sans-serif;color:var(--blue)}
+.ext{background:#FAD9C6}
+section.ext.band{background:#FAD9C6}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Cairo,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+</style>
+<meta name="description" content="العملية الأول، بعدها البيانات، وفي الآخر الأدوات.">
+<meta property="og:type" content="article"><meta property="og:title" content="الدرس 5: الأنظمة والبيانات"><meta property="og:description" content="العملية الأول، بعدها البيانات، وفي الآخر الأدوات.">
+<meta property="og:url" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/lesson-5.html"><meta property="og:image" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C"><link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<div class="topbar"><div class="tin"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a><a class="pillb" href="./">كل الدروس</a></div></div>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">HubSpot Rev Course · الدرس 5</div>
+   <h1>إدارة الأنظمة: العملية الأول، بعدها البيانات، وفي الآخر الأدوات</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Systems Management for RevOps</p>
+   <p class="lead">إزاي توصل لبيانات تقدر تثق فيها وتاخد بيها قرارات، من غير ما تغرق في أدوات مش مربوطة ببعض.</p>
+   <div class="def"><b>Data governance</b> = إطار داخلي بيدير إتاحة البيانات وسهولة استخدامها وسلامتها وأمانها، وبيحط المعايير والسياسات اللي بتتحكم في الوصول ليها.</div>
+  </div>
+  <div class="deal" aria-label="ترتيب أولويات جودة البيانات">
+   <div class="side"><h4>1. Process definition</h4><p>بنعمل إيه، خطوة خطوة، وكلنا متفقين عليه؟</p></div>
+   <div class="side"><h4>2. Data governance</h4><p>البيانات اسمها إيه، ساكنة فين، ومين يقدر يغيّرها؟</p></div>
+   <div class="side"><h4>3. Tech stack management</h4><p>أنهي أدوات بتخدم الاتنين اللي فوق؟</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#process">١. العملية الأول</a><a href="#defs">التعريفات الموحدة</a><a href="#gov">٢. حوكمة البيانات</a><a href="#dict">Data dictionary</a><a href="#simple">البساطة</a><a href="#reports">التقارير</a><a href="#stack">٣. الـ Tech stack</a><a href="#tools">إضافة وحذف الأدوات</a><a href="#workbook">التطبيق</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="process"><div class="in read">
+ <h2>١. عرّف العمليات قبل أي أداة</h2>
+ <p class="vids">Video 1: Defining Data Processes</p>
+ <p>كل الناس بتقولك "خد قراراتك بالداتا". Dwamian Mcleish بيقول إن الشركات بتسمع الكلام ده بقالها سنين، بس الشركة الصغيرة أو المتوسطة <b>معندهاش فريق Data engineers ومحللين</b> زي الشركات الكبيرة. فتبدأ منين؟</p>
+ <div class="sum">اتأكد إن الشركة <b>بتجمع البيانات اللي محتاجاها</b> وإن <b>هيكل البيانات</b> سليم. أشطر محلل في الدنيا مش هيعرف يعمل حاجة لو الهيكل نفسه غلط.</div>
+
+ <h3>احمي الـ Data model كأنه حاجة مقدسة</h3>
+ <p>الـ Data model هو تصميم بياناتك: إيه الـ Objects اللي عندك (شركات، أشخاص، صفقات)، ومربوطين ببعض إزاي. Bryan Semple بيقول: افهمه، واحميه، ومتخليش حد يعدّل فيه من غير موافقتك. والمبيعات والتسويق والخدمة لازم <b>يتفقوا عليه مع بعض</b>.</p>
+ <p>لو الـ Data model غلط، هتلاقي نفسك مش عارف:</p>
+ <ul>
+  <li>مين عميل ومين لسه Prospect جوه نفس الشركة.</li>
+  <li>توزّع الحسابات على البياعين صح.</li>
+  <li>حتى تعزم الناس الصح على مؤتمر العملاء.</li>
+ </ul>
+ <p>ولو فريق غيّر فيه لوحده، التقارير اللي كانت شغالة من الأول للآخر <b>بتتكسر فجأة</b>.</p>
+
+ <h3>ليه الأداة قبل العملية غلطة؟</h3>
+ <div class="slatext">الأدوات <b>بتسرّع</b> العمليات اللي عندك، أيًا كانت. لو العملية مش واضحة، إنت بتسرّع في الاتجاه الغلط.</div>
+ <p>Daniel Remedios بيسميها <b>Force multiplier</b> (مضاعف قوة). جرّب الفكرة: اتجاه العملية × قوة الأداة.</p>
+ <div class="tabs" role="group" aria-label="حالة العملية"><button data-p="1" aria-pressed="false">عملية واضحة</button><button data-p="0" aria-pressed="false">مش واضحة</button><button data-p="-1" aria-pressed="true">عملية غلط</button></div>
+ <div class="field"><label for="tool">قوة الأداة</label><input type="range" id="tool" min="1" max="10" value="8" style="width:100%;accent-color:var(--hot);height:44px"></div>
+ <p class="sum" id="toolNote" aria-live="polite"></p>
+ <div class="quote"><b>Sandy Robinson:</b> لو هقول حاجة واحدة لأي قائد Ops: فكّر في العملية الأول، وبعدها إزاي تمكّنها.</div>
+
+ <h3>طريقة Asia Corbett</h3>
+ <ol class="steps">
+  <li><span>اكتب إيه العمليات اللي بتدعم رحلة المشتري: <b>Lead routing</b> (الـ Lead يروح لمين)، <b>Lead scoring</b>، ABM، Segmentation، Account scoring، وبيانات نية الشراء.</span></li>
+  <li><span>كل عملية: بنعمل إيه؟ خطوة 1، 2، 3، 4.</span></li>
+  <li><span>كلنا موافقين؟</span></li>
+  <li><span><b>دلوقتي بس</b> اسأل: عندنا أنهي أنظمة، وإزاي تدعم العملية دي؟</span></li>
+ </ol>
+
+ <h3>مدّ خريطة العملية في الاتجاهين</h3>
+ <p>لو عملت الـ Sales process من الدرس الرابع، إنت بدأت صح. بس الـ RevOps لازم يمدها قبل المبيعات وبعدها:</p>
+ <div class="cols">
+  <div><h4>قبل</h4><p>الـ Leads بتيجي منين قبل ما تدخل الـ Pipeline؟</p></div>
+  <div><h4>المبيعات</h4><p>المراحل والـ Exit criteria اللي رسمتها.</p></div>
+  <div><h4>بعد</h4><p>إيه اللي بيحصل للعميل بعد ما الصفقة تتقفل؟</p></div>
+ </div>
+ <p>وركّز على نقطتين: <b>التسليم بين الفرق (Handoffs)</b>، و<b>أي مكان بتقيس فيه نسبة تحويل</b>. دول أكتر أماكن محتاجة تعريف متفق عليه.</p>
+</div></section>
+
+<section class="band" id="defs"><div class="in read">
+ <h2>التعريفات الموحدة: تقريرين مختلفين والاتنين صح</h2>
+ <p>Asia Corbett حكت إن المالية والتسويق جولها: "ليه التقرير ده غير ده؟ واحد فيهم غلط!". الحقيقة إن <b>محدش فيهم غلط</b>. كل فريق كان مستخدم تعريف مختلف للـ SQL.</p>
+ <p>جرّبها. دي نفس الـ 8 Leads بالظبط، غيّر التعريف وشوف العدد:</p>
+ <div class="tabs" role="group" aria-label="تعريف SQL"><button data-d="m" aria-pressed="true">تعريف التسويق: حجز ميتنج</button><button data-d="f" aria-pressed="false">تعريف المالية: ميتنج + ميزانية مؤكدة</button></div>
+ <div class="tw"><table><thead><tr><th>Lead</th><th>حجز ميتنج</th><th>ميزانية مؤكدة</th><th>SQL؟</th></tr></thead><tbody id="sqlT"></tbody></table></div>
+ <div class="out" aria-live="polite"><div class="row"><span>عدد الـ SQLs</span><b id="sqlN"></b></div><div class="row"><span>نسبة Lead → SQL</span><b id="sqlR"></b></div></div>
+ <p class="ex">الـ 8 Leads والتعريفين مثال من عندي لتوضيح القصة. الكورس ما ذكرش التعريفين بالتفصيل.</p>
+ <div class="warn"><b>ربط بالدرس التالت:</b> الـ SLA كله مبني على نسب تحويل. لو تعريف الـ SQL مختلف بين فريقين، الـ SLA هيطلع برقمين مختلفين والخناق هيرجع.</div>
+ <p>فخد وقتك: عرّف العمليات، <b>وثّقها</b>، وافهم كل فريق شايفها إزاي.</p>
+</div></section>
+
+<section class="band" id="gov"><div class="in read">
+ <h2>٢. إطار حوكمة البيانات</h2>
+ <p class="vids">Video 2: Establishing a Data Governance Framework</p>
+ <p>كل شركة محتاجة الإطار ده، و<b>قائد الـ RevOps هو اللي يقوده</b>. التعريف فيه 4 كلمات مهمة:</p>
+ <div class="cols">
+  <div><h4>Availability</h4><p>اللي محتاج البيانات يلاقيها.</p></div>
+  <div><h4>Usability</h4><p>بشكل يتفهم ويتستخدم.</p></div>
+  <div><h4>Integrity</h4><p>صحيحة ومتسقة ومحدش بوّظها.</p></div>
+  <div><h4>Security</h4><p>الوصول والتعديل للي ليه حق بس.</p></div>
+ </div>
+ <p>Asia بتبسّطها: إيه الإطار اللي يخلّي بياناتنا في الآخر <b>نضيفة وموثوقة</b>، لأن الناس بتاخد قرارات بناءً عليها.</p>
+
+ <h3>الضوابط العملية</h3>
+ <ul>
+  <li>مش أي حد <b>يمسح</b>.</li>
+  <li>مش أي حد <b>ينشئ</b>.</li>
+  <li>فيه <b>حقول لازم تتملى</b> كحد أدنى قبل ما السجل يدخل.</li>
+  <li>المزامنة في <b>اتجاه محدد</b>، وفيه حد مسؤول عنها.</li>
+ </ul>
+ <p>وقالت كمان إن فيها شوية <b>علاقات عامة</b>: إزاي تشرح للناس إحنا بنعمل كده ليه، عشان متبانش بيروقراطية.</p>
+</div></section>
+
+<section class="band" id="dict"><div class="in read">
+ <h2>الـ Data dictionary: قاموس بياناتك</h2>
+ <p>بيوثّق <b>كل الحقول في أنظمتك وعلاقتها ببعض</b>. وغالبًا بيبقى Spreadsheet بسيط: <b>عمود لكل نظام</b> و<b>صف لكل حقل</b> بيتزامن بينهم.</p>
+ <h3>ليه محتاجه؟</h3>
+ <p>لأن كل نظام بيسمّي نفس الحاجة باسم مختلف: واحد كاتب postal code والتاني zip، وواحد state والتاني region، وواحد عنده الاسم الأول والأخير في حقلين والتاني في حقل واحد. والقايمة بتطول أكتر مع الحقول المخصصة.</p>
+ <h3>العناصر الخمسة</h3>
+ <ol class="steps">
+  <li><span>قايمة بـ <b>أهم البيانات</b> عندك.</span></li>
+  <li><span><b>اسم الحقل</b> في كل نظام رئيسي.</span></li>
+  <li><span>الحقول دي <b>مربوطة إزاي</b> بين الأنظمة.</span></li>
+  <li><span>البيانات ماشية في <b>أنهي اتجاه</b>.</span></li>
+  <li><span>أنهي أداة هي الـ <b>System of record</b> لكل حقل، يعني المرجع لو النظامين اختلفوا.</span></li>
+ </ol>
+ <h3>مثال جاهز (اضغط على أي صف)</h3>
+ <div class="tw"><table id="ddT"><thead><tr><th>البيان</th><th>CRM</th><th>التسويق</th><th>الفواتير</th><th>الاتجاه</th><th>المرجع</th></tr></thead><tbody></tbody></table></div>
+ <p class="sum" id="ddNote" aria-live="polite">اختار صف عشان تشوف المشكلة اللي القاموس بيمنعها.</p>
+ <p class="ex">الجدول مثال من عندي مبني على العناصر الخمسة.</p>
+ <p>والقاموس ليه استخدامين: <b>تتبّع أي تضارب</b> لما رقمين يختلفوا، و<b>مراجعة أي طلب جديد</b>. لما حد يطلب حقل أو Automation، Asia بتفتح القاموس الأول وتشوف: عندنا إيه موجود بالفعل؟</p>
+</div></section>
+
+<section class="band" id="simple"><div class="in read">
+ <h2>البساطة أحسن غالبًا</h2>
+ <div class="slatext">مقولة HubSpot: مش هتقدر <b>تضيف</b> بساطة. لازم <b>تشيل</b> تعقيد.</div>
+ <p>كل حقل جديد شكله بريء: "وماله، نسجّل المعلومة دي كمان". بس كده بيتراكم <b>Tech debt</b> بسرعة: ديون تقنية هتدفع تمنها بعدين في الصيانة والتصليح.</p>
+ <div class="quote"><b>قصة برج Jenga:</b> Asia استلمت Salesforce عمره 10 سنين، مليان Objects وحقول مخصصة. كل حاجة مبنية فوق بعض، فلو سحبت قطعة مش عارف البرج كله هيقع ولا لأ.</div>
+ <h3>قبل أي Customization: سؤالين من Bryan Semple</h3>
+ <ol class="steps">
+  <li><span>هل ده <b>هيحرّك النتايج</b> فعلًا؟</span></li>
+  <li><span>هل إنت مستعد تشيل <b>الصيانة والتعقيد</b> اللي هييجوا بعده؟</span></li>
+ </ol>
+ <p>ده مش معناه متعدّلش خالص. عدّل عشان النظام يناسب عملياتك، بس <b>جوه إطار الحوكمة</b> وبهدف تقليل الـ Friction في الـ Flywheel.</p>
+ <h3>خدعة Bryan للي بيطلب حقل جديد</h3>
+ <p>"عايز الحقل ده ضروري؟ تمام. يبقى إنت اللي هتجيبلي رقمه <b>كل أسبوع</b>." بيمشي أسبوعين تلاتة، وبعد 5 أو 6 شهور محدش بيبص عليه. ساعتها: <b>مش بتستخدمه؟ نضّفه وامسحه.</b></p>
+ <h3>بوابة طلب حقل جديد</h3>
+ <div class="concern">
+  <p>علّم على اللي ينطبق على الطلب:</p>
+  <label class="ck"><input type="checkbox" class="fg"> دوّرت في الـ Data dictionary ومفيش حقل موجود بيغطيه</label>
+  <label class="ck"><input type="checkbox" class="fg"> فيه قرار محدد هيتغير بناءً عليه</label>
+  <label class="ck"><input type="checkbox" class="fg"> فيه شخص هيقدّم رقمه كل أسبوع</label>
+  <label class="ck"><input type="checkbox" class="fg"> محدد هو ساكن في أنهي نظام وبيتزامن في أنهي اتجاه</label>
+  <label class="ck"><input type="checkbox" class="fg"> فيه ميعاد مراجعة: لو محدش استخدمه يتمسح</label>
+  <p class="sum" id="fgNote" aria-live="polite" style="margin-bottom:0"></p>
+ </div>
+</div></section>
+
+<section class="band" id="reports"><div class="in read">
+ <h2>من بيانات لقرارات</h2>
+ <h3>متسألش "عايز تقرير إيه؟"</h3>
+ <p>Devyn Bellamy: التقارير الحلوة مش بتطلع من الهوا. متسألش المدير "عايز تشوف أنهي تقرير؟"، اسأله <b>"عايز تعرف إيه؟"</b>، وبعدين دوّر على البيانات اللي بتجاوب.</p>
+
+ <h3>Leading و Lagging indicators</h3>
+ <div class="cols">
+  <div><h4>Lagging (متأخر)</h4><p>بيقولك اللي <b>حصل خلاص</b>. الإيراد نفسه Lagging: لما تشوفه وقع، الوقت فات.</p></div>
+  <div><h4>Leading (سابق)</h4><p>بيديك <b>إنذار بدري</b> تقدر تتصرف عليه. مثال الكورس: عدد تذاكر الدعم ممكن ينبّهك إن فيه Churn جاي.</p></div>
+ </div>
+ <p>لو مش قادر تشوف الاتنين <b>جنب بعض</b>، مش هتعرف أنهي رافعة تحركها. صنّف:</p>
+ <div id="llGame"></div><p id="llScore" style="font:600 16px Cairo,sans-serif;color:var(--blue)"></p>
+ <p class="ex">مثال التذاكر من الكورس والباقي من عندي. وخد بالك إن التصنيف نسبي: المؤشر بيبقى سابق بالنسبة لنتيجة معينة.</p>
+
+ <h3>البيانات قصة مش أرقام</h3>
+ <p>موقعك عادةً بيجيله 1,000 زيارة. النهارده جاله <b>100,000</b>. تحتفل؟ اكشف باقي القصة:</p>
+ <div class="tabs"><button id="story" type="button">اكشف المعلومة الجاية</button></div>
+ <div class="out" aria-live="polite"><div class="row"><span>الزيارات</span><b>100,000</b></div><div id="storyRows"></div><div class="sla" id="storyNote">شكلها نجاح كبير لحد دلوقتي.</div></div>
+</div></section>
+
+<section class="band" id="stack"><div class="in read">
+ <h2>٣. إدارة الـ Tech stack</h2>
+ <p class="vids">Video 3: Managing Your Tech Stack</p>
+ <p>بعد العمليات والحوكمة، نوصل للأدوات. و Matt Bolian بيفكرك إن <b>أي شركة بتجيب إيراد عندها CRM</b>، حتى لو كان ملف Excel أو دماغك.</p>
+ <div class="cols">
+  <div><h4>الوضع المثالي</h4><p>إنت اللي بتركّب النظام من الأول، فبيطلع ماشي مع عملياتك وقواعدك.</p></div>
+  <div><h4>الوضع الأقرب للواقع</h4><p>هتورث Stack ملخبط، كل قسم جاب أدواته لوحده. المبيعات ليها Chat، والتسويق Chat تاني، والدعم تالت، ومفيش حاجة مربوطة.</p></div>
+ </div>
+ <h3>اعملها بإيدك قبل ما تعملها Automation</h3>
+ <p>Matthew Volm: لما تبقى فريق Ops من شخص واحد، أكتر حاجة ناقصاك الوقت، فبتجري على الـ Automation. بس اسأل الأول: <b>هعملها يدوي إزاي؟</b> ومتقعدش 10 ساعات تعمل Automation لحاجة بتاخد 30 دقيقة.</p>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="aB">ساعات بناء الـ Automation</label><input type="number" id="aB" value="10" min="0"></div>
+   <div class="field"><label for="aM">دقايق التنفيذ اليدوي في المرة</label><input type="number" id="aM" value="30" min="0"></div>
+   <div class="field"><label for="aF">بتتكرر كام مرة في الشهر</label><input type="number" id="aF" value="1" min="0"></div>
+   <div class="field"><label for="aK">صيانة الـ Automation (دقيقة في الشهر)</label><input type="number" id="aK" value="10" min="0"></div>
+  </div>
+  <div class="out" aria-live="polite"><div class="row"><span>توفير في الشهر</span><b id="a1"></b></div><div class="row"><span>ترجّع وقت البناء بعد</span><b id="a2"></b></div><div class="sla" id="a3"></div></div>
+ </div>
+
+ <h3>RevOps مش IT</h3>
+ <div class="tw"><table><thead><tr><th></th><th>IT / Systems admin</th><th>RevOps</th></tr></thead><tbody>
+  <tr><td><b>السؤال</b></td><td>شغال؟ وشغال بكفاءة؟</td><td><b>ليه</b> بنستخدمه أصلًا؟</td></tr>
+  <tr><td><b>الهدف</b></td><td>يصلّح ويشغّل</td><td>كفاءة الإيراد وشفافية البيانات</td></tr>
+  <tr><td><b>لو العملية وحشة</b></td><td>يصلّح العطل</td><td>يشيل خطوات لحد ما تشتغل، وأحيانًا يهدّها ويبدأ من جديد</td></tr>
+ </tbody></table></div>
+ <p>فيه تداخل بينهم، بس لو اللي ركّب الـ CRM مش فاهم الـ <b>ليه</b>، النظام هيكبر في اتجاه إنت مش محتاجه.</p>
+</div></section>
+
+<section class="band" id="tools"><div class="in read">
+ <h2>إضافة الأدوات وحذفها</h2>
+ <h3>ارسم قبل ما تتخانق</h3>
+ <p>"أنهي أدوات مهمة؟" دي من أكبر الخناقات في الشركات. حل Dwamian: اعمل <b>Value stream map</b>، رسمة بتوري الإيراد والبيانات ماشيين إزاي بين الأنظمة والناس والأقسام.</p>
+ <div class="cols">
+  <div><h4>كلام بيعمل خناقة</h4><p>هشيل 4 من الأنظمة دي.</p></div>
+  <div><h4>كلام بيقنع</h4><p>بصوا على الرسمة: العميل بيعدّي على 7 أنظمة ومفيش فايدة من ده.</p></div>
+ </div>
+ <h3>الحذف تغيير على ناس</h3>
+ <p>Asia بتنبّه لحاجتين: الناس <b>متعودة</b> على الأداة ولازم تساعدهم في الانتقال، وممكن <b>تخسر بيانات</b> ساكنة جواها ومش موجودة في حتة تانية.</p>
+ <h3>مين يوافق على أداة جديدة؟</h3>
+ <p>Jen Bergren: الـ Ops يبقى مسؤول عن <b>الموافقة على الأدوات</b>، حتى لو مش مسؤول عن الميزانية، وبالتنسيق مع قادة الفرق والمالية والـ IT. ومحدش يشترك في أداة بكارت الشركة من غير موافقة.</p>
+ <p>وأول رد ليها على أي طلب: <b>هل HubSpot أو نظام إدارة المشاريع بيعمل ده بالفعل؟</b> لو آه، الموافقة هتبقى صعبة.</p>
+
+ <h3>منصة واحدة ولا أحسن أداة في كل حاجة؟</h3>
+ <div class="tw"><table><thead><tr><th></th><th>Integrated platform</th><th>Point solutions</th></tr></thead><tbody>
+  <tr><td><b>عمق الخواص</b></td><td>أقل</td><td>أعلى في تخصصها</td></tr>
+  <tr><td><b>التعقيد</b></td><td>أقل</td><td>بيزيد مع كل أداة</td></tr>
+  <tr><td><b>الخطر</b></td><td>خاصية ناقصة</td><td>نظام مكرونة اسباجتي مش عارف تديره بعد سنتين</td></tr>
+ </tbody></table></div>
+ <p>الكورس مايل للمنصة المتكاملة لما تكفي، وده منطقي إن HubSpot نفسها بتبيع منصة، فخدها في اعتبارك. السؤال العادل: <b>هل العمق الزيادة بيديك ميزة تنافسية تستاهل التعقيد؟</b></p>
+ <div class="warn"><b>فخ التعلق بالأداة:</b> Daniel Remedios بيقول إن أدوات الـ Enterprise معقدة، وكل ما تحط فيها وقت أكتر بتحس إن قيمتها أكبر من الحقيقة. تقريبًا <b>قصة حب</b>. خلي الحكم على فايدتها للعميل مش على تعبك فيها.</div>
+
+ <h3>راجع أداة عندك</h3>
+ <div class="concern">
+  <label class="ck"><input type="checkbox" id="t1"> بتدعم عملية متوثقة</label>
+  <label class="ck"><input type="checkbox" id="t2"> الفريق بيستخدمها فعلًا</label>
+  <label class="ck"><input type="checkbox" id="t3"> أداة أساسية عندنا بتعمل نفس الحاجة</label>
+  <label class="ck"><input type="checkbox" id="t4"> بياناتها مربوطة بالـ CRM</label>
+  <p class="sum" id="tNote" aria-live="polite" style="margin-bottom:0"></p>
+ </div>
+ <p>والمقياس الأخير دايمًا <b>تجربة العميل</b>: طريقه لازم يحس إنه مستقيم قد ما تقدر، حتى لو وراه أنظمة كتير.</p>
+</div></section>
+
+<section class="band" id="workbook"><div class="in read">
+ <h2>التطبيق على شركتك</h2>
+ <p>الـ Workbook في الدرس ده (صفحة 19) مفيهوش تمرين مكتوب. بيحوّلك على <b>Template جاهز لحوكمة البيانات</b> من عمل Asia Corbett، وبيقولك حافظ عليه كل ما الشركة تكبر. <a href="https://docs.google.com/spreadsheets/d/1InerG5tk-323k0hYLCVgzQVy9VHRLOXabN_UhAKwTfg/edit?usp=sharing" style="color:var(--blue)">افتح الـ Template</a> (اللينك من الـ Workbook نفسه).</p>
+ <p>الخطوات دي ترتيب من عندي لكلام الدرس:</p>
+ <ol class="steps">
+  <li><span>ارسم رحلة العميل من أول Lead لحد بعد البيع، وعلّم على كل Handoff وكل نسبة تحويل.</span></li>
+  <li><span>اكتب تعريف واحد لـ MQL و SQL و Customer، وخلّي كل الفرق توافق عليه.</span></li>
+  <li><span>اعمل Data dictionary لأهم 15 أو 20 حقل بالعناصر الخمسة.</span></li>
+  <li><span>حدد مين يقدر ينشئ ويمسح، وإيه الحقول الإلزامية.</span></li>
+  <li><span>اعمل ليستة بكل أداة: تكلفتها، مين بيستخدمها، بتدعم أنهي عملية.</span></li>
+  <li><span>اتفق على مسار موافقة لأي أداة أو حقل جديد، وراجع كل فترة ثابتة.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>الترتيب: <b>Process → Data governance → Tech stack</b>.</span></li>
+  <li><span>الأدوات بتسرّع اللي موجود، حتى لو في الاتجاه الغلط.</span></li>
+  <li><span>احمي الـ Data model، ومفيش تعديل من غير موافقة.</span></li>
+  <li><span>مدّ خريطة العملية قبل المبيعات وبعدها، وركّز على الـ Handoffs ونسب التحويل.</span></li>
+  <li><span>تعريف واحد لكل KPI. تقريرين مختلفين ممكن الاتنين يبقوا صح.</span></li>
+  <li><span>الـ Data dictionary: البيانات، أسماء الحقول، الربط، الاتجاه، والـ System of record.</span></li>
+  <li><span>شيل تعقيد. كل حقل جديد لازم حد يستخدمه، وإلا يتمسح.</span></li>
+  <li><span>اسأل "عايز تعرف إيه؟"، وتابع الـ Leading indicators مش الإيراد بس.</span></li>
+  <li><span>RevOps بيسأل ليه، و IT بيخليها تشتغل.</span></li>
+  <li><span>الـ Ops يوافق على الأدوات، ويقنع بالرسمة (Value stream map).</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">بحث خارجي</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy.</p>
+
+ <h3>١. البيانات الوحشة بتكلّف قد إيه؟</h3>
+ <div class="figs">
+  <div><div class="big"><span class="en">$12.9M</span></div><p>على الأقل في السنة للشركة في المتوسط، حسب بحث Gartner من 2020.</p></div>
+  <div><div class="big">59%</div><p>من الشركات مش بتقيس جودة بياناتها أصلًا (Gartner).</p></div>
+ </div>
+ <p class="ex">الرقم الأول قديم وغالبًا بيعكس شركات كبيرة، فمتطبقوش على شركة صغيرة. استخدمه كدليل إن المشكلة حقيقية.</p>
+
+ <h3>٢. الأدوات اللي بندفع فيها ومش بنستخدمها</h3>
+ <div class="figs">
+  <div><div class="big">36%</div><p>من تراخيص الـ SaaS مش مستخدمة في المتوسط (Zylo، يناير 2026).</p></div>
+  <div><div class="big"><span class="en">$19.8M</span></div><p>هدر سنوي متوسط على التراخيص دي (Zylo، 2026).</p></div>
+ </div>
+ <p class="ex">Zylo بتبيع برنامج لإدارة اشتراكات الـ SaaS، فليها مصلحة في الرقم. وفي صفحة تانية عندها بتقول إن المستخدم 54% بس، يعني النسبة بتختلف حسب طريقة القياس.</p>
+
+ <h3>٣. قاعدة: مالك واحد لكل حقل</h3>
+ <p>مصادر كتير بتتفق إن كل حقل متزامن يبقى ليه <b>System of record واحد</b>. ولو فريق واحد بس هو صاحب الحقل، خلي المزامنة <b>في اتجاه واحد</b> واقفل التاني. تقسيمة مقترحة من Pedowitz Group:</p>
+ <div class="tw"><table><thead><tr><th>النظام</th><th>صاحب إيه</th></tr></thead><tbody>
+  <tr><td>CRM</td><td>هوية الشركة والشخص</td></tr><tr><td>Billing</td><td>الفواتير</td></tr><tr><td>Support</td><td>حالة التذاكر</td></tr>
+ </tbody></table></div>
+ <p>ونصيحة من دليل Adobe Marketo: زامن <b>الحقول اللي التسويق محتاجها بس</b>، مش كل حاجة.</p>
+
+ <h3>٤. مثال: وكالة بتشتغل Cold email</h3>
+ <p>عندها أداة إرسال زي Smartlead، و CRM، وبرنامج فواتير. المشكلة: عميل دفع، ولسه بيوصله Cold email.</p>
+ <div class="tw"><table><thead><tr><th>البيان</th><th>المرجع</th><th>الاتجاه</th><th>القاعدة</th></tr></thead><tbody>
+  <tr><td>Email</td><td>CRM</td><td>في الاتجاهين</td><td>هو المفتاح اللي بيمنع التكرار</td></tr>
+  <tr><td>حالة الرد</td><td>أداة الإرسال</td><td>أداة الإرسال ثم CRM</td><td>رد إيجابي يعمل Deal</td></tr>
+  <tr><td>Lifecycle stage</td><td>CRM</td><td>CRM ثم أداة الإرسال</td><td>لو Customer، وقف كل الحملات</td></tr>
+  <tr><td>حالة الدفع</td><td>الفواتير</td><td>الفواتير ثم CRM</td><td>المبيعات تشوفها ومتعدّلهاش</td></tr>
+ </tbody></table></div>
+ <p class="ex">مثال افتراضي من عندي. لاحظ إن الحل كان تحديد مرجع واتجاه، مش شراء أداة جديدة.</p>
+
+ <h3>٥. أخطاء شائعة</h3>
+ <ul>
+  <li><b>مزامنة في الاتجاهين لكل حاجة</b>، فنظام يمسح تعديل النظام التاني.</li>
+  <li><b>قاموس بيانات اتعمل مرة</b> ومحدش بيحدّثه.</li>
+  <li><b>حقول إلزامية كتير</b>، فالبياع يكتب أي كلام عشان يعدّي.</li>
+  <li><b>إلغاء أداة</b> قبل تصدير بياناتها.</li>
+ </ul>
+ <p class="ex">القايمة دي من عندي مبنية على الدرس والمصادر.</p>
+
+ <p class="src"><b>المصادر:</b>
+  <a href="https://www.gartner.com/en/data-analytics/topics/data-quality">Gartner: Data quality</a> ·
+  <a href="https://zylo.com/news/2026-saas-management-index">Zylo: 2026 SaaS Management Index</a> ·
+  <a href="https://zylo.com/blog/saas-waste-statistics/">Zylo: SaaS waste statistics</a> ·
+  <a href="https://www.pedowitzgroup.com/how-do-i-ensure-data-flows-properly-between-systems">Pedowitz: Data flows between systems</a> ·
+  <a href="https://www.apollo.io/insights/how-to-set-up-two-way-data-sync-between-the-sales-platform-and-crm">Apollo: Two-way data sync</a> ·
+  <a href="https://www.unifygtm.com/explore/bidirectional-crm-sync-conflict-resolution">Unify: CRM sync conflicts</a> ·
+  <a href="https://experienceleague.adobe.com/en/docs/experiences-by-you/implementing-new-instance/syncing-fields-for-crm-integration">Adobe Marketo: Syncing fields</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Data model</dt><dd>تصميم البيانات: الـ Objects والعلاقات بينها.</dd>
+  <dt>Data governance</dt><dd>إطار بيدير إتاحة البيانات وسلامتها وأمانها ومعاييرها.</dd>
+  <dt>Data dictionary</dt><dd>توثيق كل الحقول في الأنظمة وعلاقتها ببعض.</dd>
+  <dt>System of record</dt><dd>النظام المرجع للحقل لو حصل اختلاف.</dd>
+  <dt>Custom object / field</dt><dd>جزء مضاف للنظام مش موجود فيه أصلًا.</dd>
+  <dt>Vanilla / Out of the box</dt><dd>استخدام النظام زي ما هو من غير تعديل.</dd>
+  <dt>Tech debt</dt><dd>تعقيد متراكم هتدفع تمنه بعدين.</dd>
+  <dt>Tech stack</dt><dd>مجموعة الأدوات اللي الشركة شغالة بيها.</dd>
+  <dt>Point solution</dt><dd>أداة متخصصة في حاجة واحدة.</dd>
+  <dt>Lead routing</dt><dd>قواعد توزيع الـ Leads على البياعين.</dd>
+  <dt>Lead scoring</dt><dd>نقاط بترتّب الـ Leads حسب الأولوية.</dd>
+  <dt>ABM</dt><dd>Account-based marketing: تسويق موجّه لشركات محددة.</dd>
+  <dt>Leading indicator</dt><dd>مؤشر بيسبق النتيجة.</dd>
+  <dt>Lagging indicator</dt><dd>مؤشر بيظهر بعد ما النتيجة تحصل، زي الإيراد.</dd>
+  <dt>Value stream map</dt><dd>رسمة لحركة القيمة والبيانات عبر الشركة.</dd>
+  <dt>Force multiplier</dt><dd>حاجة بتكبّر أثر اللي موجود، كويس أو وحش.</dd>
+ </dl>
+</div></section>
+
+</main>
+<section class="band" aria-label="التنقل بين الدروس"><div class="pager"><a class="p" href="lesson-4.html"><small>السابق: الدرس 4</small><b>رسم الـ Sales Process</b></a><a class="n" href="lesson-6.html"><small>التالي: الدرس 6</small><b>إقناع الإدارة</b></a></div></section>
+<footer class="band stage"><div class="in"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a>
+<p>شرح عربي مستقل من <a href="https://instagram.com/growithkhalaf">Grow With Khalaf</a> لكورس <bdi dir="ltr">Revenue Operations Certification</bdi>. مش تابع لـ HubSpot ولا معتمد منها، والأسئلة من تأليفنا مش من الامتحان الرسمي. HubSpot علامة تجارية لصاحبتها.</p>
+<p>الكورس الأصلي والشهادة: <a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy</a></p></div></footer>
+
+
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],v=id=>parseFloat($(id).value);
+function press(sel,b){all(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
+
+let dir=-1;
+function tool(){const t=v('tool');$('toolNote').textContent=dir>0?`العملية واضحة، والأداة بتضاعفها ${t} مرات في الاتجاه الصح.`:dir<0?`العملية غلط، والأداة بتوصّلك للمكان الغلط أسرع ${t} مرات. كل ما الأداة أقوى، الضرر أكبر.`:`العملية مش واضحة، فقوة الأداة (${t}) رايحة على الفاضي. الأول اتفقوا بتعملوا إيه.`;}
+all('[data-p]').forEach(b=>b.onclick=()=>{press('[data-p]',b);dir=+b.dataset.p;tool();});$('tool').oninput=tool;tool();
+
+const L=[['A',1,1],['B',1,0],['C',1,1],['D',0,0],['E',1,0],['F',0,1],['G',1,1],['H',1,0]];
+function sql(d){let n=0;$('sqlT').innerHTML=L.map(l=>{const ok=d==='m'?l[1]:l[1]&&l[2];if(ok)n++;return `<tr><td>${l[0]}</td><td>${l[1]?'آه':'لأ'}</td><td>${l[2]?'آه':'لأ'}</td><td>${ok?'<b>SQL</b>':'—'}</td></tr>`}).join('');$('sqlN').textContent=n;$('sqlR').textContent=(n/L.length*100).toFixed(1)+'%';}
+all('[data-d]').forEach(b=>b.onclick=()=>{press('[data-d]',b);sql(b.dataset.d);});sql('m');
+
+const D=[['الرمز البريدي','postal_code','zip','zip_code','CRM ثم الباقي','CRM','3 أسماء لنفس الحاجة. من غير القاموس حد هيضيف حقل رابع.'],
+['الاسم','first_name + last_name','full_name','billing_name','CRM ثم الباقي','CRM','حقلين في نظام وحقل واحد في التاني. لازم قاعدة دمج واضحة، وإلا الإيميل هيبدأ باسم غلط.'],
+['المنطقة','state','region','—','CRM ثم التسويق','CRM','لو توزيع الـ Leads مبني على المنطقة، اختلاف الاسم ممكن يبعت الـ Lead للبياع الغلط.'],
+['مصدر الـ Lead','lead_source','original_source','—','التسويق ثم CRM','التسويق','التسويق هو المرجع. لو البياع عدّلها بإيده، تقارير المصادر هتبوظ.'],
+['حالة الدفع','payment_status','—','invoice_status','الفواتير ثم CRM','الفواتير','المبيعات تشوفها ومتعدّلهاش. الاتجاه واحد بس.']];
+D.forEach(r=>{const t=document.createElement('tr');t.tabIndex=0;t.style.cursor='pointer';t.innerHTML=r.slice(0,6).map((c,i)=>`<td>${i>0&&i<4?`<span class="en">${c}</span>`:c}</td>`).join('');const f=()=>{$('ddNote').textContent=r[0]+': '+r[6];};t.onclick=f;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};document.querySelector('#ddT tbody').appendChild(t);});
+
+function fg(){const n=all('.fg').filter(x=>x.checked).length;$('fgNote').textContent=n===5?'موافقة. ضيفه وسجّله في الـ Data dictionary.':n===0?'مرفوض دلوقتي. لسه مفيش أي سبب للحقل ده.':`لسه بدري. ناقص ${5-n} من 5 شروط.`;}
+all('.fg').forEach(x=>x.onchange=fg);fg();
+
+const G=[['عدد تذاكر الدعم (بالنسبة للـ Churn)',0,'زيادتها ممكن تنبّهك قبل ما العميل يمشي.'],['إيراد الربع اللي فات',1,'حصل خلاص ومش هتقدر تغيّره.'],['عدد الـ Demos المحجوزة للأسبوع الجاي',0,'بيسبق الصفقات، فتقدر تتصرف بدري.'],['نسبة الـ Churn السنوية',1,'العملاء دول مشيوا بالفعل.']];
+let gd=0;
+G.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs"><button>Leading</button><button>Lagging</button></div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])gd++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$('llScore').textContent=gd+' / '+G.length;});$('llGame').appendChild(d);});
+
+const ST=[['Bounce rate','99%','تقريبًا كلهم دخلوا وخرجوا على طول. غريبة.'],['المصدر','دولة مش بنبيع فيها','ومعروف إن بييجي منها Bots كتير.'],['التفسير','Bot traffic','مش نجاح، دي زيارات روبوتات. القصة أهم من الرقم.']];let si=0;
+$('story').onclick=()=>{if(si>=ST.length)return;const s=ST[si++];$('storyRows').insertAdjacentHTML('beforeend',`<div class="row"><span>${s[0]}</span><b>${s[1]}</b></div>`);$('storyNote').textContent=s[2];if(si===ST.length)$('story').disabled=true;};
+
+function auto(){const s=(v('aM')*v('aF')-v('aK'))/60,m=v('aB')/s;$('a1').textContent=isFinite(s)?s.toFixed(1)+' h':'—';const ok=s>0&&isFinite(m);$('a2').textContent=ok?m.toFixed(1)+' mo':'—';$('a3').textContent=!isFinite(s)?'دخّل أرقام صحيحة.':!ok?'مش هترجّع وقتها أبدًا. اعملها يدوي.':m<=6?'تستاهل: هترجّع وقت البناء خلال 6 شهور أو أقل.':m<=12?'على الحدود. اعملها يدوي كام مرة الأول واتأكد إن الخطوات ثابتة.':'سيبها يدوي دلوقتي. هتاخد أكتر من سنة عشان ترجّع وقتها.';}
+['aB','aM','aF','aK'].forEach(i=>$(i).oninput=auto);auto();
+
+function tl(){const [p,u,o,c]=['t1','t2','t3','t4'].map(i=>$(i).checked);$('tNote').textContent=!p&&!u?'مرشحة للإلغاء. صدّر بياناتها الأول.':o?'فيه تكرار. ادرس نقل الفريق للأداة الأساسية، وساعدهم في الانتقال.':!p?'مستخدمة بس من غير عملية متوثقة. وثّق العملية الأول وبعدين احكم.':!u?'العملية موجودة ومحدش بيستخدم الأداة. اسأل الفريق ليه قبل ما تقرر.':!c?'سيبها، بس اربطها بالـ CRM عشان بياناتها متفضلش في جزيرة لوحدها.':'سيبها. بتخدم عملية، ومستخدمة، ومربوطة.';}
+['t1','t2','t3','t4'].forEach(i=>$(i).onchange=tl);tl();
+
+const Q=[
+['إيه الترتيب الصح للاستثمار في جودة البيانات؟',['الأدوات ثم العمليات ثم الحوكمة','العمليات ثم الحوكمة ثم الأدوات','الحوكمة ثم الأدوات ثم العمليات','التقارير ثم الأدوات ثم العمليات'],1,'Process definition ثم Data governance ثم Tech stack management.'],
+['شركة اشترت أداة قوية وعملياتها مش واضحة. المتوقع:',['الأداة هترتب العمليات','مفيش تأثير','هتسرّع في الاتجاه الغلط','التكلفة هتقل'],2,'الأدوات بتسرّع العمليات الموجودة أيًا كانت.'],
+['المالية والتسويق عندهم رقمين مختلفين للـ SQL. أول حاجة تراجعها:',['مين غلط في الجمع','تعريف كل فريق للـ SQL','سرعة الـ CRM','عدد البياعين'],1,'في قصة Asia، التقريرين كانوا صح بتعريفين مختلفين.'],
+['أنهي حاجة مش من عناصر الـ Data dictionary الخمسة؟',['اتجاه البيانات','System of record','سعر كل أداة','أسماء الحقول في كل نظام'],2,'السعر بيتراجع في الـ Tech stack مش في القاموس.'],
+['System of record معناها:',['أقدم نظام','النظام المرجع للحقل','نظام الـ Backup','أغلى نظام'],1,'هو اللي بيتصدّق لو النظامين اختلفوا.'],
+['حد طلب حقل جديد "ضروري". Bryan Semple بيعمل إيه؟',['يضيفه فورًا','يرفض دايمًا','يخليه يقدّم رقمه كل أسبوع','يشتري أداة'],2,'ولو بطّل يستخدمه، الحقل يتمسح.'],
+['أنهي سؤال أحسن لمدير عايز تقارير؟',['عايز أنهي تقرير؟','عايز تعرف إيه؟','عايز كام صفحة؟','عايز أنهي ألوان؟'],1,'ابدأ بالسؤال وبعدين دوّر على البيانات اللي بتجاوبه.'],
+['الإيراد يعتبر:',['Leading indicator','Lagging indicator','Vanity metric','Data point مش مؤشر'],1,'بيظهر بعد ما كل حاجة حصلت، فدوّر على اللي بيسبقه.'],
+['الفرق الأساسي بين RevOps و IT:',['RevOps بيكتب كود','IT بيشغّل الأنظمة، و RevOps بيسأل ليه وإزاي بتخدم الإيراد','مفيش فرق','IT مسؤول عن المبيعات'],1,'فيه تداخل، بس الأولويات مختلفة.'],
+['أحسن طريقة تقنع بيها الشركة تشيل أدوات:',['تلغيها من غير ما تقول','رسمة بتوري العميل بيعدّي على كام نظام ومن غير فايدة','تقلل الميزانية','تستنى العقود تخلص'],1,'الـ Value stream map بتخلّي الكلام أسهل.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button>${o}</button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+
+</body>
+</html>

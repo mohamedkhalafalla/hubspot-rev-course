@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملخص كورس RevOps كامل | Grow With Khalaf</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#00273C;--soft:#48606E;--blue:#00273C;--band:#00273C;--grey:#EFFCFD;--line:#D3E1E6;--hot:#FF660F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:760px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:28px 0 6px;color:var(--blue)}
+p{margin:0 0 12px}
+.en{font-family:Cairo,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#D2FFFF}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#00273C;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#00273C}
+.ctrl{display:grid;gap:8px;margin-top:6px}
+.ctrl label{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+input[type=range]{width:100%;accent-color:#16ECED;height:44px}
+#wheelNote{font-size:15px;color:#D2FFFF;min-height:52px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Cairo,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.num{font-family:Cairo,sans-serif;color:var(--blue);font-weight:600;font-size:15px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:#D2FFFF;border-radius:4px;margin:14px 0 18px}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Cairo,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols h4{margin:0 0 6px;font-size:17px}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.ex b{color:var(--ink)}
+.big{font:600 clamp(28px,4vw,40px)/1.1 Cairo,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin:14px 0 18px}
+.figs div p{font-size:15px;color:var(--soft);margin-top:4px}
+.bars{display:grid;gap:6px;margin:12px 0 18px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/26px Cairo,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Cairo,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:#FDEEE5;border-radius:4px;margin:14px 0}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+.field input{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Cairo,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#00273C;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px Cairo,sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:#D2FFFF;border-color:#16ECED}
+.q button.no{background:#FAD9C6;border-color:#FF660F}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Cairo,sans-serif;color:var(--blue)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="description" content="الدروس التسعة في صفحة واحدة، مع حاسبات وقاموس مصطلحات.">
+<meta property="og:type" content="article"><meta property="og:title" content="ملخص كورس RevOps كامل"><meta property="og:description" content="الدروس التسعة في صفحة واحدة، مع حاسبات وقاموس مصطلحات.">
+<meta property="og:url" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/summary.html"><meta property="og:image" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C"><link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<div class="topbar"><div class="tin"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a><a class="pillb" href="./">كل الدروس</a></div></div>
+
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <h1>الـ RevOps يعني إن الشركة كلها تزقّ العجلة في اتجاه واحد</h1>
+   <p class="lead">شرح وملخص كورس <span class="en">Revenue Operations Certification</span> من <span class="en">HubSpot Academy</span>، درس بدرس، التسعة دروس والـ Workbook.</p>
+   <div class="def"><b>التعريف:</b> الـ <span class="en">RevOps</span> هو <b>الناس والعمليات والأنظمة والبيانات</b> اللي بتتحكم في إزاي شركتك بتجيب إيراد.<br>والهدف منه هو الـ <b>Scale</b>: إن نمو البيزنس يبقى أسرع من نمو الاستثمار فيه (الإيراد يزيد أسرع من عدد الموظفين).</div>
+  </div>
+  <div>
+   <svg id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="رسم الـ Flywheel: جذب ثم تفاعل ثم إسعاد، والعميل في المنتصف">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16ECED"/></marker></defs>
+    <g id="spin">
+     <path d="M0 -130 A130 130 0 0 1 112.6 65" fill="none" stroke="#ffffff" stroke-width="34" opacity=".95"/>
+     <path d="M112.6 65 A130 130 0 0 1 -112.6 65" fill="none" stroke="#D2FFFF" stroke-width="34"/>
+     <path d="M-112.6 65 A130 130 0 0 1 0 -130" fill="none" stroke="#16ECED" stroke-width="34"/>
+     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t1" startOffset="50%">Attract · جذب</textPath></text>
+     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t2" startOffset="50%">Engage · تفاعل</textPath></text>
+     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t3" startOffset="50%">Delight · إسعاد</textPath></text>
+     <path id="t1" d="M10 -125 A125 125 0 0 1 112 55" fill="none"/>
+     <path id="t3" d="M-112 55 A125 125 0 0 1 -10 -125" fill="none"/>
+     <path id="t2" d="M-100 82 A125 125 0 0 0 100 82" fill="none"/>
+    </g>
+    <circle r="72" fill="#00273C"/>
+    <text y="-6" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">العميل</text>
+    <text y="20" text-anchor="middle" fill="#D2FFFF" font-size="13">في المنتصف</text>
+    <path d="M150 -40 A155 155 0 0 1 150 40" fill="none" stroke="#16ECED" stroke-width="5" marker-end="url(#ar)"/>
+    <text x="152" y="-48" fill="#16ECED" font-size="13" text-anchor="middle">قوة</text>
+    <g id="fr" stroke="#FF660F" stroke-width="4" stroke-linecap="round"></g>
+   </svg>
+   <div class="ctrl">
+    <label for="force"><span>القوة <span class="en">Force</span>: برامج بتسرّع العجلة</span><span id="fv" class="en">60</span></label>
+    <input id="force" type="range" min="0" max="100" value="60">
+    <label for="fric"><span>الاحتكاك <span class="en">Friction</span>: أي حاجة بتبطّأها</span><span id="xv" class="en">30</span></label>
+    <input id="fric" type="range" min="0" max="100" value="30">
+    <p id="wheelNote"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="الأقسام"><div class="scroll">
+ <a href="#l1">١ مقدمة</a><a href="#l2">٢ الـ Flywheel</a><a href="#l3">٣ الـ SLA</a><a href="#l4">٤ عملية البيع</a><a href="#l5">٥ الأنظمة والبيانات</a><a href="#l6">٦ إقناع الإدارة</a><a href="#l7">٧ هيكلة الفريق</a><a href="#l8">٨ التوظيف</a><a href="#l9">٩ التقييم والتحسين</a><a href="#calc">الحاسبات</a><a href="#quiz">اختبر نفسك</a><a href="#terms">المصطلحات</a>
+</div></nav>
+
+<section class="band" id="map"><div class="in">
+ <h2>الكورس كله ماشي في خط واحد</h2>
+ <p class="lead">الكورس على المنصة فيه ٩ دروس بنفس الترتيب ده، وكل درس عليه Knowledge check، وفي الآخر امتحان (٣ ساعات). افهم الفكرة الكبيرة الأول، وبعدين كل درس هيبقى حتة منها.</p>
+ <ol class="steps read">
+  <li><div><b>ليه</b>: الشركة اللي بتكبر بالطريقة اليدوية (High-touch) بتضطر تعيّن ناس عشان تكبر. ده نمو خطي ومكلف. الـ RevOps بيكسر الخط ده (الدرس ١).</div></li>
+  <li><div><b>بنبص على إيه</b>: الشركة كعجلة (Flywheel) مش قمع. بنزوّد القوة ونشيل الاحتكاك (الدرس ٢).</div></li>
+  <li><div><b>أدوات المحاذاة</b>: اتفاقية SLA بين التسويق والمبيعات، وعملية بيع مبنية على رحلة المشتري (الدرس ٣ و٤).</div></li>
+  <li><div><b>الأساس التقني</b>: العملية الأول، بعدها حوكمة البيانات، وبعدها الأدوات (الدرس ٥).</div></li>
+  <li><div><b>تبيع الفكرة جوه الشركة</b>: تتكلم بلغة الفلوس وتقنع الإدارة (الدرس ٦).</div></li>
+  <li><div><b>تبني الفريق</b>: هيكلة تكسر الـ Silos وتوظيف صح (الدرس ٧ و٨).</div></li>
+  <li><div><b>تفضل تحسّن</b>: تجمع بيانات، توصّل الفرص للإدارة، وتوحّد الفرق على أهداف مشتركة، وتعيد الدورة دي على طول (الدرس ٩).</div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="l1"><div class="in read">
+ <span class="num">الدرس ١</span>
+ <p class="vids" dir="ltr">Why You Need Revenue Operations · How to Unify Your Revenue Operations · What Do Unified Revenue Operations Look Like?</p>
+ <h2>مقدمة: ليه الشركات محتاجة RevOps</h2>
+ <div class="sum">الطريقة اللي بتبدأ بيها شركة مش هي اللي بتكبّرها. الـ RevOps بيخليك تكبر من غير ما تصرف أكتر، لأنه بيوحّد البيانات والعمليات ويشيل التعارض بين الأقسام.</div>
+
+ <h3>يعني إيه Scale؟</h3>
+ <p>الـ Scale هو إن نمو البيزنس يبقى أسرع من نمو الاستثمار فيه: الإيراد يزيد أسرع من عدد الموظفين، أو يتحسن صافي هامش الربح أو نسبة <span class="en">LTV:CAC</span>. أغلب الشركات مش متبنية عشان تعمل Scale، وده طبيعي لو إنت Startup.</p>
+ <p>في الأول اعمل الحاجات اللي مش بتعمل Scale: ادّي كل عميل أحسن تجربة ممكنة واسأله إزاي تتحسن. اللي هتتعلمه من أول العملاء هو الأساس. لكن في لحظة معينة الطريقة اليدوية دي بتبقى عائق:</p>
+ <ul>
+  <li>عايز مبيعات أكتر؟ لازم تعيّن بياعين أكتر. عملاء أكتر من طاقة الدعم؟ تعيّن دعم أكتر. ده نمو مكلف ومش هيستمر.</li>
+  <li>لما الفريق يكبر، المعلومات اللي كانت في دماغ الناس عن العملاء بتتوه وهي بتنتقل من مدير لمدير.</li>
+ </ul>
+ <p>الحل مش إنك تبطّل تهتم بالعميل. الحل إنك تلاقي طريقة تانية (زي التواصل من واحد لكتير، أو إيميلات مفيدة باسم مدير الحساب) تديله تجربة ممتازة على نطاق واسع.</p>
+
+ <h3>ليه الكلمة دي انتشرت دلوقتي؟</h3>
+ <p>كل شركة بتجيب إيراد عندها RevOps أصلًا، كويس أو وحش. اللي اتغير إن العميل بقى أقوى (متوقع تجربة أسرع وشخصية أكتر)، والعملاء بيكلموا بعض (التجربة الحلوة أو الوحشة بتنتشر)، والشركات عندها بيانات كتير جدًا موزعة على أنظمة وفرق كتير. الـ RevOps بيوحّد ملكية الأنظمة والبيانات دي عشان تتحول لتجربة عميل ممتازة.</p>
+ <p>والفرق بينه وبين Sales Ops أو Marketing Ops أو CS Ops إن كل واحد من دول شايف حتة واحدة بس. الـ RevOps بيبص على التسويق والمبيعات وخدمة العملاء مع بعض.</p>
+
+ <h3>التأثير المركّب من غير فلوس زيادة</h3>
+ <p>لو حسّنت تحويل <span class="en">MQL → SQL</span> بنسبة ٥٪ في ربع سنة وكل حاجة بعدها ثابتة، التحسين ده بيتضاعف لحد آخر القمع. ومن غير ما تصرف دولار زيادة. وده بالظبط معنى الـ Scale.</p>
+ <p class="ex"><b>مثال من الكورس:</b> حلّل الحسابات المستهدفة حسب رقم اللمسة (Touchpoint). ممكن تلاقي إن أول ميتنج بيتحجز غالبًا بعد ١٥–١٦ لمسة، فتظبط الـ Sequences بتاعتك على العدد ده. أغلب الشركات يا إما بتعمل لمسات أكتر من اللازم، يا إما (وده الأغلب) أقل من اللازم.</p>
+
+ <h3>تبدأ منين لو اتطلب منك توحّد الـ RevOps؟</h3>
+ <ol class="steps">
+  <li><div><b>ابص على البيانات اللي عندك.</b> لو مفيش بنية تجمع البيانات، أول أولوية إنك تجهّز أنظمة وعمليات تجمعها. ومحتاج من البداية رؤية موحدة للعميل: هو مين، جه منين، وعملنا معاه إيه.</div></li>
+  <li><div><b>افهم الأول (Seek first to understand).</b> متغيرش حاجة على طول. ابدأ بقاعدة الحسابات: نظّفها، شيل المكرر، وحط ضوابط على مين بيدخّل بيانات. تنظيف البيانات بعدين أصعب بكتير.</div></li>
+  <li><div><b>حسّن جودة البيانات وبسّطها.</b> تسجيل موحد، واملأ الأماكن اللي البيانات مش بتتجمع فيها. مثلًا التجديد والتوسع غالبًا مش بيتقاسوا بنفس الدقة اللي بتتقاس بيها البيعة الجديدة.</div></li>
+  <li><div><b>افهم العمليات اللي بتطلّع البيانات دي.</b> ابص على معدلات التحويل والسرعة (Velocity)، ومعدلات التلاشي (Decay rates)، وشوف الحاجات واقفة فين.</div></li>
+  <li><div><b>فكّر من ناحية العميل.</b> هو عايز يحقق إيه في كل مرحلة؟ مين موجود من ناحيته ومن ناحيتنا؟ إحساسه إيه؟ واعمل الورشة دي مع قادة التسويق والمبيعات ونجاح العملاء والمنتج مع بعض.</div></li>
+ </ol>
+ <p>غالبًا هتكتشف إن عدم الكفاءة مش جاي من ناس وحشين أو تنفيذ ضعيف. جاي من إن كل قسم بيحاول يساعد العميل <b>بطريقته</b>. عدم التوحيد ده هو المشكلة.</p>
+
+ <h3>السرعة <span class="en">Speed</span> مش زي الـ <span class="en">Velocity</span></h3>
+ <div class="cols">
+  <div><h4>Speed</h4><p>إنت ماشي بسرعة قد إيه. زي العجلة على أول غيار: لفات كتير وتقدم قليل.</p></div>
+  <div><h4>Velocity</h4><p>بتوصل لهدفك في وقت قد إيه. لفات أقل بس كل لفة ليها قوة دفع.</p></div>
+ </div>
+ <p>كل البياعين وفريق الدعم بيجروا بأقصى سرعتهم أصلًا. الحل مش إنك تعصر مجهود أكتر منهم. الحل إن الـ RevOps يخليهم كلهم يشدّوا في نفس الاتجاه، وأحيانًا ده معناه إنك تبطّأ شوية. <b>وظيفة الـ RevOps تزوّد الـ Velocity مش الـ Speed.</b></p>
+ <p class="ex"><b>مثال التسعير (Quoting):</b> البيعة الجديدة والـ Upsell الاتنين في الآخر بيبعتوا عرض سعر. ليه يبقى ليهم عمليتين مختلفتين وبيانات مختلفة؟ الـ RevOps بيسأل: الشخص ده بيعمل إيه فعلًا على مكتبه؟ ويوحّد العملية.</p>
+
+ <h3>التعاطف شرط</h3>
+ <p>لازم تتعامل بفضول وتعاطف مع اللي بيشتغلوا على الأرض. عرض السعر مش فكرة نظرية، ده حاجة حد بيقعد يعملها. فرق الـ Ops اللي بتيجي بقواعدها وتقول "لأ مش كده" الناس بتسميها <b>Sales Prevention Department</b> (قسم منع المبيعات). الموظفين جوه الشركة عملاء كمان: سهّل عليهم عشان يخدموا العميل اللي برّه. التوازن المطلوب إنك تبني هيكل يجمع البيانات اللازمة من غير ما تزوّد العبء الإداري.</p>
+
+ <h3>قصص من الواقع</h3>
+ <div class="figs">
+  <div><div class="big">2×</div><p><b>Toast</b>: غيّروا بس ترتيب أولويات الـ Leads في النظام (نفس الـ Leads ونفس الناس)، فمعدل تحويل الـ Inbound اتضاعف ومعدل الفوز ما نزلش.</p></div>
+  <div><div class="big en" style="display:block;text-align:right">33% → 45%</div><p><b>Decay rate</b>: الـ MQL بتنشف بعد يوم ٤–٥، والـ SDRs كانوا بيشتغلوا عليها لحد يوم ٩–١٠. بطّلوا بعد يوم ٥، فالإيراد زاد ٣٣٪ في ربع من غير أي مصاريف زيادة.</p></div>
+  <div><div class="big">٦ أيام</div><p><b>العمولات</b>: صفقات متكررة بتاخد عمولة أكتر من مرة، وصفقات مش بتشتغل (Go-live). الحل: العمولة بعد التشغيل، وتسليم دافي لفريق النجاح، لأن العميل اللي يعدّي ٦ أيام من غير تواصل مش بيشغّل.</p></div>
+ </div>
+ <div class="sum">ابدأ صغير وبسرعة. المكاسب الصغيرة بتتراكم. وثّق، كرّر كلامك، والتزم. ولو مفيش حد RevOps في شركتك اللي نموذجها متكرر، اعتبر نفسك إنت الـ RevOps. الشغل في عزلة دلوقتي غلطة كبيرة.</div>
+</div></section>
+
+<section class="band" id="l2"><div class="in read">
+ <span class="num">الدرس ٢</span>
+ <p class="vids" dir="ltr">Mapping Your Flywheel · Optimizing Force and Friction · Advanced Uses of Friction</p>
+ <h2>تطبيق الـ RevOps على الـ Flywheel</h2>
+ <div class="sum">القمع بيخلص عند البيعة. العجلة مبتخلصش: العميل المبسوط بيجيب عملاء جداد. شغلك تزوّد القوة وتشيل الاحتكاك، ومش كل احتكاك وحش.</div>
+
+ <h3>من القمع للعجلة</h3>
+ <p>المشكلة في فرق الـ Ops المنفصلة إن مفيش حد شايف الدايرة كلها. القمع (Funnel) ليه بداية ونهاية، والعميل بيقع من تحت وخلاص. الـ Flywheel نموذج HubSpot للـ Inbound: <b>تجذب</b> الناس بمحتوى مفيد، <b>تتفاعل</b> معاهم وتحوّلهم لعملاء، <b>تسعدهم</b> فيحكوا لغيرهم، والكلام ده يجذب ناس جداد. الدورة دي مبتخلصش.</p>
+
+ <h3>ارسم العجلة بتاعتك: ٣ أسئلة</h3>
+ <div class="cols">
+  <div><h4>بتجذب الناس إزاي؟ Attract</h4><p>محتوى ومحادثات قيّمة تخليك مستشار موثوق. فكّر في الموقع والسوشيال ومواقع زي Yelp والـ Topic clusters وصفحات الـ Pillar، ولو عندك فروع: الكوبونات والنشرة. اكتب كل طريقة والمقياس بتاعها.</p></div>
+  <div><h4>بتتفاعل معاهم إزاي؟ Engage</h4><p>حلول ورؤى على قد ألمهم وأهدافهم. نقاط التواصل، سهولة الوصول للمعلومة، لازم يكلم موظف ولا فيه خدمة ذاتية، وسرعة الرد.</p></div>
+  <div><h4>بتسعدهم إزاي؟ Delight</h4><p>مساعدة ودعم يخلّوا العميل ينجح بعد الشرا. استبيانات NPS، ليه العملاء بيرجعوا، وتحليل الشكاوى.</p></div>
+ </div>
+
+ <h3>القوة <span class="en">Force</span></h3>
+ <p>أي برنامج أو استراتيجية بتسرّع العجلة، يعني الأماكن اللي الشركة بتستثمر فيها. والمفروض الاستثمار يميل ناحية <b>الإسعاد (Delight)</b>. الـ RevOps بيدوّر على فرص مش واضحة، زي إن التسويق والمبيعات يزقّوا ناحية الإسعاد.</p>
+ <p class="ex"><b>مثال HubSpot المهم:</b> البياع اللي عمولته مربوطة بالقفل بس هيبيع لأي حد حتى لو المنتج مش مناسبه. فعملوا حاجتين: <b>Commission clawback</b> (لو العميل لغى خلال ٨ شهور، البياع يرجّع العمولة)، وزوّدوا مكافآت البياعين اللي عملاءهم بيستمروا وأسعد. لما حوافز البياع تتربط بنجاح العميل على المدى الطويل، الإسعاد بيزيد والعجلة بتسرّع.</p>
+
+ <h3>الاحتكاك <span class="en">Friction</span></h3>
+ <p>أي حاجة بتبطّأ العجلة: الحواف الحادة، والتسليم بين فرق كتير. مثال لعبة المراجيح (Merry-go-round): متحتاجش الولد الكبير يزق أقوى، محتاج المراجيح نفسها تلف أسهل.</p>
+ <div class="cols">
+  <div><h4>احتكاك بيواجهه العميل</h4><p>انتظار طويل في الدعم · فورم محدش بيرد عليه · صعوبة إنه يلاقي معلومة في الموقع · يتكلم مع موظف في حاجة ممكن يعملها لوحده · تأخير في التسليم · عيوب في المنتج · أسعار عالية · رسوم مفاجئة</p></div>
+  <div><h4>احتكاك داخلي</h4><p>كل فريق ليه مصدر حقيقة (System of record) مختلف · صعوبة إنك تلاقي بيانات العميل · عمليات مكررة أو متعارضة · مفيش عمليات ثابتة جوه الفريق · دوران موظفين عالي · تعيين وتدريب مش كفاية</p></div>
+ </div>
+ <p>اعمل ليستة، رتّبها بالأولوية (سهولة الإصلاح أو حجم التأثير)، وابدأ بالأعلى على طول.</p>
+
+ <h3>الاستخدام المتقدم: الاحتكاك ممكن يبقى قوة</h3>
+ <p>لما تشيل احتكاك في حتة، غالبًا بيظهر احتكاك في حتة تانية. فشيل الاحتكاك محتاج تحليل تكلفة وعائد.</p>
+ <ul>
+  <li><b>مواعيد البدء</b>: الشركة بتبدأ مع العملاء يوم ١ و١٥ بس. ده احتكاك، بس البياع بيستخدمه: "عشان تبدأ ١٥، لازم العقد يتمضي قبل آخر الشهر". كده بقى قوة بتقفل الصفقات وبتظبط التوقعات.</li>
+  <li><b>فورم الباسبور</b>: لما خلّوا الناس يأكدوا في الأول إن معاهم كل الورق المطلوب، نسبة إكمال الفورم والرضا والـ NPS زادوا.</li>
+ </ul>
+ <div class="sum">كل تجربة قيمتها عالية فيها احتكاك. المشكلة الحقيقية هي الاحتكاك في مكان قيمته قليلة. القاعدة: كمية الاحتكاك تبقى على قد القيمة اللي بيضيفها. لو لسه بتبدأ، شيل الاحتكاك السلبي الأول، وبعدها ميّز بين السلبي والإيجابي.</div>
+</div></section>
+
+<section class="band" id="l3"><div class="in read">
+ <span class="num">الدرس ٣</span>
+ <p class="vids" dir="ltr">The Importance of the Sales and Marketing SLA · Creating an SLA for Your Teams · Optimizing Your SLA · Beyond the SLA</p>
+ <h2>محاسبة الفرق باتفاقية مستوى الخدمة (SLA)</h2>
+ <div class="sum">الـ SLA وعد في الاتجاهين: التسويق يسلّم عدد معين من الـ Leads (أو قيمة معينة)، والمبيعات تكلّمهم خلال وقت محدد. كده الاتنين بقوا مسؤولين مع بعض عن الإيراد.</div>
+ <div class="figs">
+  <div><div class="big">69%</div><p>من الشركات عالية الأداء بتقول إن توصيل أهداف الشركة للكل هو أهم طريقة لبناء فريق قوي.</p></div>
+  <div><div class="big">7%</div><p>بس من الموظفين في الشركة العادية عارفين يساهموا في أهداف الشركة إزاي.</p></div>
+ </div>
+ <h3>محتاج ٣ أرقام بس</h3>
+ <ol class="steps">
+  <li><div>معدل التحويل من <b>Lead</b> لـ <b>Opportunity</b>.</div></li>
+  <li><div>معدل التحويل من <b>Opportunity</b> لـ <b>بيعة مقفولة</b>.</div></li>
+  <li><div><b>متوسط قيمة البيعة</b>.</div></li>
+ </ol>
+ <p>بيهم بتحسب كام Lead مؤهل التسويق لازم يسلّم عشان توصل لهدف الإيراد. جرّب الحاسبة تحت.</p>
+ <p class="ex"><b>أرقام Mark Roberge في HubSpot:</b> كل بياع Mid-market بياخد ١٠٠ Lead في الشهر، فبيوصل لـ:</p>
+ <div class="bars" aria-label="قمع روبيرج">
+  <div class="bar"><span>Leads</span><i style="width:100%">100</i></div>
+  <div class="bar"><span>اتكلم معاهم</span><i style="width:50%">50</i></div>
+  <div class="bar"><span>مكالمة Discovery</span><i style="width:30%">30</i></div>
+  <div class="bar"><span>Demo</span><i style="width:15%">15</i></div>
+  <div class="bar"><span>عملاء</span><i style="width:7%">5</i></div>
+ </div>
+ <p>عندك ١٠ بياعين؟ يبقى التسويق لازم يسلّم ١٠٠٠ Lead في الشهر. والـ SLA الأساسي بيبقى كده:</p>
+ <div class="sum">"كل شهر، التسويق هيسلّم ١٠٠٠ Lead مؤهل للمبيعات، والمبيعات هتتواصل مع كل Lead خلال ٢٤ ساعة من استلامه."</div>
+ <p>والمبيعات بتتحاسب برضه. HubSpot عملوا داشبورد اسمه <b>"Don't be on it"</b> (متبقاش عليه): أي Lead متكلّمش خلال ٢٤ ساعة، أو Lead بقاله أسبوعين ومتكلّمش ٥ مرات، اسم البياع يظهر عليه.</p>
+
+ <h3>الترقية: قيمة الـ Lead بدل عدده</h3>
+ <p>لما التسويق كان بيتأخر عن الهدف، كان بيحوّل الـ Calls to action لتحميل كتب إلكترونية لأنها أسهل في التحويل، والمبيعات تسأل: فين طلبات الـ Demo؟ الحل إن كل Lead ياخد قيمة:</p>
+ <div class="formula">Lead value = close rate × average sale<br>eBook: 1% × $100,000 = $1,000 · Demo request: 3% × $100,000 = $3,000</div>
+ <p>كده الهدف بقى مثلًا "$300,000 قيمة Leads"، توصلها بـ ١٠٠٠ Demo أو ٣٠٠٠ eBook، مش فارقة. وكده التسويق بقى عنده <b>Revenue quota</b> زي المبيعات بالظبط.</p>
+ <p>وده بيتربط بـ <b>مصفوفة تأهيل الـ Leads (٢×٣)</b>: مناسب / مش مناسب (Good fit / Poor fit) × رافع إيده / جاهز للبيع / مش جاهز (Hand raisers / Sales-ready / Unready). اللي رافعين إيدهم غالبًا بيقفلوا بنسبة أعلى، فلو بيقفلوا ٣ أضعاف، احسبهم بـ ٣ أضعاف.</p>
+ <div class="sum">"كل شهر، التسويق هيسلّم $100,000 قيمة Leads للمبيعات، والمبيعات هتتواصل مع كل MQL خلال ٢٤ ساعة."</div>
+
+ <h3>تحسين الـ SLA</h3>
+ <ul>
+  <li><b>توزيع التسويق (Pacing)</b>: خط مستقيم طول الشهر. متجيبش كل الـ Leads في الأسبوع الأول وتنام، ولا تنام ٣ أسابيع وتعمل حملة في الآخر. سعة الـ Leads لازم تساوي سعة المبيعات. وممكن تغيّر شكل الخط حسب المواسم.</li>
+  <li><b>سرعة رد المبيعات</b>: الإجابة الصح "بأسرع ما يمكن". أغلب الشركات بتتصل بعد ٤٢ ساعة، والاتصال خلال ٥ دقايق بدل ٢٤ ساعة بيزوّد فرصة القفل ١٠٠٠ مرة (مش ١٠٠٠٪). <b>Huify</b> (٧ موظفين) طبّقت قاعدة الـ ٥ دقايق، حتى فريق نجاح العملاء كان بيرد، وكبّرت الإيراد ٦ أضعاف في سنة. ابدأ بأسرع وقت معقول وقلّله مع الوقت. و PeopleDoc نقلوا فريق الـ BDR للتسويق فزادت الميتنجات المؤهلة ٦٠٪.</li>
+  <li><b>لو محدش رد؟</b> حدّد تحاول تاني إمتى وكام مرة. لو معندكش بيانات كفاية، ابدأ بأبحاث السوق وتخمين معقول، وجهّز البنية، وقِس، وعدّل بعد ربع أو ستة شهور.</li>
+ </ul>
+
+ <h3>٤ مشاكل هتقابلك وحلها</h3>
+ <table class="stack">
+  <thead><tr><th>المشكلة</th><th>الحل</th></tr></thead>
+  <tbody>
+   <tr><td>الـ SLA عايز Leads أكتر من قدرة التسويق</td><td>زوّد <b>Marketing velocity</b>: ٣ روافع هي الحجم والسرعة ونسبة التحويل. احسب Leads لكل ساعة لكل نوع محتوى (Blog, eBook…) وحوّل الساعات للأعلى أداءً.</td></tr>
+   <tr><td>التسويق بيجيب أكتر من قدرة المبيعات</td><td>احسب <b>Sales velocity</b> (المعادلة تحت). لو الهدف $500K والـ Velocity $300K يبقى فيه مشكلة. التسويق يقدر يساعد في كل متغير فيها.</td></tr>
+   <tr><td>المبيعات بترفض Leads التسويق</td><td>الـ Lead المرفوض عمره ما يتساب. يرجع للتسويق يتربّى (Nurture)، والخلاف تحكم فيه <b>Judicial branch</b>: لجنة محايدة، يقودها COO أو CEO مش رئيس التسويق ولا المبيعات. ولو الشركة صغيرة يكفي قائد واحد محايد.</td></tr>
+   <tr><td>Leads التسويق مش كويسة</td><td>جودة الـ Lead من جودة الرسالة اللي جابته. محتوى كويس يجيب Leads كويسة. صلّح الرسالة.</td></tr>
+  </tbody>
+ </table>
+ <div class="formula">Sales Velocity = (# Opportunities × Average Deal Value × Win Rate) ÷ Sales Cycle Length</div>
+ <p class="ex">ولو الـ Win rate واطي، ممكن يكون التسويق بيجذب الناس الغلط. راجع الـ ICP وابحث في الصفقات اللي خسرتها عن صفات مش موجودة في عملائك.</p>
+</div></section>
+
+<section class="band" id="l4"><div class="in read">
+ <span class="num">الدرس ٤</span>
+ <p class="vids" dir="ltr">The Importance of Defining Your Sales Process · Defining Your Sales Process With the Buyer's Journey · Defining the Steps of Your Sales Process · Creating Your Sales Playbook · Evaluating Your Sales Process</p>
+ <h2>رسم عملية البيع (Sales Process)</h2>
+ <div class="sum">ابنِ العملية على رحلة المشتري مش على المنتج. كل مرحلة ليها Exit criteria من فعل المشتري، ومتسجّلة في الـ CRM. المنهجية (Methodology) هي الصلصة السرية فوقها، والـ Playbook بيوثّق الاتنين.</div>
+ <p><b>عملية البيع</b> هي خطوات واضحة وطرق تواصل بين الشركة والعميل المحتمل، من أول ما يعرف إنك موجود لحد ما يجدد. العميل مش عميل حقيقي غير لما تبقى عنده فرصة يمشي ويقرر يفضل.</p>
+ <p>أي صفقة "مختلفة" عن الصفقات اللي بتقفل غالبًا شبه الصفقات اللي مش هتقفل. عايز كل صفقاتك شبه بعض بشكل ممل. ومفارقة عملية البيع: <b>"Process كتير بيقتل فرق المبيعات، والفرق بتموت من غير Process"</b>.</p>
+
+ <h3>رحلة المشتري: "البيع هو الشرا"</h3>
+ <p>"Show up and throw up" أو "Alligator selling" (بق كبير وودان صغيرة) هو إنك ترمي نفس العرض على الكل. الصح إنك تفهم المشتري الأول: تحدياته، دوره، مين معاه في القرار، وبيتقاس بإيه (KPIs).</p>
+ <div class="cols">
+  <div><h4>Awareness · الوعي</h4><p>المشاكل والفرص اللي شاغلاه. بيوصفها إزاي؟</p></div>
+  <div><h4>Consideration · الدراسة</h4><p>فئات الحلول: يعيّن حد؟ يجيب استشاري؟ يشتري منتج؟</p></div>
+  <div><h4>Decision · القرار</h4><p>اختار فئة. هيختار على أساس إيه؟ الأرخص؟ الرائد؟ الأمرن؟</p></div>
+ </div>
+ <p class="ex"><b>مثال TINYpulse:</b> واحد شايف إن مكتبه ممل ومحتاج مهندس ديكور، وواحد عنده دوران موظفين وهيجيب استشاري، وواحد عايز سوفتوير يقيس الثقافة. التلاتة مؤهلين، بس كل واحد محتاج عرض مختلف تمامًا.</p>
+
+ <h3>تحدد الخطوات إزاي</h3>
+ <p>ارسم رحلة المشتري، وحدّد الأماكن اللي مش هيقدر يتقدم فيها من غير بياع. دي هي خطواتك. العملية حواجز جانبية (Guardrails) مش سكريبت للروبوتات. جاك ويلش قال إن Six Sigma مينفعش في القانون والمبيعات لأن "القيمة كلها في التباين".</p>
+ <p><b>Exit criteria</b>: اللي لازم يحصل عشان الصفقة تنتقل للمرحلة اللي بعدها، على قد التفاعل اللي شخص منطقي يشوفه معقول. بعدها خلّي كل مرحلة تعدّي من ٤ معايير:</p>
+ <div class="cols">
+  <div><h4>Required · إلزامية</h4><p>بتحصل في كل صفقة. شيل الـ Follow-up كخطوة منفصلة، وشيل المكرر.</p></div>
+  <div><h4>Factual · مبنية على فعل</h4><p>فعل حقيقي، إجابته نعم أو لا، مش إحساس.</p></div>
+  <div><h4>Inspectable · تقدر تتأكد منها</h4><p>فيها سجل في الـ CRM. اللي بيحصل جوه شركة العميل ومتقدرش تشوفه ميدخلش.</p></div>
+  <div><h4>Buyer-centric · من ناحية المشتري</h4><p>فعل من البياع ونتيجة عند المشتري.</p></div>
+ </div>
+ <p class="ex"><b>مثال:</b> مرحلة "Demo" تتحول لـ <b>"Product Evaluated"</b>، والـ Exit criteria: المشتري حضر الديمو وأسئلته اتجاوبت، وحجز ميتنج تاني قبل ما المكالمة تخلص، ورد على إيميل الملخص وأكد الخطوات. كده التوقعات (Forecast) بتبقى دقيقة: لو ٢١٪ بيقفلوا بعد المرحلة دي، الرقم هيفضل ثابت.</p>
+ <p>عدد المراحل؟ قد ما تحتاج. لو قليلة جدًا هيبقى عندك Pipeline "حامل ومبيولدش"، ولو كتير جدًا هتبقى معقدة على البياع.</p>
+
+ <h3>البيعة مش النهاية</h3>
+ <p>روبيرج بيسأل سؤالين: هل وفّيت بوعود القيمة؟ (لازم أكتر من ٨٠–٨٥٪ لما تسأل العميل بعد ٦–١٢ شهر)، وهل العملاء مربحين؟ (LTV:CAC وفترة الاسترداد). شركة فيها ١٠٠٠ عميل وبياعين اتنين عندها في الحقيقة "١٠٠٢ بياع". ولذلك فيه شركات بتعمل مراحل بعد الـ Closed-won: ٩ تسليم للتنفيذ، ١٠ تحت التنفيذ، ١١ اشتغل (Live).</p>
+
+ <h3>المنهجية والـ Playbook</h3>
+ <p>أحسن البياعين مش بيستخدموا منهجية واحدة. بيستخدموا <b>منهجية تكيفية (Adaptive)</b> حسب طريقة كلام المشتري:</p>
+ <table class="stack">
+  <thead><tr><th>المشتري بيتكلم عن</th><th>المنهجية</th></tr></thead>
+  <tbody>
+   <tr><td>احتياجات واضحة</td><td>Needs-based: اسأل عن إيه وليه وإزاي، ووصّل المنتج بالاحتياج</td></tr>
+   <tr><td>مشاكل وشكوى</td><td>Solution-based: تبنوا الحل مع بعض</td></tr>
+   <tr><td>أهداف ومشاريع محددة</td><td>Objective-based: ساعده يحقق أهدافه</td></tr>
+   <tr><td>فرصة لسه مش شايفها</td><td>Insight-based</td></tr>
+  </tbody>
+ </table>
+ <p><b>الـ Playbook</b> فيه ٤ حاجات: <b>إيه اللي لازم يعرفه</b> (المنتج والمنهجية والـ Personas)، <b>يعمل إيه</b> (الخطوات والتكتيكات)، <b>يقول إيه</b> (الرسائل والأسئلة والـ Talk tracks)، <b>يوري إيه</b> (Whiteboard وفيديو ومحتوى بصري بدل الـ Pitch deck). وفيه كمان مصفوفة <b>Pain–Persona–Feature–Content</b>: لكل Persona، إيه ألمه، وإيه الميزة اللي بتحله، وإيه المحتوى اللي بيحكي ده. الـ Playbook الكويس رقمي وتفاعلي وفيه فيديو ودايمًا متحدّث (Evergreen).</p>
+
+ <h3>تقييم العملية: ٣ حالات</h3>
+ <div class="cols">
+  <div><h4>Humming · شغالة</h4><p>أكتر من ٨٠٪ من البياعين بيحققوا التارجت، والجداد بيوصلوا بسرعة، ومحدش بيشتكي. خليك صاحي برضه.</p></div>
+  <div><h4>Experimenting · بتجرّب</h4><p>تجارب سريعة وتحسين مستمر: تحليل الخسارة، تقلّد اللي بيعمله الأفضل، A/B test.</p></div>
+  <div><h4>Thrashing · متخبطة</h4><p>تنط من "حل" لحل. ده مدمّر ومينفعش يحصل أبدًا.</p></div>
+ </div>
+ <p>راجع العملية كل ٣ شهور على الأقل، واسأل العملاء اللي كسبتهم واللي خسرتهم: ليه؟</p>
+</div></section>
+
+<section class="band" id="l5"><div class="in read">
+ <span class="num">الدرس ٥</span>
+ <p class="vids" dir="ltr">Defining Data Processes · Establishing a Data Governance Framework · Managing Your Tech Stack</p>
+ <h2>إدارة الأنظمة: العملية الأول، بعدها البيانات، بعدها الأدوات</h2>
+ <div class="sum">الأدوات بتسرّع أي عملية موجودة. لو العملية مش واضحة، هتسرّع في الاتجاه الغلط. الترتيب: تعريف العملية ← حوكمة البيانات ← إدارة الأدوات (Tech stack).</div>
+
+ <h3>١. تعريف العمليات</h3>
+ <p>احمِ نموذج البيانات (Data model) بتاعك جدًا. لو اتلخبط، مش هتعرف مين عملائك ومين Prospects جوه نفس الحساب، ولا توزّع الحسابات، ولا حتى تعزم الناس على مؤتمرك. ابدأ بالأسئلة: إيه عملية توجيه الـ Leads؟ والتقييم (Lead scoring)؟ فيه ABM؟ التقسيم (Segmentation)؟ تقييم الحسابات؟ بيانات النية (Intent)؟ اتفقوا على خطوة ١، ٢، ٣، وبعدها شوف الأنظمة هتدعمها إزاي.</p>
+ <p>وسّع خريطة البيع لقدام (الـ Leads جاية منين) ولورا (بيحصل إيه بعد القفل)، وركّز على <b>التسليمات (Handoffs)</b> وأي مكان فيه معدل تحويل. هناك لازم كل الناس تتفق على التعريفات.</p>
+ <p class="ex"><b>مثال:</b> المالية والتسويق طلّعوا تقريرين مختلفين عن الـ SQL، وكل واحد شايف التاني غلطان. الحقيقة إن التقريرين صح، بس كل واحد مستخدم تعريف مختلف للـ SQL.</p>
+
+ <h3>٢. حوكمة البيانات <span class="en">Data Governance</span></h3>
+ <p>إطار داخلي بيدير <b>إتاحة البيانات وقابليتها للاستخدام وسلامتها وأمانها</b>، وبيحط معايير وسياسات للوصول ليها. وإنت كقائد RevOps اللي بتقوده.</p>
+ <p><b>قاموس البيانات (Data dictionary)</b>: غالبًا Spreadsheet، الأعمدة فيه الأنظمة والصفوف الحقول (Fields). ليه؟ لأن نظام بيقول "postal code" والتاني "zip"، وواحد "state" والتاني "region". القاموس الكويس فيه:</p>
+ <ol class="steps">
+  <li><div>أهم نقاط البيانات.</div></li>
+  <li><div>اسم الحقل في كل نظام.</div></li>
+  <li><div>إزاي الحقول دي متربطة بين الأنظمة.</div></li>
+  <li><div>البيانات بتمشي في أي اتجاه.</div></li>
+  <li><div>أنهي أداة هي الـ System of record لكل حقل.</div></li>
+ </ol>
+ <p>الضوابط: مش أي حد يمسح أو ينشئ، فيه حقول إلزامية قبل الإدخال، والمزامنة في اتجاه معين وليها مسؤول. ومش كل حقل حد يطلبه يتضاف، لأنك كده بتراكم <b>Tech debt</b>.</p>
+ <div class="sum">"مينفعش تضيف البساطة، لازم تشيل التعقيد." خليك على الـ Vanilla (الإعدادات الجاهزة) على قد ما تقدر. وقبل أي تخصيص (Customization) اسأل: هل هيحرك النتائج فعلًا؟ وهل مستعد للصيانة والتعقيد اللي هييجوا بعده؟ نظام Salesforce عمره ١٠ سنين ومليان تخصيصات زي برج Jenga: تشيل حتة يمكن كله يقع.</div>
+ <ul>
+  <li><b>طلب حقل جديد؟</b> قول له تمام، بس هتقدّم لي التقرير بتاعه كل أسبوع. بعد ٥–٦ شهور محدش بيتابعه، فامسحه.</li>
+  <li><b>متسألش "عايز تقارير إيه؟"</b> اسأل "عايز تعرف إيه؟" ودوّر على البيانات اللي تجاوب.</li>
+  <li><b>المؤشرات</b>: الإيراد مؤشر متأخر (<b>Lagging</b>). دوّر على المؤشرات السابقة (<b>Leading</b>) اللي بتتحول له، زي عدد تذاكر الدعم كمؤشر بدري على الـ Churn.</li>
+  <li><b>البيانات حكاية مش أرقام</b>: ١٠٠ ألف زيارة فجأة، والـ Bounce ٩٩٪، ومن بلد معروف بالبوتات؟ دي مش مكسب، دي بوتات.</li>
+ </ul>
+
+ <h3>٣. إدارة الأدوات <span class="en">Tech Stack</span></h3>
+ <p>كل شركة عندها CRM أصلًا، حتى لو Excel أو دماغ حد. الغالب إنك هتورث Stack متلخبط لأن كل قسم جاب أدواته. الفرق بينك وبين الـ IT: الـ IT بيخلّي الحاجة تشتغل، إنما الـ RevOps بيسأل <b>ليه</b>: كفاءة الإيراد، وشفافية البيانات، واستخدام مسؤول للأدوات.</p>
+ <ul>
+  <li><b>اعملها يدوي الأول</b>: متصرفش ١٠ ساعات تأتمت حاجة بتاخد ٣٠ دقيقة.</li>
+  <li><b>Value stream map</b>: ارسم العميل بيعدّي على ٧ أنظمة من غير فايدة. بالشكل ده النقاش عن تقليل الأدوات بيبقى أسهل من إنك تقول "هشيل ٤ أنظمة".</li>
+  <li><b>الـ Ops يوافق على الأدوات</b> حتى لو مش ماسك الميزانية، بالتنسيق مع المالية والـ IT. ممنوع أي حد يشترك في أداة على كارت الشركة من غير موافقة.</li>
+  <li><b>Platform مقابل Point solutions</b>: لو الـ CRM فيه الخاصية حتى لو أبسط، التكامل وتوفير التعقيد والتكلفة أهم. الأدوات المنفصلة الكتير بتعمل "Spaghetti system".</li>
+  <li>احذر "الرومانسية" مع أداة صرفت فيها وقت كتير. رحلة العميل لازم تحس إنها خط مستقيم على قد ما يمكن.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="l6"><div class="in read">
+ <span class="num">الدرس ٦</span>
+ <p class="vids" dir="ltr">Learning the Language of Business · The Cost of Poor Quality · The A3 (11x17) Template · Learning to Persuade</p>
+ <h2>توصيل قيمة الـ RevOps للإدارة</h2>
+ <div class="sum">الـ Operations مش باينة، بس العميل حاسس بيها، والإدارة شايفاها مصروف. شغلك إنك تترجمها لأصول بتجيب إيراد. وده ٤ نصايح: اتكلم بلغة البيزنس، اربط بالفلوس، اعرض بالصور والنقط، واتقن الكلام والإقناع.</div>
+
+ <h3>نصيحة ١: اتعلم لغة البيزنس (المحاسبة)</h3>
+ <p>المحاسبة هي تسجيل وتحليل وتفسير المعلومات المالية بشكل منهجي. أمريكا ماشية بـ GAAP (من FASB)، وأغلب العالم بـ IFRS (من IASB). وفيه ٣ قوائم:</p>
+ <div class="cols">
+  <div><h4>الميزانية · Balance sheet</h4><p>صورة للوضع المالي في لحظة معينة.<br><b class="en">Assets = Liabilities + Equity</b><br>الأصول: متداولة (كاش، أوراق مالية، مستحقات، مخزون) وثابتة (مباني، معدات، وأصول غير ملموسة). ومتترتبة حسب السيولة. الإهلاك والاستهلاك (D&A) حسابات بتقلّل قيمة الأصول.<br>الالتزامات: متداولة (أقل من سنة)، وغير متداولة، ومحتملة (زي الضمان).<br>حقوق الملكية: رأس المال والأرباح المحتجزة.</p></div>
+  <div><h4>قائمة الدخل · Income statement</h4><p>الإيراد والمصاريف خلال فترة.<br>الإيراد (Top line) − تكلفة البضاعة (COGS) = <b>مجمل الربح</b><br>مجمل الربح − المصاريف التشغيلية = <b>الدخل التشغيلي</b><br>± إيرادات ومصاريف تانية = الدخل قبل الضرايب<br>− الضرايب = <b>صافي الدخل</b> (لو موجب بيروح للأرباح المحتجزة)</p></div>
+  <div><h4>التدفق النقدي · Cash flow</h4><p>الفلوس الداخلة والخارجة.<br><b class="en">Operating CF = Net income + D&A − Δ Working capital</b><br>رأس المال العامل = الأصول المتداولة − الالتزامات المتداولة.<br>وفيه كمان تدفق الاستثمار (شرا مباني ومعدات) وتدفق التمويل (ديون وأسهم وتوزيعات).</p></div>
+ </div>
+ <p><b>الترجمة لشغلك:</b> تقليل تكلفة اكتساب العميل يزوّد <b>الدخل التشغيلي</b>، والبيع للعملاء الحاليين يزوّد <b>الإيراد (Top line)</b>، وزيادة المبيعات من غير ما تكبّر الفريق تقلّل <b>المصاريف التشغيلية</b>. وأغلب اقتراحاتك هتزوّد الأصول من غير ما تزوّد الالتزامات بنفس النسبة.</p>
+
+ <h3>نصيحة ٢: تكلّم بالفلوس، وتكلفة الجودة الضعيفة</h3>
+ <p>كلمة "هنبقى أكفأ" لوحدها كلام فاضي. لازم تربطها بفلوس اتوفرت أو اتكسبت. في Lean Six Sigma بيقولوا <b class="en">Y = f(X)</b>: الـ Y هو هدف الشركة المالي، والـ X هو المبادرة بتاعتك اللي بتأثر عليه.</p>
+ <p><b>Cost of Poor Quality (COPQ)</b> بيحسب التكلفة اللي كانت هتختفي لو كل حاجة مثالية، وليه ٤ فئات:</p>
+ <div class="cols">
+  <div><h4>Caironal failure · فشل داخلي</h4><p>قبل ما المنتج يوصل للعميل: مشروع اتلغى في النص، أو خشب اتشرخ واترمى، أو هدر.</p></div>
+  <div><h4>External failure · فشل خارجي</h4><p>بعد الشرا: درس فيه غلط ولازم يتعاد، أو دولاب مقاسه غلط. وكمان بيضيّع ثقة العميل.</p></div>
+  <div><h4>Appraisal · الفحص</h4><p>تكلفة إنك تمنع الفشل الداخلي يتحول لخارجي، زي فحص الجودة.</p></div>
+  <div><h4>Prevention · الوقاية</h4><p>تكلفة تقليل كل اللي فات. اعرض اقتراحك على إنه وقاية هتوفر أكتر ما بتكلّف.</p></div>
+ </div>
+ <p>الطريقة: خُد مشكلة، قسّمها مهام، احسب الوقت × أجر الساعة + المواد، واضرب الناتج في عدد مرات حدوثها في السنة.</p>
+ <p class="ex"><b>المثال الكامل (مهم للامتحان):</b> بياع عايز يتحول لـ Ops. التارجت بتاعه $120K والمرتب المطلوب $100K، يعني الشركة محتاجة تعوّض $220K. باقي الفريق ١٠ بياعين، وكل واحد بيضيّع ساعة إدخال بيانات في اليوم × ٢٦٠ يوم = <b>٢٦٠٠ ساعة</b> × $50 = <b>$130K</b> بتدفعها الشركة على شغل إداري. لو هو استلم الشغل ده بـ $100K، الشركة وفّرت $30K. والـ ٢٦٠٠ ساعة = ٥٠ ساعة × ٥٢ أسبوع = سنة بيع كاملة، يعني تعوّض التارجت بتاعه. وده كله قبل أي تحسين.</p>
+
+ <h3>نصيحة ٣: صور ونقط، وقالب A3</h3>
+ <p>المديرين مشغولين ومش هيقروا نص طويل. استخدم Canva أو Piktochart أو فريلانسر من Fiverr أو Upwork. ولو مش قادر تكتب فكرتك في صفحة واحدة، يبقى إنت لسه مش فاهمها.</p>
+ <p><b>قالب A3</b> (من تويوتا، ورقة A3 أو 11×17):</p>
+ <div class="cols">
+  <div><h4>الشمال: ليه؟</h4><p><b>Background</b>: المشكلة<br><b>Current conditions</b>: الوضع الحالي بالأرقام والرسوم<br><b>Goals/Target</b>: الوضع المطلوب<br><b>Analysis</b>: إيه سبب الفجوة؟ (٥ Whys و Fishbone)</p></div>
+  <div><h4>اليمين: الحل</h4><p><b>Proposed countermeasures</b>: جدول، صف لكل سبب جذري<br><b>Plan</b>: جدول زمني ومسؤوليات (DARCI)<br><b>Follow-up</b>: هتقيس النجاح إزاي وكل قد إيه</p></div>
+ </div>
+ <div class="warn"><b>الغلطة الشائعة:</b> إنك تجيب حل مقرر قبل كده وتملا بيه الـ A3 كأنه فورم. الـ A3 أداة عشان <b>تطوّر</b> الفكرة مش عشان <b>توثقها</b>. مثلًا لما تسأل ٥ مرات "ليه؟" ممكن تكتشف إن المبيعات أصلًا مكانتش تعرف إن التسويق بيبعتلها Leads، يعني المشكلة في الأنظمة مش في الثقة.</div>
+ <ul>
+  <li><b>Fishbone</b> (عضمة السمكة): ٦ ضلوع هي الناس، والطرق (Methods)، والمواد، والمعدات، والبيئة، والإدارة. ورقّم كل سبب جذري.</li>
+  <li><b>التوقيعات</b>: فوق الـ Countermeasures خانات للأحرف الأولى والتاريخ. لِم توقيعات مديرك والناس اللي استشرتهم قبل ما تروح للإدارة العليا.</li>
+  <li><b>DARCI</b>: Decision makers (موافقة وفيتو)، Accountable (إنت)، Responsible (اللي بينفذوا)، Consulted (اللي بيدّوا رأي)، Informed (اللي لازم يفضلوا عارفين).</li>
+ </ul>
+
+ <h3>نصيحة ٤: اتقن الكلام والإقناع</h3>
+ <p>Toastmasters، وكتاب "How to Win Friends and Influence People" لديل كارنيجي، و"How to Get Your Point Across in 30 Seconds or Less" لميلو فرانك. المهارات "الناعمة" مهمة، وفيه ناس عباقرة اتعدّت عليهم الترقية بسببها.</p>
+ <p><b>Monroe's Motivated Sequence</b> (٥ خطوات):</p>
+ <ol class="steps">
+  <li><div><b>Attention</b>: جملة افتتاحية قصيرة تشد. "بصيت على معدلات التحويل، وإحنا سايبين فلوس على الترابيزة."</div></li>
+  <li><div><b>Need</b>: المشكلة بالرسوم من الـ A3، لحد ما الكل يحس إنها لازم تتحل حالًا.</div></li>
+  <li><div><b>Satisfaction</b>: الحل في جملة واحدة واضحة جدًا.</div></li>
+  <li><div><b>Visualization</b>: صوّر الدنيا بعد الحل. "الـ Pipeline هيزيد ١٥٪". ومتقولش أرقام معندكش بيانات تثبتها.</div></li>
+  <li><div><b>Action</b>: اطلب حاجة محددة. "نحجز ميتنج ٣٠ دقيقة؟"</div></li>
+ </ol>
+ <p><b>Prewiring</b>: قابل كل واحد من المديرين لوحده قبل الاجتماع الكبير. كده يبقى عندك مؤيدين يردّوا على الاعتراضات، ومحدش يشكك الباقيين، وممكن واحد منهم يحطك على الأجندة ويبقى راعي ليك (Executive sponsor).</p>
+</div></section>
+
+<section class="band" id="l7"><div class="in read">
+ <span class="num">الدرس ٧</span>
+ <p class="vids" dir="ltr">How Silos Impede You From Delivering Delightful Customer Experiences · Breaking Down Silos and Fueling the Flywheel With Your RevOps Team</p>
+ <h2>هيكلة فريق الـ RevOps</h2>
+ <div class="sum">الفجوات بين الأقسام بتبقى جزء من تجربة العميل. الحل إن الفرق تتوحد تحت قائد واحد، أو على الأقل يبقى فيه إيقاع تشغيل (Operating cadence) منتظم، واستراتيجية Customer-in، ومحاسبة بمقاييس العميل.</div>
+ <p><b>تجربة العميل (CX)</b>: انطباع العميل عن البراند كله في كل مراحل رحلته. و<b>الـ Silo</b>: مجموعة أو قسم معزول بيشتغل بعيد عن الباقيين بشكل بيعطّل التواصل والتعاون.</p>
+ <div class="figs">
+  <div><div class="big">2009</div><p>المنتج لازم يكون أحسن من المنافس ١٠ مرات.</p></div>
+  <div><div class="big">2019</div><p>تجربة العميل هي اللي لازم تكون أحسن ١٠ مرات (Brian Halligan).</p></div>
+ </div>
+ <p class="ex"><b>Casper:</b> المرتبة جت ملفوفة لحد البيت، ومعاها إمكانية إرجاع. العميلة هترشحهم لصحابها بسبب التجربة مش بسبب المرتبة. <b>الفندق في الهند:</b> لما وصلوا الفرع التاني كانوا عارفين مين بيشرب قهوة ومين شاي ومين عصير إيه. ده التسليم المثالي.</p>
+
+ <h3>ليه الـ Silos بتتكوّن، وبتكلّف إيه</h3>
+ <p>الشركات بتكبر بسرعة، فكل قسم بيتنظم من غير ما يبص يمين وشمال. النتيجة ميتنجات أكتر، وناس أكتر، ومشاريع و PMO، وقرار بطيء فتنفيذ بطيء. ولما الـ Ops يبقى مسؤول قدام البيزنس كله، كل قائد يبدأ يقول "أنا محتاج Ops بيرجعلي أنا" ويتعمل Silo جديد. حتى شركة فيها ١٠ أشخاص، فيها واحد تسويق وواحد مبيعات وواحد نجاح عملاء، محتاجة شخص Ops.</p>
+ <p><b>اختبار سريع:</b> اسأل كل فريق Go-to-market عن رؤيته. المبيعات هتقول "$100M"، والتسويق "Leads أكتر"، والنجاح "NPS عالي". لو كلمة "العميل" مش موجودة في رؤيتهم كلهم، يبقى إنتم شغالين Silos.</p>
+ <p>مبدأ HubSpot: <b class="en">CV &gt; EV &gt; Team &gt; Me</b>. قيمة العميل قبل قيمة الشركة، قبل فريقي، قبلي أنا.</p>
+
+ <h3>الهيكلة: رسمية أو غير رسمية</h3>
+ <div class="cols">
+  <div><h4>رسمي</h4><p>Marketing و Sales و CS والـ Ops بتوعهم تحت قائد واحد (HubSpot سمته Flywheel team). نقط التسليم هي أخطر نقط، والتوحيد بيخليك تركز عليها. ولو مش ممكن: الـ RevOps يرجع لنفس الشخص اللي بيرجعله رؤساء التلات أقسام.</p></div>
+  <div><h4>غير رسمي</h4><p>إيقاع منتظم: قادة الأقسام يتقابلوا ويقرروا. في HubSpot اجتماع كل أسبوعين لقادة التسويق والمبيعات والنجاح والدعم والـ RevOps. والـ RevOps هنا "Mindset" عند أي حد في الـ Ops.</p></div>
+ </div>
+ <p><b>المحاذاة أهم من الاستراتيجية.</b> لما كل فريق يبقى ليه خطة، بيحصل سوء فهم وشغل مكرر وأولويات متعارضة. لازم أي حد من أول موظف في الخط الأمامي لحد الـ SVP يعرف الاستراتيجية والـ True north. و HubSpot بتعزم عميل في كل اجتماع إدارة، وعملت فريق Voice of the Customer.</p>
+
+ <h3>استراتيجية Customer-in مقابل Function-out</h3>
+ <p>الـ <b>Customer-in</b> بتجيب العملاء بتجربة سلسة. الـ <b>Function-out</b> بتسهّل على كل قسم لوحده، فالعميل يتبهدل. والخطوات ٤:</p>
+ <ol class="steps">
+  <li><div><b>Winning aspiration</b>: النجاح شكله إيه بعد ٣–٥ سنين؟ (عند HubSpot: "Deliver delightful customer experiences at scale"، وخدت ٣ شهور.)</div></li>
+  <li><div><b>هنلعب فين</b>: الفرق تركز على إيه، وإيه اللي هنأجله.</div></li>
+  <li><div><b>هنكسب إزاي</b>: الاستراتيجيات والتكتيكات السنوية.</div></li>
+  <li><div><b>هنقيس إيه</b>: إيه المقاييس، وإيه اللي بيحركها؟</div></li>
+ </ol>
+ <p>"أنت لسه موصّلتش الرسالة كفاية لحد ما تزهق من صوتك وإنت بتقولها" (Alison Elworthy). وقيس اللي يهم: مش بس ARR والـ Leads، كمان عدد العملاء الداخلين والخارجين كل ربع وليه، والـ NPS للتجربة كلها. ومفيش وقت مثالي تبدأ فيه: هتقول "يا ريتنا عملناها بدري"، بس غالبًا مكنتش هتقدر.</p>
+</div></section>
+
+<section class="band" id="l8"><div class="in read">
+ <span class="num">الدرس ٨</span>
+ <p class="vids" dir="ltr">How to Prioritize Hiring for RevOps · Identifying RevOps Candidates · Cairoviewing RevOps Candidates</p>
+ <h2>توظيف أعضاء فريق الـ RevOps</h2>
+ <div class="sum">٣ أنواع مرشحين. القادة للمدى الطويل، والمتخصصين للاحتياج الفوري. وظّف حد يكمّل نقط ضعفك، وخلّي الإنترفيو مقنن وبيشبه الشغل الحقيقي.</div>
+ <table class="stack">
+  <thead><tr><th>النوع</th><th>هو مين</th><th>إمتى توظفه</th></tr></thead>
+  <tbody>
+   <tr><td><b>Experienced operations leader</b></td><td>عمل Scale لشركة قبل كده وجايب Best practices. أغلب المشاكل مش "فريدة": كل شركة محتاجة Lead distribution و Lead scoring.</td><td>لما تبني قيادة للمدى الطويل وعندك ميزانية. استثمار طويل ومحتاج Onboarding.</td></tr>
+   <tr><td><b>Transitioning generalist</b></td><td>جاي من مجال تاني وعنده مهارات تقنية واستراتيجية. أغلب ناس الـ Ops بدأوا كده. أحسن مصدر: Sales engineers والـ Technical sales consultants.</td><td>لما تحتاج حد بسرعة أو الميزانية قليلة، ويكبر لقائد مع الوقت.</td></tr>
+   <tr><td><b>Credentialed specialist</b></td><td>معرفة عميقة في حاجة واحدة، وعليها شهادة (زي System admin).</td><td>احتياج فوري. الأدمن تعيين مهم بدري، بس كبّر الجزء ده <b>ببطء</b> لأن الأدمنز بيحبوا يبنوا فبيزوّدوا التخصيص.</td></tr>
+  </tbody>
+ </table>
+ <p>الفريق بيتكون من ٣ فئات بتتوازن مع بعض: اللي بينفذوا المهمة، وناس الأنظمة (Systems)، وناس التحليل (Analytics). خطّط للمشاكل اللي هتظهر في الـ ٦–١٢ شهر الجايين.</p>
+ <p><b>At-desk process</b>: شخص الـ Sales Ops لازم يعرف كل زرار وكل كليك البياع بيعمله على مكتبه، حتى لو هو مش بيبيع.</p>
+
+ <h3>تحديد المرشح</h3>
+ <ul>
+  <li>كن صريح مع نفسك في نقط قوتك وضعفك، ووظّف حد يكمّلك. لو إنت جاي من المبيعات، هات حد من Customer success عنده مهارة بناء فريق.</li>
+  <li>اللي جاي من برّه: متفترضش إن اللي نجح في شركتك القديمة هينجح هنا.</li>
+  <li>إنت كخبير داخلي هتبقى "المرشد السياحي": عارف كل قرار وحش اتاخد وليه، وهو جايب الـ Best practices.</li>
+  <li>للـ Generalist: الأهم سجل نجاح في التعامل مع أدوات وأنظمة كتير، مش شهادة في أداة معينة.</li>
+ </ul>
+
+ <h3>الإنترفيو: ٣ مراحل</h3>
+ <p>فيه ٣ أنواع تقييم: <b>شخصية</b> (إيه اللي بيحفّزه)، <b>سلوك</b> (هيشتغل إزاي مع الفريق)، <b>مهارات</b> (هو فين دلوقتي وينفع يتدرب ولا لأ).</p>
+ <ol class="steps">
+  <li><div><b>تأكد من الخلفية التقنية</b>: مش لازم خبرة Ops، لازم يحب يحل المشاكل المعقدة بالبيانات والأنظمة. ودوّر على المشاريع اللي عملها برّه وصفه الوظيفي.</div></li>
+  <li><div><b>Skills assessment كواجب في البيت (Take-home)</b>: مسألة أو Sandbox. الأهم طريقة التفكير مش الإجابة الصح.</div></li>
+  <li><div><b>إنترفيو وش لوش بأسئلة مقننة</b>: انسى التشابه أو الاختلاف الشخصي والثقافي، وركّز على هيأدّي إزاي.</div></li>
+ </ol>
+ <p>وفكّر كمان: دورك إنت هيتغير إزاي؟ هتبقى مدير بس، ولا هتفضل "Doer" بتشتغل بإيدك؟</p>
+</div></section>
+
+<section class="band" id="l9"><div class="in read">
+ <span class="num">الدرس ٩</span>
+ <p class="vids" dir="ltr">Improving Your RevOps Strategy · Turning Opportunities Into Goals · Establishing Daily Priorities</p>
+ <h2>تقييم وتحسين استراتيجية الـ RevOps</h2>
+ <div class="sum">الـ RevOps دايرة مبتخلصش من ٣ عناصر: اجمع بيانات تكشف الفرص، وصّلها للإدارة واتفقوا على خطة، ووحّد الفرق على مقاييس وأهداف مشتركة. بعدها قيس وكرّر.</div>
+ <ol class="steps">
+  <li><div><b>أنظمة تجمع البيانات</b> اللي تكشف فرص النمو.</div></li>
+  <li><div><b>توصيل الفرص للإدارة</b> والالتزام بخطة.</div></li>
+  <li><div><b>محاذاة الفرق</b> حول مقاييس وأهداف مشتركة.</div></li>
+ </ol>
+ <ul>
+  <li>تابع التحويلات لحد الإيراد. لو هدف ما اتحققش، ارجع بالعكس: محتاج Focus group؟ ولا تكلم الموظفين؟ هما غالبًا عارفين الإجابة.</li>
+  <li>لو الفرص كتير وكلها مهمة، ابدأ باللي <b>تقدر تقيسه</b>: عدد الكليكات في فورم "Contact us"، ونسب التسرب، وطول الصفقة، والصفقة قاعدة قد إيه في المراجعة القانونية، وسرعة الرد، واستخدام العميل للمنتج.</li>
+  <li><b>عملية البيع دايمًا أولوية</b>، لأنها قلب الإيراد. ثبّت Pipeline يمكن التنبؤ بيه الأول، وبعدها ابتكر في نجاح العملاء.</li>
+  <li>راقب تغيّر سلوك العملاء، واعمل Journey mapping كل ١٢ شهر على الأقل.</li>
+  <li>لما الدنيا تستقر وتبقى ماكينة متزيّتة، روح للفرص الجديدة: سوق جديد أو شريحة عملاء جديدة، وابدأ الدورة من الأول.</li>
+ </ul>
+
+ <h3>من الرؤية البعيدة للمهام اليومية</h3>
+ <p>الـ RevOps استثمار من <b>سنة لـ ٣ سنين</b>، ومش هتثبت قيمتك فورًا. زي الإعلانات بالظبط، العائد بيبان بعد شهور. النتيجة اللي هتبان: تكلفة الـ Lead تقل، والتحويل يزيد، والـ LTV يزيد. والهدف إن بعد ١٨ شهر الشغل يبقى أسهل مش أصعب.</p>
+ <div class="bars">
+  <div class="bar"><span>٣ سنين</span><i style="width:100%">رؤية طويلة</i></div>
+  <div class="bar"><span>سنة</span><i style="width:75%">أهداف سنوية</i></div>
+  <div class="bar"><span>ربع سنة</span><i style="width:50%">Quarterly rocks</i></div>
+  <div class="bar"><span>يوم</span><i style="width:28%">٣ أولويات</i></div>
+ </div>
+ <p>فريق Chloe كل يوم الصبح بيحدد ٣ حاجات يخلّصها النهارده ويبلّغ بيهم الـ CEO والفرق، ولو جه حاجة طارئة يعملوا مقايضة (Trade-off) ويقولوا "لأ" للمقاطعات. واعمل <b>Stop-doing list</b>: أقصر من الـ To-do وأقوى. وابدأ بأي حاجة زي الـ MVP، شوف بتشتغل إزاي، وحسّن.</p>
+</div></section>
+
+<section class="band" id="calc"><div class="in">
+ <h2>الحاسبات: طبّق بأرقامك</h2>
+ <p class="lead read">غيّر الأرقام والنتيجة هتتحسب على طول. الأرقام اللي موجودة مثال بس.</p>
+ <div class="calc">
+  <div>
+   <h3>حاسبة الـ SLA</h3>
+   <div class="field"><label for="goal">هدف الإيراد الشهري ($)</label><input id="goal" type="number" inputmode="decimal" value="100000"></div>
+   <div class="field"><label for="deal">متوسط قيمة الصفقة ($)</label><input id="deal" type="number" inputmode="decimal" value="5000"></div>
+   <div class="field"><label for="o2c">معدل التحويل Opportunity ← بيعة (%)</label><input id="o2c" type="number" inputmode="decimal" value="25"></div>
+   <div class="field"><label for="l2o">معدل التحويل Lead ← Opportunity (%)</label><input id="l2o" type="number" inputmode="decimal" value="20"></div>
+   <div class="field"><label for="hrs">المبيعات تتواصل خلال (ساعة)</label><input id="hrs" type="number" inputmode="decimal" value="24"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>صفقات محتاجها في الشهر</span><b id="r1">–</b></div>
+   <div class="row"><span>Opportunities محتاجها</span><b id="r2">–</b></div>
+   <div class="row"><span>Leads مؤهلة من التسويق</span><b id="r3">–</b></div>
+   <div class="sla" id="r4"></div>
+  </div>
+ </div>
+ <div class="warn read">في الـ Workbook (صفحة ١٢) مكتوب إنك "تضرب" في معدلات التحويل، والصح إنك <b>تقسم</b> عليها: الصفقات = الهدف ÷ متوسط الصفقة، والـ Opportunities = الصفقات ÷ معدل التحويل، والـ Leads = الـ Opportunities ÷ معدل التحويل. الحاسبة ماشية بالطريقة الصح.</div>
+
+ <div class="calc">
+  <div>
+   <h3>حاسبة الـ Sales Velocity</h3>
+   <div class="field"><label for="ops">عدد الـ Opportunities</label><input id="ops" type="number" inputmode="decimal" value="40"></div>
+   <div class="field"><label for="adv">متوسط قيمة الصفقة ($)</label><input id="adv" type="number" inputmode="decimal" value="5000"></div>
+   <div class="field"><label for="win">معدل الفوز Win rate (%)</label><input id="win" type="number" inputmode="decimal" value="25"></div>
+   <div class="field"><label for="cyc">طول دورة البيع (يوم)</label><input id="cyc" type="number" inputmode="decimal" value="30"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>Velocity في اليوم</span><b id="v1">–</b></div>
+   <div class="row"><span>تقريبًا في الشهر (٣٠ يوم)</span><b id="v2">–</b></div>
+   <div class="sla" id="v3"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p class="lead">أسئلة مراجعة على أفكار الكورس، ومش منقولة من الامتحان الرسمي. اختار إجابة وهيظهرلك الشرح.</p>
+ <div id="qs"></div>
+ <p id="score"></p>
+</div></section>
+
+<section class="band" id="terms"><div class="in">
+ <h2>قاموس المصطلحات</h2>
+ <div class="scroll" style="display:block;padding:0">
+ <table class="stack">
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody id="gl"></tbody>
+ </table>
+ </div>
+ 
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// flywheel
+const spin=$('spin'),fr=$('fr'),F=$('force'),X=$('fric');
+let ang=0,last=0;
+const marks=n=>{let s='';for(let k=0;k<n;k++){const a=(k*47+20)*Math.PI/180,r=150;const x=Math.cos(a)*r,y=Math.sin(a)*r;s+=`<line x1="${(x-6).toFixed(1)}" y1="${(y-6).toFixed(1)}" x2="${(x+6).toFixed(1)}" y2="${(y+6).toFixed(1)}"/><line x1="${(x-6).toFixed(1)}" y1="${(y+6).toFixed(1)}" x2="${(x+6).toFixed(1)}" y2="${(y-6).toFixed(1)}"/>`}return s};
+const note=()=>{const f=+F.value,x=+X.value;$('fv').textContent=f;$('xv').textContent=x;fr.innerHTML=marks(Math.round(x/14));const d=f-x;
+ $('wheelNote').textContent=d>40?'العجلة بتلف بسرعة: كل عميل مبسوط بيجيب عملاء جداد، والنمو مش خطي.':d>0?'العجلة بتلف، بس الاحتكاك بياكل جزء من مجهودك. شيل الاحتكاك قبل ما تزق أقوى.':'الاحتكاك أكبر من القوة، والعجلة واقفة. كلام العملاء الوحش بيصعّب البيع على الكل.';
+ if(reduce)spin.setAttribute('transform',`rotate(${Math.max(0,d)})`)};
+F.addEventListener('input',note);X.addEventListener('input',note);note();
+const tick=t=>{const dt=last?Math.min(t-last,50):16;last=t;const sp=Math.max(0,+F.value-+X.value)/100;ang=(ang+sp*dt*0.12)%360;spin.setAttribute('transform',`rotate(${ang.toFixed(2)})`);requestAnimationFrame(tick)};
+if(!reduce)requestAnimationFrame(tick);
+
+// calculators
+const n=i=>parseFloat($(i).value);
+const fmt=v=>isFinite(v)?Math.ceil(v).toLocaleString('en-US'):'–';
+const money=v=>isFinite(v)?'$'+Math.round(v).toLocaleString('en-US'):'–';
+const sla=()=>{const d=n('goal')/n('deal'),o=d/(n('o2c')/100),l=o/(n('l2o')/100);
+ $('r1').textContent=fmt(d);$('r2').textContent=fmt(o);$('r3').textContent=fmt(l);
+ $('r4').textContent=isFinite(l)&&l>0?`الـ SLA بتاعك: "كل شهر، التسويق هيسلّم ${fmt(l)} Lead مؤهل للمبيعات، والمبيعات هتتواصل مع كل Lead خلال ${n('hrs')} ساعة من استلامه."`:'دخّل أرقام أكبر من صفر.'};
+const vel=()=>{const v=n('ops')*n('adv')*(n('win')/100)/n('cyc');$('v1').textContent=money(v);$('v2').textContent=money(v*30);
+ const g=n('goal');$('v3').textContent=isFinite(v)&&isFinite(g)?(v*30>=g?`فريق المبيعات يقدر يطلّع حوالي ${money(v*30)} في الشهر، وده يغطي هدف الـ ${money(g)} اللي في حاسبة الـ SLA.`:`فريق المبيعات يقدر يطلّع حوالي ${money(v*30)} في الشهر بس، وده أقل من هدف الـ ${money(g)}. التسويق يقدر يساعد: Opportunities أكتر، Win rate أعلى، أو دورة أقصر.`):''};
+['goal','deal','o2c','l2o','hrs'].forEach(i=>$(i).addEventListener('input',()=>{sla();vel()}));
+['ops','adv','win','cyc'].forEach(i=>$(i).addEventListener('input',vel));
+sla();vel();
+
+// quiz
+const Q=[
+['تعريف الـ Scale في الكورس هو:',['إن الشركة تعيّن أسرع من منافسيها','إن نمو البيزنس يبقى أسرع من نمو الاستثمار فيه','إن الإيراد يزيد بنفس نسبة زيادة الموظفين','إن الشركة تدخل أسواق جديدة'],1,'الـ Scale هو نمو أسرع من الاستثمار، زي إن الإيراد يزيد أسرع من عدد الموظفين أو تتحسن نسبة LTV:CAC.'],
+['الـ RevOps هو:',['قسم المبيعات بعد ما اتعمله Rebrand','الناس والعمليات والأنظمة والبيانات اللي بتتحكم في إزاي الشركة بتجيب إيراد','أداة CRM','فريق الـ IT'],1,'ده التعريف الأساسي، وبيغطي التسويق والمبيعات وخدمة العملاء مع بعض.'],
+['حسب Doug Davidoff، وظيفة الـ RevOps إنه يزوّد:',['السرعة Speed','الـ Velocity','عدد الـ Leads','عدد الأدوات'],1,'الـ Speed معناها بتجري بسرعة قد إيه، والـ Velocity معناها بتوصل لهدفك في وقت قد إيه. الـ RevOps بيخلّي الكل يشد في اتجاه واحد.'],
+['في الـ Flywheel، المفروض الاستثمار (Force) يميل ناحية:',['الجذب Attract','التفاعل Engage','الإسعاد Delight','الإعلانات المدفوعة'],2,'الإسعاد بيولّد كلام كويس بيجذب عملاء جداد، ومثال ده الـ Commission clawback.'],
+['الـ Commission clawback في HubSpot معناه:',['البياع ياخد عمولة مضاعفة','البياع يرجّع العمولة لو العميل لغى خلال ٨ شهور','العمولة تتدفع كل سنة','مفيش عمولة على الـ Upsell'],1,'بيربط حافز البياع بنجاح العميل على المدى الطويل.'],
+['إمتى الاحتكاك يبقى حاجة كويسة؟',['عمره ما يبقى كويس','لما يبقى في مكان قيمته عالية وعلى قد القيمة اللي بيضيفها','لما الأسعار تبقى عالية','لما العميل يستنى كتير في الدعم'],1,'زي مواعيد البدء يوم ١ و١٥، أو فورم الباسبور اللي بيطلب تأكيد الورق في الأول.'],
+['الـ SLA الأساسي بين التسويق والمبيعات بيحدد:',['ميزانية التسويق','عدد الـ Leads اللي التسويق يسلّمها، وفي كام ساعة المبيعات تتواصل','مرتبات البياعين','عدد الإيميلات الأسبوعية'],1,'وعد في الاتجاهين، والمثال: ١٠٠٠ Lead في الشهر وتواصل خلال ٢٤ ساعة.'],
+['قيمة الـ Lead بتتحسب إزاي؟',['عدد الزيارات × الأسعار','معدل القفل × متوسط قيمة البيعة','عدد الـ Leads ÷ عدد البياعين','الإيراد ÷ ١٢'],1,'مثلًا Demo بيقفل ٣٪ × $100K يساوي $3,000، و eBook ١٪ يساوي $1,000.'],
+['مين يقود الـ Judicial branch؟',['رئيس التسويق','رئيس المبيعات','حد محايد زي الـ COO أو الـ CEO','أحدث بياع'],2,'لازم يكون محايد وكل اللي يهمه مصلحة الشركة كلها.'],
+['أنهي مرحلة مش "Inspectable" في عملية البيع؟',['المشتري رد على إيميل الملخص','المشتري ناقش الصفقة مع زمايله جوه شركته','المشتري حجز ميتنج تاني','المشتري حضر الديمو'],1,'اللي بيحصل جوه شركة المشتري ملوش سجل في الـ CRM، فميدخلش في المراحل.'],
+['ترتيب الاستثمار في البيانات الصح هو:',['الأدوات ← العملية ← الحوكمة','العملية ← حوكمة البيانات ← الأدوات','الحوكمة ← الأدوات ← العملية','الأدوات بس'],1,'الأدوات بتسرّع أي عملية موجودة، فلو العملية مش واضحة هتسرّع في الاتجاه الغلط.'],
+['Cost of Poor Quality ليه ٤ فئات. أنهي واحدة مش منهم؟',['Caironal failure','External failure','Appraisal','Marketing spend'],3,'الأربعة هما: فشل داخلي، فشل خارجي، فحص، ووقاية.'],
+['الغلطة الشائعة في قالب الـ A3 هي:',['إنه يبقى فيه رسوم كتير','إنك تملاه بحل مقرر قبل كده بدل ما تستخدمه تطوّر الفكرة','إنك تلم توقيعات','إنك تستخدم Fishbone'],1,'الـ A3 أداة تطوّر بيها الفكرة، مش فورم توثّق بيه قرار خلاص.'],
+['ترتيب Monroe\'s Motivated Sequence الصح:',['Need, Attention, Action, Satisfaction, Visualization','Attention, Need, Satisfaction, Visualization, Action','Attention, Satisfaction, Need, Action, Visualization','Action, Need, Attention, Visualization, Satisfaction'],1,'شد الانتباه، وبعدين المشكلة، والحل، وصورة النتيجة، وآخر حاجة اطلب حاجة محددة.'],
+['الـ Prewiring معناه:',['تجهّز الكابلات','تقابل كل واحد من المديرين لوحده قبل الاجتماع الكبير','تبعت الـ A3 بعد الاجتماع','تعمل بروفة مع أهلك'],1,'كده يبقى عندك مؤيدين يردّوا على الاعتراضات، وممكن تاخد Executive sponsor.'],
+['استراتيجية Customer-in يعني:',['تسهّل على كل قسم لوحده','تركز على تجربة سلسة تجيب العملاء','تزوّد عدد الأقسام','تقلّل التواصل مع العملاء'],1,'الـ Function-out بتسهّل على الأقسام وتبهدل العميل.'],
+['محتاج حد يبدأ فورًا يدير الـ CRM. توظّف مين؟',['Experienced operations leader','Transitioning generalist','Credentialed specialist','متوظفش حد'],2,'المتخصص بيضيف قيمة بسرعة. بس كبّر عدد الأدمنز ببطء عشان التخصيص ما يزيدش.'],
+['العناصر التلاتة لاستراتيجية الـ RevOps:',['توظيف، تدريب، فصل','جمع البيانات، توصيل الفرص للإدارة، محاذاة الفرق على أهداف مشتركة','إعلانات، مبيعات، دعم','CRM، إيميل، شات'],1,'ودي دايرة بتتكرر على طول.']
+];
+let right=0,answered=0;
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<button type="button" id="q${i}o${j}" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="why">${q[3]}</div></div>`).join('');
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o,box=$('q'+i);if(box.classList.contains('done'))return;box.classList.add('done');answered++;
+ $(`q${i}o${Q[i][2]}`).classList.add('ok');if(o===Q[i][2])right++;else b.classList.add('no');
+ $('score').textContent=`النتيجة: ${right} من ${answered}`+(answered===Q.length?` · خلصت الأسئلة كلها (${Math.round(right/Q.length*100)}%)`:'')});
+
+// glossary
+const G=[
+['RevOps','الناس والعمليات والأنظمة والبيانات اللي بتتحكم في توليد الإيراد'],
+['Scale','نمو البيزنس أسرع من نمو الاستثمار فيه'],
+['LTV:CAC','قيمة العميل على مدار عمره مقسومة على تكلفة اكتسابه'],
+['Flywheel','نموذج دايري: جذب ثم تفاعل ثم إسعاد، والعميل في المنتصف'],
+['Force / Friction','أي حاجة بتسرّع العجلة / أي حاجة بتبطّأها'],
+['MQL / SQL','Lead مؤهل من التسويق / Lead مؤهل للمبيعات'],
+['SLA','اتفاقية مستوى الخدمة: وعد في الاتجاهين بين التسويق والمبيعات'],
+['Lead value','معدل القفل × متوسط قيمة البيعة'],
+['Hand raisers','Leads طلبت تتواصل معاك بنفسها، زي طلب Demo'],
+['Judicial branch','لجنة محايدة بتراجع الـ Leads اللي المبيعات رفضتها'],
+['Sales velocity','الـ Opportunities × متوسط الصفقة × الـ Win rate ÷ طول الدورة'],
+['Decay rate','سرعة ما الـ Lead بيبرد ونسبة تحويله بتقل مع الأيام'],
+['Exit criteria','اللي لازم يحصل عشان الصفقة تنتقل للمرحلة اللي بعدها'],
+['Buyer\'s journey','رحلة المشتري: Awareness ثم Consideration ثم Decision'],
+['Sales playbook','دليل البياع: يعرف إيه، يعمل إيه، يقول إيه، يوري إيه'],
+['Data governance','إطار لإتاحة البيانات وقابليتها للاستخدام وسلامتها وأمانها'],
+['Data dictionary','جدول بحقول كل نظام والربط والاتجاه ومصدر الحقيقة'],
+['System of record','النظام اللي يعتبر مصدر الحقيقة لحقل معين'],
+['Leading / Lagging indicator','مؤشر بدري بيتنبأ / مؤشر متأخر زي الإيراد'],
+['Tech debt','تعقيد متراكم من تخصيصات وحقول زيادة'],
+['Value stream map','رسم لحركة العميل والبيانات والإيراد عبر الأنظمة والأقسام'],
+['COPQ','تكلفة الجودة الضعيفة: فشل داخلي، فشل خارجي، فحص، وقاية'],
+['A3','صفحة واحدة: الشمال المشكلة وتحليلها، واليمين الحل والخطة والمتابعة'],
+['5 Whys / Fishbone','تسأل "ليه" ٥ مرات / رسم الأسباب الجذرية على ٦ ضلوع'],
+['DARCI','Decision makers، Accountable، Responsible، Consulted، Informed'],
+['Monroe\'s Motivated Sequence','انتباه، احتياج، حل، تصوّر، فعل'],
+['Prewiring','إقناع كل صاحب قرار لوحده قبل الاجتماع'],
+['Silo','قسم معزول بيعطّل التواصل والتعاون'],
+['CV > EV > Team > Me','قيمة العميل أولًا، بعدها الشركة، بعدها الفريق، بعدها أنا'],
+['Customer-in / Function-out','استراتيجية حوالين العميل / حوالين راحة كل قسم'],
+['Winning aspiration','شكل النجاح بعد ٣–٥ سنين'],
+['Quarterly rocks','أولويات ربع سنوية بتخدم الهدف السنوي'],
+['Stop-doing list','ليستة الحاجات اللي هتبطّل تعملها']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('gl').innerHTML=G.map(g=>`<tr><td class="en" style="display:table-cell"><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('');
+}
+</script>
+
+<footer class="band stage"><div class="in"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a>
+<p>شرح عربي مستقل من <a href="https://instagram.com/growithkhalaf">Grow With Khalaf</a> لكورس <bdi dir="ltr">Revenue Operations Certification</bdi>. مش تابع لـ HubSpot ولا معتمد منها، والأسئلة من تأليفنا مش من الامتحان الرسمي. HubSpot علامة تجارية لصاحبتها.</p>
+<p>الكورس الأصلي والشهادة: <a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy</a></p></div></footer>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

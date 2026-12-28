@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس 8: توظيف الفريق | Grow With Khalaf</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#00273C;--soft:#48606E;--blue:#00273C;--band:#00273C;--grey:#EFFCFD;--line:#D3E1E6;--hot:#FF660F;--good:#16ECED}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Cairo,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#D2FFFF}
+.kicker{font:600 14px Cairo,sans-serif;letter-spacing:.06em;color:#16ECED;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#00273C;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#00273C}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#16ECED;margin-bottom:4px}
+.deal .side p{margin:0;color:#D2FFFF;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Cairo,sans-serif;color:#D2FFFF}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Cairo,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:#D2FFFF;border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:#FDEEE5;border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Cairo,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Cairo,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Cairo,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Cairo,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#16ECED}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Cairo,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#00273C;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:#00273C;color:#fff;border:0}
+.matrix .g2{background:#0A3A55;color:#fff;border:0}
+.matrix .g3{background:#D2FFFF;border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px Cairo,sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Cairo,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Cairo,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px Cairo,sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:#D2FFFF;border-color:#16ECED}
+.q button.no{background:#FAD9C6;border-color:#FF660F}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Cairo,sans-serif;color:var(--blue)}
+.ext{background:#FAD9C6}
+section.ext.band{background:#FAD9C6}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Cairo,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+textarea{font:16px/1.7 Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:8px;margin:14px 0}
+.a3>div{display:flex;flex-direction:column;gap:8px}
+.a3 button{flex:1;min-height:56px;font:600 15px Cairo,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.a3 .sig{flex:none;min-height:44px;border-style:dashed}
+.a3 button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fish>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.fish p{font-size:15px;margin:0}
+.fish .head{grid-column:1/-1;background:var(--band);color:#fff;text-align:center;font-weight:600;border:0}
+@media(max-width:600px){.fish{grid-template-columns:1fr 1fr}.a3 button{font-size:13px;padding:8px}}
+.ob{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ob summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.ob p{padding:0 16px 14px;margin:0}
+.ladder{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+.ladder>div{flex:1;background:var(--band);color:#fff;border-radius:8px;padding:12px;text-align:center}
+.ladder b{display:block;font:700 24px Cairo,sans-serif}.ladder span{font-size:14px}
+.ladder i{align-self:center;font:700 20px Cairo,sans-serif;color:var(--hot)}
+.org{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:var(--bg)}
+.lv{display:flex;gap:28px;justify-content:center}.lv+.lv,.bar+.lv{margin-top:14px}.lv.ok{gap:6px}
+.bx{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center;font-size:15px;font-weight:600;background:#D2FFFF;color:var(--ink);min-width:0}
+.bx.top{background:var(--band);color:#fff;border:0}.bx.rv{background:var(--blue);color:#fff}
+.bar{margin-top:14px;border:2px solid var(--blue);border-radius:8px;text-align:center;padding:8px;font-weight:600;color:var(--blue)}
+.bar.bad{border:2px dashed var(--hot);color:var(--hot)}.bar.dash{border-style:dotted}
+@media(max-width:600px){.ladder{flex-direction:column}.ladder i{transform:rotate(90deg)}.lv{gap:10px}.bx{font-size:12px;padding:10px 3px}}
+select{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#sc8 select{min-width:76px;padding:8px}
+.gs{font:600 16px Cairo,sans-serif;color:var(--blue)}
+.quadw{max-width:780px}
+.quad{display:grid;grid-template-columns:7em 1fr 1fr;gap:8px;margin:14px 0}
+.ax{font-size:15px;font-weight:600;color:var(--soft);align-self:center;text-align:center}
+.qc{min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:15px Cairo,sans-serif}
+.qc.bad{border:2px dashed var(--hot)}
+.qc i{width:22px;height:22px;border-radius:50%;background:#fff;align-self:center;visibility:hidden}
+.qc.on{background:var(--band);color:#fff}.qc.on i{visibility:visible}
+.vb{display:grid;gap:8px;margin:14px 0 18px}
+.vb>div{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.vb i{height:22px;background:var(--blue);border-radius:4px}.vb b{font:600 16px Cairo,sans-serif;direction:ltr}
+@media(max-width:600px){#sc8 select{min-width:0;font-size:14px;padding:6px 4px}#sc8 th,#sc8 td{padding:8px 3px;font-size:14px}.quad{grid-template-columns:4.2em 1fr 1fr;gap:6px}.ax{font-size:13px}.qc{font-size:13px;padding:8px;min-height:96px}.vb>div{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+</style>
+<meta name="description" content="تعرف محتاج مين، وتختبره إزاي قبل ما توظفه.">
+<meta property="og:type" content="article"><meta property="og:title" content="الدرس 8: توظيف الفريق"><meta property="og:description" content="تعرف محتاج مين، وتختبره إزاي قبل ما توظفه.">
+<meta property="og:url" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/lesson-8.html"><meta property="og:image" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C"><link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<div class="topbar"><div class="tin"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a><a class="pillb" href="./">كل الدروس</a></div></div>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">HubSpot Rev Course · الدرس 8</div>
+   <h1>إزاي توظّف فريق الـ RevOps</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Hiring RevOps Team Members</p>
+   <p class="lead">قبل ما تكتب إعلان الوظيفة، اعرف إيه الشغل اللي واقع، وهل التوظيف هو اللي هيشيله أصلًا.</p>
+   <div class="def"><b>أساس الدرس:</b> حدد <b>المسؤوليات</b> الأول، ومنها <b>نوع المرشح</b>، وبعدين قيّم الكل <b>بنفس المقياس</b>.</div>
+  </div>
+  <div class="deal" aria-label="محاور الدرس الأربعة">
+   <div class="side"><h4>تحتاج مين؟</h4><p>قائد خبير، أو Generalist بيتحوّل، أو متخصص معتمد.</p></div>
+   <div class="side"><h4>تدوّر فين؟</h4><p>مربع من أربع خانات بيوصّلك لنوع المرشح.</p></div>
+   <div class="side"><h4>تختبره إزاي؟</h4><p>مهمة شبه الشغل الحقيقي، في البيت.</p></div>
+   <div class="side"><h4>تقرر إزاي؟</h4><p>أسئلة موحدة وإجابات متدرجة: جيد، مقبول، ضعيف.</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#when">إمتى توظّف</a><a href="#types">الأنواع التلاتة</a><a href="#order">مين الأول</a><a href="#admins">خطر الـ Admins</a><a href="#self">ابدأ بنفسك</a><a href="#where">تلاقيهم فين</a><a href="#quad">المربع</a><a href="#phases">مراحل المقابلة</a><a href="#score8">بطاقة التقييم</a><a href="#work">التطبيق</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="when"><div class="in read">
+ <h2>إمتى توظّف؟ وهل التوظيف هو الحل؟</h2>
+ <p class="vids">Video 1: How to Prioritize Hiring for RevOps</p>
+ <p>كتير من الناس بتبدأ RevOps لوحدها. ومع الوقت المسؤوليات بتكبر لحد نقطة الانكسار، ووصفها عند <b>Matt Volm</b>: أنا مشدود في كل ناحية، ومش بعمل ولا حاجة كويس، ولا حتى متوسط.</p>
+ <p>بس الـ Workbook بيوقفك هنا بسؤال مهم: <b>إيه اللي معطّل الشغل فعلًا؟</b> فيه 3 أسباب، ولكل سبب حل مختلف:</p>
+ <div class="cols">
+  <div><h4>وقت</h4><p>مسؤوليات كتير وناس قليلة. <b>التوظيف حل كويس.</b></p></div>
+  <div><h4>مهارة</h4><p>محدش عنده الخبرة. <b>التوظيف ممكن</b>، وكمان التدريب، أو فريق تاني جوه الشركة، أو استشاري.</p></div>
+  <div><h4>موارد</h4><p>الشركة مش بتستثمر في RevOps. <b>التوظيف غالبًا مش هيحلها.</b></p></div>
+ </div>
+ <p>في الحالة التالتة ارجع للدرس السادس: اثبت القيمة للقيادة الأول. لو جبت شخص جديد من غير أدوات ولا دعم، هيبقى عندك اتنين متعطلين بدل واحد.</p>
+ <h3>شخّص السبب</h3>
+ <div id="dgGame"></div><p id="dgScore" class="gs"></p>
+ <p class="ex">المواقف من عندي، على تقسيمة الـ Workbook.</p>
+</div></section>
+
+<section class="band" id="types"><div class="in read">
+ <h2>أنواع المرشحين التلاتة</h2>
+ <p>دي أهم حتة تحفظها في الدرس. دوس على كل نوع:</p>
+ <div class="tabs" id="tyT"><button data-t="0" aria-pressed="true">Experienced leader</button><button data-t="1" aria-pressed="false">Transitioning generalist</button><button data-t="2" aria-pressed="false">Credentialed specialist</button></div>
+ <div class="org" id="ty" aria-live="polite"></div>
+ <div class="tw"><table><thead><tr><th></th><th>القائد الخبير</th><th>الـ Generalist</th><th>المتخصص</th></tr></thead><tbody>
+  <tr><td><b>بيبدأ يفيد</b></td><td>بعد ما يفهم شركتك</td><td>بعد ما يفهم شغل الـ Ops</td><td>بسرعة</td></tr>
+  <tr><td><b>نوع الاستثمار</b></td><td>طويل المدى</td><td>طويل المدى</td><td>حل فوري</td></tr>
+  <tr><td><b>الميزانية</b></td><td>الأعلى</td><td>أقل من القائد</td><td>حسب التخصص</td></tr>
+  <tr><td><b>بيبني</b></td><td>استراتيجية</td><td>استراتيجية مع الوقت</td><td>أنظمة وتحليلات</td></tr>
+ </tbody></table></div>
+ <p class="ex">الكورس ما قالش حاجة عن ميزانية المتخصص، فالخانة دي تقديري.</p>
+ <div class="quote">من تجربة <b>Ross Nibur</b>: الدخول لشركة Toast كان بوظيفة مدير تطوير أعمال مش Ops. بس الفريق كان واقف بين التسويق والمبيعات ومحتاج عمليات كتير، فالدور اتحول لـ Ops لوحده. ده الـ Transitioning generalist بالظبط.</div>
+</div></section>
+
+<section class="band" id="order"><div class="in">
+ <div class="read"><h2>أوظّف مين الأول؟</h2>
+ <p>هتحتاج خليط من التلاتة في الآخر. السؤال هو الترتيب. جاوب على 3 أسئلة:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="o1">محتاج نتيجة إمتى؟</label><select id="o1"><option value="now">فورًا، فيه حاجة واقعة</option><option value="long" selected>على المدى الطويل</option></select></div>
+   <div class="field"><label for="o2">الشغل اللي ناقص</label><select id="o2"><option value="one">حاجة واحدة محددة (CRM، تحليلات)</option><option value="many" selected>مسؤوليات كتير واستراتيجية</option></select></div>
+   <div class="field"><label for="o3">الميزانية ووقت البحث</label><select id="o3"><option value="hi">متاحين</option><option value="lo" selected>محدودين</option></select></div>
+  </div>
+  <div class="out" aria-live="polite"><div class="row"><span>ابدأ بـ</span><b id="oR"></b></div><div class="sla" id="oN"></div></div>
+ </div>
+ <div class="read"><h3>خطط لـ 6 لـ 12 شهر قدام</h3>
+ <p>طريقة <b>Greg Keshian</b> في تكبير الفريق بالتوازن: واحد للأنظمة، وده يكفي فترة. بعده واحد للتحليلات، وده يكفي فترة. ولما الأدوات والمشاكل تكتر، تزوّد واحد من الناحية اللي اتزنقت. والسؤال اللي بيقود القرار: <b>إيه المشاكل اللي غالبًا هتظهر في الـ 6 لـ 12 شهر الجايين؟</b></p>
+ <h3>ليه القائد الخبير غالي ويستاهل؟</h3>
+ <p>لأن مشاكلك غالبًا مش فريدة. كل شركة محتاجة توزيع Leads، وكل شركة محتاجة Lead scoring. اللي عمل ده قبل كده بيوفر عليك شهور تجربة وغلط.</p></div>
+</div></section>
+
+<section class="band" id="admins"><div class="in read">
+ <h2>خطر إنك تكتر من الـ Admins بسرعة</h2>
+ <p>الـ System admin تعيين مبكر ومهم. بس الكورس بيحذر من حاجتين:</p>
+ <div class="cols">
+  <div><h4>تعقيد زيادة</h4><p>من كلام <b>Brian Semple</b>: الـ Admins بيحبوا يبنوا. كل ما زادوا، زاد الـ Customization. شخص واحد بس بيعمل <b>حد طبيعي</b> للتغييرات.</p></div>
+  <div><h4>قسم منع المبيعات</h4><p>من كلام <b>Doug Davidoff</b>: كانوا مسميين الـ Sales Operations باسم <span class="en">Sales prevention department</span>، لأن ردهم الدايم "لأ، مش كده".</p></div>
+ </div>
+ <div class="sum">الهدف الأول تقليل الاحتكاك للعميل، <b>من غير</b> ما تصعّب الشغل على الفرق الداخلية. فريق الـ Ops ساعات بيضيف 5 خانات إجبارية عشان "الداتا"، والبياع هو اللي بيدفع التمن.</div>
+ <h3>الـ At-desk process</h3>
+ <p>المتخصصين بيبنوا الأنظمة. القادة بيبنوا <b>علاقات</b> مع البياعين والمسوقين وخدمة العملاء، ويفهموا يومهم. وفكرة <b>Ross Nibur</b>: شخص الـ Sales Ops لازم يعرف كل حاجة البياع بيعملها <b>على مكتبه</b>: كل زرار، وكل خطوة، وكل أداة. مش لازم يعرف يبيع. ومنها بيكسب دورين:</p>
+ <ol class="steps">
+  <li><span><b>للبياع:</b> أول حد يسأله "إزاي أبعت عرض سعر مجمّع؟".</span></li>
+  <li><span><b>للإدارة:</b> أول حد يقول لهم "فيه حريقة هنا وأنتم مش شايفينها"، بلغة الأنظمة.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="self"><div class="in read">
+ <h2>قبل ما تدوّر عليهم، بص لنفسك</h2>
+ <p class="vids">Video 2: Identifying RevOps Candidates</p>
+ <p>وظّف ناس <b>بتكمّلك</b> مش شبهك. يعني لازم تكون صريح في نقط قوتك وضعفك. لو جاي من المبيعات، ممكن تحتاج حد من نجاح العملاء.</p>
+ <h3>علّم على اللي إنت قوي فيه</h3>
+ <div id="me"></div>
+ <div class="sum" id="meN" aria-live="polite"></div>
+ <p class="ex">الأداة من عندي على فكرة الكورس.</p>
+ <h3>وفكّر في السنة الجاية</h3>
+ <p>اللي هيبدأ معاك كموظف فردي ممكن بسرعة يقود فريق CS Ops. فلو ده متوقع، دوّر على حد عنده <b>قدرة يبني فريق</b> مش خبرة خدمة عملاء بس.</p>
+ <h3>الخبير الجديد وإنت: مين بيعمل إيه؟</h3>
+ <div class="cols">
+  <div><h4>إنت: المرشد السياحي</h4><p>عارف الأنظمة، والقرارات الغلط القديمة واتاخدت ليه، وأنهي رقم من التلاتة المكررين هو الموثوق.</p></div>
+  <div><h4>هو: خبرة السوق</h4><p>عارف الـ Best practices، وشاف المشكلة دي اتحلت في شركات تانية.</p></div>
+ </div>
+ <p>من غير المرشد، الكلام ده بياخد سنين يتعلمه من برّه.</p>
+ <div class="warn"><b>تحذير Yuri Dekiba:</b> لو جاي من شركة ناضجة لشركة لسه بتكبر، متفترضش إن اللي نجح هناك هينجح هنا. عشان كده دوّر على حد ساعد شركة <b>في مرحلتك إنت</b> إنها تكبر.</div>
+</div></section>
+
+<section class="band" id="where"><div class="in read">
+ <h2>تلاقي الناس دي فين؟</h2>
+ <div class="tw"><table><thead><tr><th>النوع</th><th>دليلك عليه</th><th>تدوّر فين</th></tr></thead><tbody>
+  <tr><td><b>المتخصص</b></td><td>شهادة معترف بيها في السوق، وخبرة في استخدامها</td><td>مجتمعات الأداة نفسها</td></tr>
+  <tr><td><b>القائد</b></td><td>شغل نفس الدور في شركة في نفس مرحلتك</td><td>غالبًا هتحتاج تسحبه من شركته (Headhunting)</td></tr>
+  <tr><td><b>الـ Generalist</b></td><td>سجل نجاح مع أدوات كتير، ومرتاح ينط بينهم</td><td>أدوار فيها نفس المهارات، زي Sales engineer</td></tr>
+ </tbody></table></div>
+ <h3>ليه الـ Sales engineer بالذات؟</h3>
+ <p>ترشيح <b>Chloe Barritault</b>. بيفهم التقنية، وبيفهم عملية البيع، ومتعود يحل مشاكل عملاء بالأنظمة. في RevOps هيعمل نفس الحاجة، بس العميل بقى فريقك الداخلي.</p>
+ <div class="sum">السؤال الصح للـ Generalist مش "معاك شهادة في الأداة دي؟". السؤال: <b>"نجحت قبل كده مع أدوات مختلفة، وتقدر تدخل على أي واحدة منهم أي يوم؟"</b></div>
+</div></section>
+
+<section class="band" id="quad"><div class="in">
+ <div class="read"><h2>المربع اللي بيحدد نوع المرشح</h2>
+ <p>دي أداة الـ Workbook. سؤالين بس لكل وظيفة: <b>المسؤوليات محددة ولا واسعة؟</b> و<b>لازم خبرة مباشرة ولا مهارة منقولة تكفي؟</b></p>
+ <div class="tabs" id="qdT"></div></div>
+ <div class="quadw"><div class="quad" id="qd" dir="ltr">
+  <div class="ax"></div><div class="ax" dir="rtl">مسؤوليات محددة</div><div class="ax" dir="rtl">مسؤوليات واسعة</div>
+  <div class="ax" dir="rtl">خبرة مباشرة</div><div class="qc" data-c="0"><b>Credentialed specialist</b><i></i></div><div class="qc" data-c="1"><b>Experienced leader</b><i></i></div>
+  <div class="ax" dir="rtl">خبرة منقولة</div><div class="qc bad" data-c="2"><b>Not recommended</b><i></i></div><div class="qc" data-c="3"><b>Transitioning generalist</b><i></i></div>
+ </div>
+ <div class="sum" id="qdN" aria-live="polite"></div></div>
+ <div class="read">
+ <h3>ليه الخانة اللي تحت على الشمال غلط؟</h3>
+ <p>لو هتدي حد شغلانة ضيقة واحدة، مفيش سبب تقبل من غير دليل إنه بيعرف يعملها. اطلب شهادة أو خبرة.</p>
+ <h3>المقايضة: كل ما تدمج أدوار، تتحرك يمين</h3>
+ <p>محتاج محلل مالي و CRM admin؟ قدامك حلّين: <b>وظيفتين</b> بخبرة مباشرة، أو <b>وظيفة واحدة</b> بمهارات منقولة، زي محاسب اشتغل في إدارة الأنظمة. ونصيحة الـ Workbook: لما تدمج، <b>انزل لتحت</b> من غير خوف. إنك تلاقي حد عنده كل المهارات أسهل بكتير لو مش فارق معاك اكتسبها فين.</p>
+ <p>وعلامة إن الدمج منطقي: المسؤوليات بتستخدم <b>نفس المهارات</b>.</p></div>
+</div></section>
+
+<section class="band" id="phases"><div class="in read">
+ <h2>المقابلة: 3 مراحل بالترتيب</h2>
+ <p class="vids">Video 3: Cairoviewing RevOps Candidates</p>
+ <p>زي ما وحّدت طريقة البيع، وحّد طريقة المقابلة. ده بيدي كل مرشح <b>فرصة متساوية</b>، وبيسهّل المقارنة في الآخر.</p>
+ <ol class="steps">
+  <li><span><b>الخلفية التقنية.</b> مش لازم خبرة Ops، لازم مهارات بتتنقل. وأقوى إشارة هي المشاريع <b>برّه الوصف الوظيفي</b>. موظف خدمة عملاء تقييمه عالي؟ كويس. وصل لده لأنه بنى أداة بتوصّله لبيانات العميل؟ <b>ده اللي إنت عايزه.</b></span></li>
+  <li><span><b>اختبار المهارات.</b> غالبًا يبقى Take-home مش وش لوش: مسألة مكتوبة، أو Sandbox يحل فيه مشكلة. وركّز على <b>طريقة التفكير</b> أكتر من الإجابة الصح.</span></li>
+  <li><span><b>المقابلة وش لوش.</b> بتشوف هتشتغلوا مع بعض إزاي، بأسئلة موحدة. ده مكان الانحياز: متوظفش حد عشان الكلام معاه حلو أو عشان شبهك.</span></li>
+ </ol>
+ <h3>3 تقييمات، كل واحد بيقيس حاجة</h3>
+ <p>التقسيمة من <b>Hilmon Sorey</b>:</p>
+ <div class="cols">
+  <div><h4>Personality</h4><p>إيه اللي بيحفّز الشخص ده؟</p></div>
+  <div><h4>Behavioral</h4><p>هيشتغل إزاي جوه فريق ومؤسسة؟</p></div>
+  <div><h4>Skills</h4><p>مستواه فين النهارده، وهل بيتعلّم؟</p></div>
+ </div>
+ <p>وقاعدته: خلي التقييم <b>شبه الشغل الحقيقي</b>. لجنة من 5 بيسألوا أسئلة مالهاش علاقة بالدور مش هتقولك حاجة.</p>
+ <h3>قرار سليم ولا انحياز؟</h3>
+ <div id="biGame"></div><p id="biScore" class="gs"></p>
+ <h3>ودورك إنت هيتغير إزاي؟</h3>
+ <p>لما الفريق يكبر، هتبقى مدير بس، ولا هتفضل تنفّذ؟ في فريق <b>Chloe Barritault</b> الصغير المدير لسه بيعدّل في Salesforce كل يوم. قرر ده وقوله للمرشح في المقابلة. ونصيحة <b>Sandy Robinson</b>: وظّف ناس <b>أشطر منك</b>، وسيبهم يجربوا ويقيسوا.</p>
+</div></section>
+
+<section class="band" id="score8"><div class="in">
+ <div class="read"><h2>بطاقة التقييم: قارن اتنين بنفس المقياس</h2>
+ <p>الـ Workbook بيطلب منك تكتب لكل سؤال شكل الإجابة <b>الجيدة والمقبولة والضعيفة</b> قبل المقابلة. مثاله على "احكي عن مرة أدرت فيها أكتر من نظام":</p>
+ <div class="cols">
+  <div><h4>جيد</h4><p>أدرت عدد كذا نظام، قللت التكلفة بنسبة كذا، وبنيت ربط مخصص بينهم.</p></div>
+  <div><h4>مقبول</h4><p>ما كانش شغلي الرسمي، بس بقيت مرجع الفريق وحليت مشكلة كذا.</p></div>
+  <div><h4>ضعيف</h4><p>بحب الكمبيوتر، ووالدتي بتكلمني لما الإيميل يعطل.</p></div>
+ </div>
+ <p>جرّب: غيّر الأوزان والتقييمات وشوف مين يكسب.</p></div>
+ <div class="tw"><table id="sc8"><thead><tr><th>الصفة</th><th>الوزن</th><th>المرشح أ</th><th>المرشح ب</th></tr></thead><tbody></tbody></table></div>
+ <div class="figs"><div><div class="big" id="sA"></div><p>المرشح أ</p></div><div><div class="big" id="sB"></div><p>المرشح ب</p></div></div>
+ <div class="sum read" id="sN" aria-live="polite"></div>
+ <p class="ex read">الحساب من عندي: جيد = 3، مقبول = 2، ضعيف = 1، مضروبين في الوزن. الكورس طالب التدرّج بس، من غير أرقام.</p>
+</div></section>
+
+<section class="band" id="work"><div class="in read">
+ <h2>التطبيق: خطة التوظيف في 5 خطوات</h2>
+ <p>ده تمرين الـ Workbook كامل، بالمثال بتاعه:</p>
+ <ol class="steps">
+  <li><span><b>اكتب المسؤوليات والمهارات والأداء.</b> قيّم كل واحدة: Satisfactory أو Unsatisfactory، و <span class="en">Null</span> للي نفسك تعمله ومش بتعمله.</span></li>
+  <li><span><b>شخّص السبب</b> لكل Unsatisfactory و <span class="en">Null</span>: وقت، مهارة، ولا موارد؟</span></li>
+  <li><span><b>كوّن الأدوار.</b> ادمج المسؤوليات اللي بتستخدم نفس المهارات.</span></li>
+  <li><span><b>حط كل دور على المربع</b> واعرف نوع المرشح.</span></li>
+  <li><span><b>صمّم الاختبار والأسئلة</b> لكل مهارة.</span></li>
+ </ol>
+ <div class="tw"><table><thead><tr><th>الخطوة</th><th>مثال الـ Workbook</th></tr></thead><tbody>
+  <tr><td>المسؤولية</td><td>CRM administration، والأداء Unsatisfactory</td></tr>
+  <tr><td>المهارات</td><td>معرفة بالـ CRM، وكود بسيط، وفهم أساسي للـ API</td></tr>
+  <tr><td>الدور</td><td>System admin (إدارة الـ CRM والـ Tech stack)</td></tr>
+  <tr><td>نوع المرشح</td><td>Credentialed specialist</td></tr>
+  <tr><td>الاختبار</td><td>المهارة: فهم الـ API. المهمة: تقييم ربط الأنظمة. التقييم: يعمل Test call.</td></tr>
+ </tbody></table></div>
+ <h3>جرّب على فريقك</h3>
+ <div class="field"><label for="w1">أكتر مسؤولية واقعة دلوقتي</label><input type="text" dir="rtl" style="direction:rtl;text-align:right" id="w1" placeholder="مثلًا: تنظيف بيانات الـ CRM"></div>
+ <div class="field"><label for="w2">السبب</label><select id="w2"><option value="0">وقت</option><option value="1">مهارة</option><option value="2">موارد</option></select></div>
+ <div class="field"><label for="w3">مهمة من الشغل الحقيقي ينفع تبقى اختبار</label><input type="text" style="direction:rtl;text-align:right" id="w3" placeholder="مثلًا: ملف فيه 200 عميل متكررين، نظّفه واشرح قواعدك"></div>
+ <div class="sum" id="wN" aria-live="polite"></div>
+ <p class="ex">اللي بتكتبه مش بيتحفظ. انقله عندك قبل ما تقفل الصفحة.</p>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>شخّص الأول: وقت، ولا مهارة، ولا موارد.</span></li>
+  <li><span>3 أنواع: قائد خبير، و Transitioning generalist، و Credentialed specialist.</span></li>
+  <li><span>للمدى الطويل: قائد أو Generalist. للحل الفوري: متخصص.</span></li>
+  <li><span>وظّف للمشاكل الجاية في 6 لـ 12 شهر.</span></li>
+  <li><span>زوّد الـ Admins بالراحة عشان النظام ميتعقدش.</span></li>
+  <li><span>وظّف اللي بيكمّلك، مش اللي شبهك.</span></li>
+  <li><span>الخبير محتاجك كمرشد، ولازم يكون شاف مرحلتك.</span></li>
+  <li><span>شغل ضيق محتاج خبرة مباشرة. شغل واسع يقبل مهارة منقولة.</span></li>
+  <li><span>المقابلة: خلفية تقنية، ثم اختبار مهارات، ثم وش لوش.</span></li>
+  <li><span>نفس الأسئلة ونفس المقياس للكل، والحكم على الأداء المتوقع.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">بحث خارجي</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy. دليل Google ومقال Rework اتقروا كاملين. الباقي من ملخصات أو أجزاء من الصفحات، فافتح المصدر قبل ما تستشهد برقم.</p>
+
+ <h3>١. البحث العلمي بيأيد نصيحة الكورس</h3>
+ <p>مراجعة بحثية كبيرة (<span class="en">Sackett et al., 2022</span>) قارنت طرق الاختيار: أنهي طريقة بتتوقع أداء الموظف أحسن؟ الرقم من 0 لـ 1، وكل ما زاد كان التوقع أقوى.</p>
+ <div class="vb">
+  <div><span>المقابلة المنظمة</span><i style="width:100%"></i><b>.42</b></div>
+  <div><span>اختبار معرفة الشغل</span><i style="width:95%"></i><b>.40</b></div>
+  <div><span>عينة من الشغل</span><i style="width:79%"></i><b>.33</b></div>
+  <div><span>القدرة الذهنية</span><i style="width:74%"></i><b>.31</b></div>
+ </div>
+ <p>المقابلة المنظمة طلعت في الأول، وهي بالظبط "أسئلة موحدة ومقياس موحد". بس لاحظ حاجتين: حتى أحسن طريقة <b>بعيدة عن 1</b>، والنتيجة <b>بتتفاوت كتير</b> من دراسة للتانية. عشان كده تجمع أكتر من طريقة.</p>
+
+ <h3>٢. Google بتعمل المقابلة المنظمة إزاي</h3>
+ <ol class="steps">
+  <li><span>أسئلة متراجعة ومرتبطة بالدور.</span></li>
+  <li><span>كتابة ملاحظات كاملة عن الإجابات، عشان غيرك يقدر يراجع.</span></li>
+  <li><span>Rubric موحد من 4 درجات: ممتاز، جيد، على الحد، ضعيف.</span></li>
+  <li><span>تدريب اللي بيعملوا المقابلات ومعايرتهم مع بعض.</span></li>
+ </ol>
+ <div class="cols">
+  <div><h4>سؤال سلوكي (الماضي)</h4><p>"احكي لي عن مرة..." بيتأكد من الخبرة اللي في الـ CV.</p></div>
+  <div><h4>سؤال افتراضي (المستقبل)</h4><p>"هتعمل إيه لو..." بيوريك حل المشاكل في موقف جديد.</p></div>
+ </div>
+ <p class="ex">فكرة مني: السؤال الافتراضي أنسب للـ Transitioning generalist، لأن معندوش ماضي في Ops يحكي عنه.</p>
+
+ <h3>٣. أول تعيين RevOps: الأغلب بيقول Generalist</h3>
+ <p>أغلب المصادر شايفة إن أول واحد يبقى <b>Generalist</b>، والمتخصصين بعده. وده مش عكس الكورس: الكورس بيقول متخصص <b>لو فيه زنقة محددة دلوقتي</b>. ومقال Rework بيعدد 5 غلطات:</p>
+ <div class="tw"><table><thead><tr><th>الغلطة</th><th>اللي بيحصل</th></tr></thead><tbody>
+  <tr><td>CRM admin بس</td><td>النظام يتظبط والعملية تفضل مكسورة</td></tr>
+  <tr><td>Analyst بس</td><td>Dashboards حلوة على بيانات غلط</td></tr>
+  <tr><td>حد أقدم من اللازم</td><td>VP من غير فريق ينفذ</td></tr>
+  <tr><td>من غير صلاحيات</td><td>يتحول لمكتب استقبال طلبات</td></tr>
+  <tr><td>تخبي الفوضى في المقابلة</td><td>ينصدم في أول شهر</td></tr>
+ </tbody></table></div>
+ <p class="ex">الغلطات من المقال، ووصف النتيجة بصياغتي. وعن التوقيت المصادر مختلفة: واحد بيقول مع 2 لـ 8 بياعين، وواحد بيقول 50 لـ 100 موظف. العلامة الأوضح إن محدش قادر يحافظ على بيانات موثوقة.</p>
+
+ <h3>٤. الـ Take-home: قصير ومحترم</h3>
+ <p>نصيحة منسوبة لـ Matt Volm (اللي في الكورس): مهمة واحدة <b>حوالي ساعتين</b>، و<b>3 جولات بالكتير</b>. وأفكار للمهام: تنظيف Funnel، إعادة تصميم Lifecycle، أو تقليل الـ Tech stack. وفيه مرشحين على Glassdoor بيشتكوا إنهم عملوا المهمة ومحدش رد عليهم بملاحظات.</p>
+ <p class="ex">إضافة مني: مع أدوات الـ AI، الملف النهائي لوحده مبقاش دليل كفاية. خد 15 دقيقة يشرح لك قراراته ويعدّل حاجة قدامك.</p>
+
+ <h3>٥. المرتبات في أمريكا (2026)</h3>
+ <div class="tw"><table><thead><tr><th>الدور</th><th>المتداول في السنة</th></tr></thead><tbody>
+  <tr><td>Analyst</td><td><span class="en">$65K – $113K</span></td></tr>
+  <tr><td>Manager</td><td><span class="en">$97K – $140K</span></td></tr>
+  <tr><td>Director</td><td><span class="en">$101K – $210K</span></td></tr>
+ </tbody></table></div>
+ <p class="ex">المدى واسع لأن المصادر مختلفة جدًا، وبعضها بيخلط الأساسي بالإجمالي. ودي أرقام أمريكا، فمتستخدمهاش لمصر أو الخليج.</p>
+
+ <h3>٦. مثال: وكالة Cold email بتوظّف أول RevOps</h3>
+ <p>6 أفراد. صاحب الوكالة بيقضي 12 ساعة في الأسبوع بينقل ردود العملاء للـ CRM ويعمل التقارير بإيده.</p>
+ <div class="tw"><table><thead><tr><th>الخطوة</th><th>القرار</th></tr></thead><tbody>
+  <tr><td>السبب</td><td>وقت، مش مهارة. التوظيف حل مناسب.</td></tr>
+  <tr><td>المسؤوليات</td><td>CRM، وربط الأدوات، وتقارير العملاء، وتسليم العميل الجديد: <b>واسعة</b></td></tr>
+  <tr><td>الخبرة</td><td>الميزانية محدودة: <b>منقولة تكفي</b></td></tr>
+  <tr><td>النوع</td><td><b>Transitioning generalist</b>، زي مدير حملات بنى أتمتة لنفسه</td></tr>
+  <tr><td>الاختبار</td><td>ملف فيه 150 رد وهمي: صنّفهم، وارسم إزاي يوصلوا للـ CRM لوحدهم، واكتب 3 أرقام تتابعها كل أسبوع</td></tr>
+ </tbody></table></div>
+ <div class="cols">
+  <div><h4>جيد</h4><p>سأل عن حالات غامضة، وفكّر في التكرار، وشرح ليه اختار الأرقام دي.</p></div>
+  <div><h4>مقبول</h4><p>التصنيف صح والربط شغال، بس من غير استثناءات.</p></div>
+  <div><h4>ضعيف</h4><p>رشّح أداة جديدة من غير ما يوصف العملية.</p></div>
+ </div>
+ <p class="ex">مثال افتراضي من عندي. واستخدم بيانات وهمية في الاختبار، مش بيانات عملائك.</p>
+ <p class="src"><b>المصادر:</b>
+  <a href="https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance">SIOP: predictors of job performance</a> ·
+  <a href="https://www.cambridge.org/core/product/A20984B138319E3D432E643978BF026D/core-reader">Sackett et al. (Cambridge, 2023)</a> ·
+  <a href="https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices">Google re:Work: Structured interviewing</a> ·
+  <a href="https://resources.rework.com/libraries/revenue-operations/first-revops-hire">Rework: First RevOps hire</a> ·
+  <a href="https://www.saastr.com/cro-confidential-why-your-startup-needs-a-rev-ops-leader-with-cherishma-shah-senior-vp-of-gtm-strategy-operations-and-enablement-at-guild-education-pod-648-video">SaaStr: Cherishma Shah</a> ·
+  <a href="https://www.pedowitzgroup.com/how-do-i-hire-for-revenue-operations-roles?hsLang=en">Pedowitz Group</a> ·
+  <a href="https://syncgtm.com/blog/revops-salary-guide-2026">SyncGTM: Salaries</a> ·
+  <a href="https://www.glassdoor.com/Salaries/revenue-operations-analyst-salary-SRCH_KO0,26.htm">Glassdoor</a> ·
+  <a href="https://www.ziprecruiter.com/Salaries/Revenue-Operations-Manager-Salary">ZipRecruiter</a> ·
+  <a href="https://www.payscale.com/research/US/Job=Director_of_Revenue_Operations/Salary">Payscale</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Experienced ops leader</dt><dd>حد ساعد شركة قبل كده إنها تكبر من ناحية الـ Ops.</dd>
+  <dt>Transitioning generalist</dt><dd>كفء في كذا مجال تشغيلي، ومشتغلش في Ops قبل كده.</dd>
+  <dt>Credentialed specialist</dt><dd>خبرة عميقة في مجال واحد، بشهادة معترف بيها.</dd>
+  <dt>System admin</dt><dd>المسؤول عن إدارة الـ CRM والأنظمة.</dd>
+  <dt>Individual contributor</dt><dd>موظف بينفذ ومش بيدير حد.</dd>
+  <dt>At-desk process</dt><dd>كل اللي الموظف بيعمله على مكتبه خطوة بخطوة.</dd>
+  <dt>Transferable experience</dt><dd>مهارة اتكسبت في دور مختلف وتنفع هنا.</dd>
+  <dt>Take-home</dt><dd>مهمة المرشح بيعملها في وقته برّه المقابلة.</dd>
+  <dt>Sandbox</dt><dd>نسخة تجريبية من النظام، الغلط فيها مش بيأثر.</dd>
+  <dt>Rubric</dt><dd>مقياس مكتوب لشكل الإجابة في كل درجة.</dd>
+  <dt>API</dt><dd>طريقة الأنظمة بتكلم بيها بعض.</dd>
+  <dt>ERD</dt><dd>رسم بيوضح الجداول والعلاقات بينها (الدرس الخامس).</dd>
+ </dl>
+</div></section>
+</main>
+<section class="band" aria-label="التنقل بين الدروس"><div class="pager"><a class="p" href="lesson-7.html"><small>السابق: الدرس 7</small><b>هيكلة الفريق</b></a><a class="n" href="summary.html#l9"><small>التالي: الدرس 9</small><b>ملخص التقييم والتحسين</b></a></div></section>
+<footer class="band stage"><div class="in"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a>
+<p>شرح عربي مستقل من <a href="https://instagram.com/growithkhalaf">Grow With Khalaf</a> لكورس <bdi dir="ltr">Revenue Operations Certification</bdi>. مش تابع لـ HubSpot ولا معتمد منها، والأسئلة من تأليفنا مش من الامتحان الرسمي. HubSpot علامة تجارية لصاحبتها.</p>
+<p>الكورس الأصلي والشهادة: <a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy</a></p></div></footer>
+
+
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const on=(ids,f)=>{ids.forEach(i=>$(i).oninput=f);f();};
+function game(box,score,labels,items){let s=0;items.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${labels.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])s++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$(score).textContent=s+' / '+items.length;});$(box).appendChild(d);});}
+
+game('dgGame','dgScore',['وقت','مهارة','موارد'],[
+['بنعرف نعمل التقارير كويس، بس بنسلّمها متأخرة كل شهر',0,'المهارة موجودة والوقت لأ. التوظيف حل كويس.'],
+['محدش في الفريق بيفهم في الـ API، والربط بين الأنظمة واقف',1,'ممكن توظّف، وممكن تدرّب حد أو تجيب استشاري لشغلانة مرة واحدة.'],
+['الإدارة رافضة تدفع في CRM، وكل حاجة على Excel',2,'موظف جديد هيقابل نفس الحيطة. اثبت القيمة الأول.'],
+['عندنا واحد شاطر في كل حاجة، وعنده 40 طلب مفتوح',0,'مسؤوليات كتير على شخص واحد.']]);
+
+const TY=[
+['Experienced operations leader','عمل ده قبل كده في شركة كبرت. بييجي بـ Best practices ومنظور كنت هتكسبه بالتجربة والغلط.','اختاره لو عندك الوقت والميزانية، وبتبني قيادة للمدى الطويل.','محتاج وقت يفهم تفاصيل شركتك، وممكن يحاول يكرر اللي عمله في شركته القديمة.'],
+['Transitioning generalist','كفء في كذا مجال تشغيلي، بس عمره ما مسك دور Ops. وأغلب ناس الـ Ops بدأوا كده.','اختاره لو الميزانية محدودة، والمسؤوليات متنوعة، ومستعد تكبّره لدور قيادي.','محتاج وقت يتعلم شغل الـ Ops نفسه. لو قصرت بحثك على ناس الـ Ops هتضيّع مرشحين كتير زيه.'],
+['Credentialed specialist','معرفة عميقة في مجال واحد، غالبًا بشهادة معترف بيها. زي System admin أو Analyst.','اختاره لو فيه حاجة محددة محتاجة حد يمسكها فورًا.','محتاج قائد يوجّهه، وإلا هيبني كتير في اتجاه غلط.']];
+function ty(i){const t=TY[i];$('ty').innerHTML=`<h4 class="en">${t[0]}</h4><p>${t[1]}</p><p><b>إمتى:</b> ${t[2]}</p><p style="margin:0"><b>خلي بالك:</b> ${t[3]}</p>`;}
+all('[data-t]').forEach(b=>b.onclick=()=>{all('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));ty(+b.dataset.t);});ty(0);
+
+on(['o1','o2','o3'],()=>{const now=$('o1').value==='now',one=$('o2').value==='one',hi=$('o3').value==='hi';let r,n;
+if(one){r='Specialist';n=now?'شغلانة محددة ومستعجلة. ده مكان المتخصص بالظبط.':'مش مستعجل، بس الشغل ضيق ومحدد، فاطلب خبرة مباشرة أو شهادة.';}
+else if(now){r='Specialist';n='مفيش قائد ولا Generalist هيفيدك من أول يوم. سد أوجع نقطة بمتخصص، وابدأ تدوّر في نفس الوقت على '+(hi?'قائد خبير.':'Generalist يمسك الصورة الكبيرة.');}
+else if(hi){r='Leader';n='عندك وقت وميزانية ومسؤوليات واسعة. القائد الخبير يستاهل الاستثمار.';}
+else{r='Generalist';n='مسؤوليات واسعة وميزانية محدودة. دوّر على حد شاطر من مجال تاني وكبّره.';}
+$('oR').textContent=r;$('oN').textContent=n;});
+
+const ME=[['التسويق','خلفية Marketing Ops'],['المبيعات','خلفية Sales Ops أو مبيعات'],['نجاح العملاء','خلفية Customer Success'],['الأنظمة والـ CRM','System admin أو Sales engineer'],['التحليلات','Analyst'],['بناء وإدارة فريق','قائد خبير']];
+ME.forEach(m=>{const l=document.createElement('label');l.className='ck';l.innerHTML=`<input type="checkbox"> <span>${m[0]}</span>`;$('me').appendChild(l);});
+function me(){const c=all('#me input').map(x=>x.checked),g=ME.filter((m,i)=>!c[i]);$('meN').innerHTML=!c.some(Boolean)?'علّم على نقط قوتك الأول.':!g.length?'قوي في كل حاجة؟ راجع نفسك بصراحة، أو اسأل زميل. ولو صح، مشكلتك وقت مش مهارة.':'<b>اللي يكمّلك:</b> '+g.map(m=>m[1]).join('، ')+'. ابدأ باللي شركتك محتاجاه أكتر.';}
+$('me').onchange=me;me();
+
+const QD=[
+['System admin',0,'شغل محدد (الـ CRM والأدوات)، ولازم حد عمله قبل كده. ده مثال الـ Workbook.'],
+['Head of RevOps',1,'مسؤوليات كتير، وعايزه عملها قبل كده في شركة في مرحلتك. غالبًا هتحتاج Headhunting. ولو صعب، فكّر تنزل لخانة الـ Generalist.'],
+['أول RevOps بميزانية قليلة',3,'مسؤوليات كتير، ومش فارق معاك المهارة جت منين. فكّر في أدوار فيها نفس المهارات زي Sales engineer.'],
+['محلل مالي + CRM admin في وظيفة واحدة',3,'دمجت دورين مهاراتهم مختلفة، فالأسهل حد مهاراته منقولة، زي محاسب اشتغل في إدارة أنظمة.'],
+['مدخل Workflows من غير أي خبرة',2,'شغل ضيق ومفيش دليل إنه يعرفه. اطلب شهادة أو خبرة، أو وسّع الدور.']];
+QD.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q[0];b.onclick=()=>qd(i);$('qdT').appendChild(b);});
+function qd(i){[...$('qdT').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));all('.qc').forEach(c=>c.classList.toggle('on',+c.dataset.c===QD[i][1]));$('qdN').textContent=QD[i][2];}
+all('.qc').forEach(c=>c.onclick=()=>qd(QD.findIndex(q=>q[1]===+c.dataset.c)));qd(0);
+
+game('biGame','biScore',['سليم','انحياز'],[
+['"طلعنا من نفس الجامعة، حسيت إنه مننا"',1,'التشابه الشخصي مش دليل أداء.'],
+['"الحل بتاعها فيه غلطة، بس طريقة تفكيرها في المشكلة ممتازة"',0,'ده اللي الاختبار معمول عشانه.'],
+['"المقابلة كانت دردشة حلوة، فمسألتش الأسئلة كلها"',1,'كده مش هتعرف تقارنه بالباقي.'],
+['"خدمة عملاء، بس بنى أداة بتجمع بيانات العميل"',0,'مشروع برّه الوصف الوظيفي بيحل مشكلة بالداتا. إشارة قوية.']]);
+
+const SC=[['حل المشاكل بالداتا',3,3,2],['إدارة أنظمة',3,2,3],['التواصل مع الفرق',2,3,2],['خبرة Ops سابقة',1,1,3]];
+const opt=(a,x)=>a.map(o=>`<option value="${o[0]}"${o[0]===x?' selected':''}>${o[1]}</option>`).join(''),G=[[3,'جيد'],[2,'مقبول'],[1,'ضعيف']],W=[[1,'1'],[2,'2'],[3,'3']];
+$('sc8').querySelector('tbody').innerHTML=SC.map(r=>`<tr><td>${r[0]}</td><td><select aria-label="وزن ${r[0]}">${opt(W,r[1])}</select></td><td><select aria-label="المرشح أ، ${r[0]}">${opt(G,r[2])}</select></td><td><select aria-label="المرشح ب، ${r[0]}">${opt(G,r[3])}</select></td></tr>`).join('');
+function sc8(){let a=0,b=0,m=0;all('#sc8 tbody tr').forEach(r=>{const[w,x,y]=[...r.querySelectorAll('select')].map(s=>+s.value);a+=w*x;b+=w*y;m+=w*3;});const p=n=>Math.round(n/m*100);$('sA').textContent=p(a)+'%';$('sB').textContent=p(b)+'%';$('sN').textContent=Math.abs(p(a)-p(b))<5?'الفرق صغير جدًا. متعتمدش على الرقم لوحده، ارجع لملاحظات المقابلة والاختبار.':(a>b?'المرشح أ':'المرشح ب')+' متقدم. اتأكد إنك حددت الأوزان قبل المقابلات مش بعدها، عشان متفصّلهاش على حد.';}
+$('sc8').oninput=sc8;sc8();
+
+on(['w1','w2','w3'],()=>{const a=$('w1').value.trim(),t=$('w3').value.trim(),k=+$('w2').value;$('wN').textContent=(a?`"${a}": `:'')+['التوظيف حل كويس. حط الدور على المربع.','قارن التوظيف بالتدريب والاستشاري الأول.','ابدأ بإقناع القيادة، التوظيف مش هيحلها غالبًا.'][k]+(t?' وعندك فكرة اختبار، اكتب لها شكل الجيد والمقبول والضعيف.':' لسه ناقصك فكرة الاختبار.');});
+
+const Q=[
+['مين الـ Transitioning generalist؟',['خبير Ops كبير','كفء في كذا مجال تشغيلي ومشتغلش في Ops قبل كده','متخصص بشهادة واحدة','متدرب جديد'],1,'وأغلب ناس الـ Ops بدأوا من مجال تاني.'],
+['محتاج حد يمسك الـ CRM من بكرة. تختار:',['Experienced leader','Transitioning generalist','Credentialed specialist','تستنى'],2,'المتخصص بيفيد بسرعة.'],
+['بتبني فريق قيادة، تختار:',['متخصصين بس','قائد خبير أو Transitioning generalist','Admins كتير','استشاري'],1,'الاتنين استثمار طويل المدى.'],
+['إيه خطر تعيين Admins كتير بسرعة؟',['مفيش خطر','النظام يتعقد بتخصيصات كتير','البيانات تتمسح','المبيعات تقل فورًا'],1,'كل ما زادوا، بنوا أكتر.'],
+['قبل ما تحدد صفات المرشح، لازم:',['تعرف نقط قوتك وضعفك','تكتب الإعلان','تحدد المرتب','تشتري أداة'],0,'عشان توظّف اللي بيكمّلك.'],
+['مسؤوليات واسعة وخبرة منقولة. ده:',['Specialist','Experienced leader','Transitioning generalist','خانة مش مستحبة'],2,'الخانة اللي تحت على اليمين.'],
+['أنهي خانة الـ Workbook مش بينصح بيها؟',['محدد + خبرة مباشرة','واسع + خبرة مباشرة','واسع + خبرة منقولة','محدد + خبرة منقولة'],3,'الشغل الضيق محتاج دليل إنه بيعرف يعمله.'],
+['ترتيب مراحل المقابلة:',['وش لوش، اختبار، خلفية','خلفية تقنية، اختبار مهارات، وش لوش','اختبار، وش لوش، خلفية','مقابلة واحدة تكفي'],1,'ده ترتيب الكورس.'],
+['اختبار المهارات لوظيفة Ops الأفضل يبقى:',['قدام لجنة','Take-home في أغلب الحالات','أسئلة ذكاء','مكالمة 5 دقايق'],1,'عشان المرشح ياخد وقته ويوريك تفكيره.'],
+['الشركة مش بتستثمر في RevOps والشغل واقع. التوظيف:',['أحسن حل','غالبًا مش هيحل المشكلة','لازم يبقى قائد','لازم يبقى متخصص'],1,'المشكلة في الموارد مش في عدد الناس.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button><bdi>${o}</bdi></button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس 2: الـ Flywheel | Grow With Khalaf</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#00273C;--soft:#48606E;--blue:#00273C;--band:#00273C;--grey:#EFFCFD;--line:#D3E1E6;--hot:#FF660F;--good:#16ECED}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Cairo,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#D2FFFF}
+.kicker{font:600 14px Cairo,sans-serif;letter-spacing:.06em;color:#16ECED;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#00273C;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#00273C}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#16ECED;margin-bottom:4px}
+.deal .side p{margin:0;color:#D2FFFF;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Cairo,sans-serif;color:#D2FFFF}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Cairo,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:#D2FFFF;border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:#FDEEE5;border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Cairo,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Cairo,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Cairo,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Cairo,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#16ECED}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Cairo,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#00273C;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:#00273C;color:#fff;border:0}
+.matrix .g2{background:#0A3A55;color:#fff;border:0}
+.matrix .g3{background:#D2FFFF;border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px Cairo,sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Cairo,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Cairo,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px Cairo,sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:#D2FFFF;border-color:#16ECED}
+.q button.no{background:#FAD9C6;border-color:#FF660F}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Cairo,sans-serif;color:var(--blue)}
+.ext{background:#FAD9C6}
+section.ext.band{background:#FAD9C6}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Cairo,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+textarea{font:16px/1.7 Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:8px;margin:14px 0}
+.a3>div{display:flex;flex-direction:column;gap:8px}
+.a3 button{flex:1;min-height:56px;font:600 15px Cairo,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.a3 .sig{flex:none;min-height:44px;border-style:dashed}
+.a3 button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fish>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.fish p{font-size:15px;margin:0}
+.fish .head{grid-column:1/-1;background:var(--band);color:#fff;text-align:center;font-weight:600;border:0}
+@media(max-width:600px){.fish{grid-template-columns:1fr 1fr}.a3 button{font-size:13px;padding:8px}}
+.ob{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ob summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.ob p{padding:0 16px 14px;margin:0}
+.ladder{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+.ladder>div{flex:1;background:var(--band);color:#fff;border-radius:8px;padding:12px;text-align:center}
+.ladder b{display:block;font:700 24px Cairo,sans-serif}.ladder span{font-size:14px}
+.ladder i{align-self:center;font:700 20px Cairo,sans-serif;color:var(--hot)}
+.org{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:var(--bg)}
+.lv{display:flex;gap:28px;justify-content:center}.lv+.lv,.bar+.lv{margin-top:14px}.lv.ok{gap:6px}
+.bx{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center;font-size:15px;font-weight:600;background:#D2FFFF;color:var(--ink);min-width:0}
+.bx.top{background:var(--band);color:#fff;border:0}.bx.rv{background:var(--blue);color:#fff}
+.bar{margin-top:14px;border:2px solid var(--blue);border-radius:8px;text-align:center;padding:8px;font-weight:600;color:var(--blue)}
+.bar.bad{border:2px dashed var(--hot);color:var(--hot)}.bar.dash{border-style:dotted}
+@media(max-width:600px){.ladder{flex-direction:column}.ladder i{transform:rotate(90deg)}.lv{gap:10px}.bx{font-size:12px;padding:10px 3px}}
+select{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#sc8 select{min-width:76px;padding:8px}
+.gs{font:600 16px Cairo,sans-serif;color:var(--blue)}
+.quadw{max-width:780px}
+.quad{display:grid;grid-template-columns:7em 1fr 1fr;gap:8px;margin:14px 0}
+.ax{font-size:15px;font-weight:600;color:var(--soft);align-self:center;text-align:center}
+.qc{min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:15px Cairo,sans-serif}
+.qc.bad{border:2px dashed var(--hot)}
+.qc i{width:22px;height:22px;border-radius:50%;background:#fff;align-self:center;visibility:hidden}
+.qc.on{background:var(--band);color:#fff}.qc.on i{visibility:visible}
+.vb{display:grid;gap:8px;margin:14px 0 18px}
+.vb>div{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.vb i{height:22px;background:var(--blue);border-radius:4px}.vb b{font:600 16px Cairo,sans-serif;direction:ltr}
+@media(max-width:600px){#sc8 select{min-width:0;font-size:14px;padding:6px 4px}#sc8 th,#sc8 td{padding:8px 3px;font-size:14px}.quad{grid-template-columns:4.2em 1fr 1fr;gap:6px}.ax{font-size:13px}.qc{font-size:13px;padding:8px;min-height:96px}.vb>div{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+input.ar{direction:rtl!important;text-align:right!important}
+#sc1 select,#pr select{min-width:64px;padding:8px}
+#wheel{display:block;width:min(100%,400px);margin-inline:auto}
+@media(max-width:600px){#pr th,#pr td{padding:8px 4px;font-size:14px}#pr select{min-width:0;padding:6px 4px}}
+</style>
+<meta name="description" content="القوة اللي بتسرّع البيزنس، والاحتكاك اللي بيبطّأه.">
+<meta property="og:type" content="article"><meta property="og:title" content="الدرس 2: الـ Flywheel"><meta property="og:description" content="القوة اللي بتسرّع البيزنس، والاحتكاك اللي بيبطّأه.">
+<meta property="og:url" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/lesson-2.html"><meta property="og:image" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C"><link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<div class="topbar"><div class="tin"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a><a class="pillb" href="./">كل الدروس</a></div></div>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">HubSpot Rev Course · الدرس 2</div>
+   <h1>الـ Flywheel: عميلك المبسوط هو اللي بيلفّ العجلة</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Applying RevOps to the Flywheel</p>
+   <p class="lead">مش محتاج تزقّ أقوى. غالبًا محتاج تشيل اللي معطّل العجلة.</p>
+   <div class="def"><b>أساس الدرس:</b> <b>Force</b> كل حاجة بتسرّع العجلة، و <b>Friction</b> كل حاجة بتبطّأها.</div>
+  </div>
+  <div>
+   <svg id="wheel" viewBox="-160 -160 320 320" role="img" aria-label="رسم الـ Flywheel: جذب ثم تفاعل ثم إسعاد، والعميل في المنتصف">
+    <g id="spin">
+     <path d="M0 -125 A125 125 0 0 1 108.3 62.5" fill="none" stroke="#ffffff" stroke-width="40"/>
+     <path d="M108.3 62.5 A125 125 0 0 1 -108.3 62.5" fill="none" stroke="#D2FFFF" stroke-width="40"/>
+     <path d="M-108.3 62.5 A125 125 0 0 1 0 -125" fill="none" stroke="#16ECED" stroke-width="40"/>
+     <path id="t1" d="M10 -119 A119 119 0 0 1 106 54" fill="none"/>
+     <path id="t2" d="M-95 90 A131 131 0 0 0 95 90" fill="none"/>
+     <path id="t3" d="M-106 54 A119 119 0 0 1 -10 -119" fill="none"/>
+     <g font-family=Cairo font-size="19" font-weight="700" fill="#00273C" text-anchor="middle"><text><textPath href="#t1" startOffset="50%">Attract</textPath></text><text><textPath href="#t2" startOffset="50%">Engage</textPath></text><text><textPath href="#t3" startOffset="50%">Delight</textPath></text></g>
+    </g>
+    <text y="8" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">العميل</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#funnel">Funnel و Flywheel</a><a href="#sim">جرّب العجلة</a><a href="#three">المراحل التلاتة</a><a href="#force">Force</a><a href="#friction">Friction</a><a href="#prior">رتّب الأولويات</a><a href="#good">الـ Friction المفيد</a><a href="#work">ارسم عجلتك</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="funnel"><div class="in read">
+ <h2>ليه Flywheel مش Funnel؟</h2>
+ <p class="vids">Video 1: Mapping Your Flywheel</p>
+ <p>الـ Funnel له بداية ونهاية: Leads بتدخل من فوق، وعملاء بيطلعوا من تحت، وخلاص. بس فكرة <b>Emmanuelle Skala</b> إن في الـ SaaS <b>مفيش نهاية</b>: فيه تجديد، وترشيح، وعملاء بيجيبوا عملاء. فالأصح تفكر فيها كدايرة.</p>
+ <div class="tw"><table><thead><tr><th></th><th>Funnel</th><th>Flywheel</th></tr></thead><tbody>
+  <tr><td><b>العميل</b></td><td>النتيجة في الآخر</td><td>في النص، وبيولّد حركة</td></tr>
+  <tr><td><b>بعد البيع</b></td><td>انتهت المهمة</td><td>بدأت مرحلة Delight</td></tr>
+  <tr><td><b>كل شهر</b></td><td>بتبدأ من الصفر</td><td>بتكمّل على اللي اتراكم</td></tr>
+  <tr><td><b>السؤال</b></td><td>إزاي أدخّل Leads أكتر؟</td><td>إيه اللي معطّل الدوران؟</td></tr>
+ </tbody></table></div>
+ <p>والمشكلة اللي بتحلها للـ RevOps: لما المبيعات ونجاح العملاء مفصولين، <b>محدش باصص على الدايرة كلها</b>.</p>
+ <div class="sum"><b>Inbound</b> = تجذب الناس وتتفاعل معاهم وتسعدهم، عشان تكبر بيزنس بيدي قيمة وبيبني ثقة. والـ <b>Flywheel</b> هو الشكل اللي بيوضح القوة اللي بتكسبها لما الشركة كلها تتجمع حوالين تجربة العميل.</div>
+</div></section>
+
+<section class="band" id="sim"><div class="in">
+ <div class="read"><h2>جرّب العجلة بنفسك</h2>
+ <p>حرّك الاتنين، وبص على العجلة اللي فوق وعلى الرقم. جرّب الأول تزود القوة والاحتكاك عالي، وبعدها سيب القوة وقلل الاحتكاك.</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="fo">القوة (Force)</label><input type="range" id="fo" min="10" max="100" value="60"></div>
+   <div class="field"><label for="fr">الاحتكاك (Friction)</label><input type="range" id="fr" min="0" max="90" value="50"></div>
+   <p class="ex">نموذج مبسط من عندي: السرعة = القوة × (1 − الاحتكاك).</p>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>القوة</span><b id="w1"></b></div>
+   <div class="row"><span>ضايع في الاحتكاك</span><b id="w2"></b></div>
+   <div class="row"><span>سرعة العجلة</span><b id="w3"></b></div>
+   <div class="sla" id="w4"></div>
+  </div>
+ </div>
+ <div class="read"><h3>قصة Alex</h3>
+ <div class="cols">
+  <div><h4>Force</h4><p>Alex انبسط، فحكى لزمايله. منهم ناس اشتروا وحكوا هم كمان. كل لفة أسرع من اللي قبلها.</p></div>
+  <div><h4>Friction</h4><p>Alex اتضايق، فحكى برضه. وكل صفقة جديدة بقت أصعب على المبيعات.</p></div>
+ </div></div>
+</div></section>
+
+<section class="band" id="three"><div class="in read">
+ <h2>3 أسئلة ترسم بيهم عجلتك</h2>
+ <h3>١. بتجذب الناس إزاي؟ (Attract)</h3>
+ <p>تجيب <b>الناس المناسبة</b> بمحتوى مفيد يخليك مستشار موثوق. بص على: موقعك، والسوشيال، ومواقع التقييم، والمحتوى اللي بيجاوب أسئلة المشتري قبل ما يشتري، ومكانك على الأرض لو عندك.</p>
+ <h3>٢. بتتفاعل معاهم إزاي؟ (Engage)</h3>
+ <p>تقدم حل يناسب مشكلتهم وهدفهم. اسأل: سهل يلاقوا إجابة؟ سهل يلاقوا اللي بيدوروا عليه؟ لازم يكلموا موظف ولا يقدروا يشتروا لوحدهم؟ وبترد عليهم في قد إيه؟</p>
+ <h3>٣. بتسعدهم إزاي؟ (Delight)</h3>
+ <p>تساعدهم ينجحوا باللي اشتروه. قيس الـ <b>NPS</b>، واعرف ليه ناس بترجع تشتري، وحلل الشكاوى.</p>
+ <h3>كل حاجة مكانها فين؟</h3>
+ <div id="stGame"></div><p id="stScore" class="gs"></p>
+ <p class="ex">الأمثلة من عندي على تقسيمة الكورس.</p>
+</div></section>
+
+<section class="band" id="force"><div class="in">
+ <div class="read"><h2>الـ Force: حط فلوسك فين؟</h2>
+ <p class="vids">Video 2: Optimizing Force and Friction</p>
+ <p>القوة هي <b>الأماكن اللي الشركة بتستثمر فيها</b>. ونصيحة الكورس تميل ناحية <b>Delight</b>. الطريقة الواضحة: دعم ونجاح عملاء. بس شغل الـ RevOps يلاقي الطرق <b>اللي مش واضحة</b>.</p>
+ <h3>مثال HubSpot: عمولة البياع</h3>
+ <p>لو البياع بياخد فلوسه أول ما يقفل، هيبيع لأي حد، حتى لو المنتج مش مناسب له. HubSpot عملت حاجتين:</p>
+ <ol class="steps">
+  <li><span><b>Commission clawback:</b> لو العميل لغى خلال <b>8 شهور</b>، العمولة بترجع.</span></li>
+  <li><span><b>مكافأة أعلى</b> للبياعين اللي عملاؤهم بيقعدوا أكتر ومبسوطين أكتر.</span></li>
+ </ol>
+ <p>كده مصلحة البياع بقت هي نجاح العميل. وده <b>المبيعات بتزقّ مرحلة Delight</b>.</p>
+ <h3>قارن بياعين بنظامين</h3></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="c1">العمولة على كل صفقة ($)</label><input type="number" id="c1" value="200"></div>
+   <div class="field"><label for="c2">بياع أ: صفقات</label><input type="number" id="c2" value="20"></div>
+   <div class="field"><label for="c3">بياع أ: اتلغى خلال 8 شهور</label><input type="number" id="c3" value="9"></div>
+   <div class="field"><label for="c4">بياع ب: صفقات</label><input type="number" id="c4" value="15"></div>
+   <div class="field"><label for="c5">بياع ب: اتلغى خلال 8 شهور</label><input type="number" id="c5" value="1"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>من غير Clawback: أ</span><b id="k1"></b></div>
+   <div class="row"><span>من غير Clawback: ب</span><b id="k2"></b></div>
+   <div class="row"><span>مع Clawback: أ</span><b id="k3"></b></div>
+   <div class="row"><span>مع Clawback: ب</span><b id="k4"></b></div>
+   <div class="sla" id="k5"></div>
+  </div>
+ </div>
+ <p class="ex read">الأرقام من عندي. ولو هتطبق نظام زي ده، راجع العقود وقانون العمل عندك الأول.</p>
+</div></section>
+
+<section class="band" id="friction"><div class="in read">
+ <h2>الـ Friction: مشكلة الـ Merry-go-round</h2>
+ <p>تشبيه <b>Devyn Bellamy</b>: لعبة دوّارة في جنينة، والعيال بتزقها. ممكن تقول لواحد "زقّ أقوى". بس لو المحور مصدي، كل ما تسرّع هتزيّق، وفجأة تقع لنص السرعة. <b>إنت مش محتاج حد يزق أقوى، محتاج اللعبة تلف أسهل.</b></p>
+ <p>ومن كلام <b>Yamini Rangan</b>: امشي مع رحلة العميل ودوّر على الحواف الحادة، وعلى التسليمات الكتير بين الفرق.</p>
+ <div class="cols">
+  <div><h4>احتكاك العميل بيشوفه</h4><p>انتظار طويل في الدعم · فورم محدش رد عليه · معلومة مستخبية في الموقع · لازم يكلم موظف لحاجة بسيطة · تأخير في التسليم · عيوب · أسعار عالية · رسوم مفاجئة</p></div>
+  <div><h4>احتكاك داخلي</h4><p>كل فريق وله مصدر بيانات · صعب تلاقي معلومة العميل · عمليات مكررة أو متعارضة · مفيش طريقة ثابتة · موظفين بيمشوا كتير · تدريب ضعيف</p></div>
+ </div>
+ <p>النوعين مهمين. الاحتكاك الداخلي بيوصل للعميل بعد شوية (وده موضوع الدرس السابع).</p>
+</div></section>
+
+<section class="band" id="prior"><div class="in">
+ <div class="read"><h2>رتّب: هتشيل إيه الأول؟</h2>
+ <p>الكورس بيقول: اكتب كل نقط الاحتكاك، ورتبها بـ <b>سهولة الحل</b> أو <b>حجم الأثر</b>، وابدأ فورًا بالأعلى. غيّر الأرقام (1 قليل، 5 كتير):</p></div>
+ <div class="tw"><table id="pr"><thead><tr><th>الاحتكاك</th><th>الأثر</th><th>السهولة</th><th>النتيجة</th></tr></thead><tbody></tbody></table></div>
+ <div class="sum read" id="prN" aria-live="polite"></div>
+ <p class="ex read">الدرجة = الأثر × السهولة، حساب من عندي. الكورس سايبلك تختار طريقة الترتيب.</p>
+</div></section>
+
+<section class="band" id="good"><div class="in read">
+ <h2>المستوى المتقدم: مش كل Friction وحش</h2>
+ <p class="vids">Video 3: Advanced Uses of Friction</p>
+ <p>تحذير <b>Doug Davidoff</b>: لما تشيل احتكاك من حتة، غالبًا بيظهر في حتة تانية. لغيت أسئلة الفورم؟ الـ Leads زادت، والمبيعات غرقت في ناس مش مناسبة.</p>
+ <h3>احتكاك بقى قوة</h3>
+ <p>مثال <b>Jen Spencer</b>: العميل الجديد بيبدأ يوم <b>1 أو 15</b> في الشهر بس. ده احتكاك لو عايز يبدأ يوم 5. بس المبيعات بتستخدمه: "أقرب بداية يوم 15، فمحتاجين العقد قبل آخر الشهر". العميل عارف هيبدأ إمتى، والصفقة اتحركت.</p>
+ <h3>ليه الورق المطلوب بيتقال في الأول؟</h3>
+ <p>مثال فورم تجديد الباسبور: لما طلبوا من الناس يأكدوا إن معاهم كل الورق <b>قبل</b> ما يبدأوا، ناس أكتر كمّلت، والرضا زاد. خطوة زيادة في الأول وفّرت صدمة في النص.</p>
+ <div class="sum"><b>القاعدة:</b> كمية الاحتكاك لازم تساوي القيمة اللي بيضيفها. في اللحظات المهمة، ساعات عايز العميل <b>يقف ويفكر</b>.</div>
+ <h3>شيله ولا سيبه؟</h3>
+ <div id="fgGame"></div><p id="fgScore" class="gs"></p>
+ <p class="ex">المواقف من عندي. ولو لسه في البداية، ابدأ بالاحتكاك الوحش الواضح، وسيب المتقدم لبعدين.</p>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+ <div class="read"><h2>التطبيق: ارسم عجلتك</h2>
+ <p>تمرين الـ Workbook. لكل مرحلة اكتب: الأدوات أو العمليات، والفريق، والمقياس. الأمثلة المكتوبة من الـ Workbook:</p></div>
+ <div class="tw"><table><thead><tr><th>المرحلة</th><th>أداة أو عملية</th><th>الفريق</th><th>المقياس</th></tr></thead><tbody>
+  <tr><td><b>Attract</b></td><td>Ads</td><td>Marketing</td><td>MQLs، ROI</td></tr>
+  <tr><td><b>Engage</b></td><td>Sales outreach</td><td>Sales</td><td>Closed-won deals</td></tr>
+  <tr><td><b>Delight</b></td><td>Live chat</td><td>Sales، Services</td><td>Response time، CSAT</td></tr>
+ </tbody></table></div>
+ <div class="read"><h3>عجلتك إنت</h3>
+ <div class="field"><label for="u1">أقوى طريقة بتجيب لك عملاء</label><input class="ar" type="text" id="u1" placeholder="مثلًا: Cold email"></div>
+ <div class="field"><label for="u2">إيه اللي بيقنعهم يشتروا</label><input class="ar" type="text" id="u2" placeholder="مثلًا: مكالمة تشخيص مجانية"></div>
+ <div class="field"><label for="u3">إيه اللي بيخليهم يرشحوك</label><input class="ar" type="text" id="u3" placeholder="مثلًا: تقرير نتايج كل شهر"></div>
+ <div class="field"><label for="u4">أكبر احتكاك عند العميل دلوقتي</label><input class="ar" type="text" id="u4" placeholder="مثلًا: بيستنى 10 أيام لحد ما نبدأ"></div>
+ <div class="sum" id="uN" aria-live="polite"></div>
+ <p class="ex">اللي بتكتبه مش بيتحفظ. انقله عندك قبل ما تقفل الصفحة.</p>
+ <p>وبعدها اسأل: العميل فين بيتعب؟ فريقك فين بيتعب؟ أكبر قوة رايحة فين؟ وهل فيه مرحلة محتاجة قوة أكتر؟</p></div>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>الـ Funnel بينتهي عند البيع، والـ Flywheel بيكمّل.</span></li>
+  <li><span>العميل المبسوط بيجيب اللي بعده.</span></li>
+  <li><span>المراحل: Attract ثم Engage ثم Delight.</span></li>
+  <li><span>Force بتسرّع، و Friction بيبطّأ.</span></li>
+  <li><span>وجّه استثمارك أكتر ناحية Delight.</span></li>
+  <li><span>اربط عمولة البياع بنجاح العميل.</span></li>
+  <li><span>الاحتكاك نوعين: عند العميل، وجوه الفريق.</span></li>
+  <li><span>رتّب بالأثر والسهولة وابدأ فورًا.</span></li>
+  <li><span>شيل احتكاك من هنا، وبص ظهر فين.</span></li>
+  <li><span>الاحتكاك المفيد قيمته قد تعبه.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">بحث خارجي</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy. قريت ملخصات نتايج البحث مش الصفحات كاملة، فافتح المصدر قبل ما تستشهد بيه.</p>
+
+ <h3>١. الفكرة أصلها مش HubSpot</h3>
+ <p>الكورس نفسه بيقول إن HubSpot <b>عدّلت</b> النموذج. الـ Flywheel effect من <b>Jim Collins</b> في كتاب <span class="en">Good to Great</span>: النجاح الكبير مش بييجي من ضربة واحدة. ده زقّ مستمر في نفس الاتجاه لحد ما العجلة تلف بقوتها.</p>
+
+ <h3>٢. مثال Amazon</h3>
+ <p>الأسطوانة المشهورة، بالتبسيط:</p>
+ <ol class="steps">
+  <li><span>أسعار أقل وتجربة أحسن.</span></li>
+  <li><span>زوار أكتر.</span></li>
+  <li><span>بياعين أكتر على المنصة.</span></li>
+  <li><span>اختيارات أكتر وتكلفة أقل للوحدة.</span></li>
+  <li><span>أسعار أقل، ونلف تاني.</span></li>
+ </ol>
+ <p class="ex">المصادر بتربط ده بلقاء بين Collins وإدارة Amazon حوالي 2001، بس تفاصيل الحكاية بتختلف من مصدر لمصدر.</p>
+
+ <h3>٣. نموذج تالت: الـ Bowtie</h3>
+ <p>شركة <span class="en">Winning by Design</span> بترسمها على شكل <b>ببيونة</b>: Funnel لحد البيع، وبعده Funnel مقلوب بيوسع بالتجديد والتوسعة. وحجتهم إن 2 من 3 محركات نمو (التجديد والتوسعة) برّه الـ Funnel أصلًا.</p>
+ <div class="tw"><table><thead><tr><th>النموذج</th><th>استخدمه لما</th></tr></thead><tbody>
+  <tr><td><b>Funnel</b></td><td>تقيس تحويل حملة أو مرحلة بيع محددة</td></tr>
+  <tr><td><b>Flywheel</b></td><td>تشرح للشركة ليه تجربة العميل مسؤولية الكل</td></tr>
+  <tr><td><b>Bowtie</b></td><td>إيرادك اشتراكات، وعايز أرقام لما بعد البيع</td></tr>
+ </tbody></table></div>
+ <p class="ex">الجدول رأيي. والتلاتة مش ضد بعض: HubSpot نفسها بتقول إن الـ Funnel جزء من العجلة. و Winning by Design بتبيع نموذجها، فخد كلامها على الأساس ده.</p>
+
+ <h3>٤. مثال: عجلة وكالة Cold email</h3>
+ <div class="tw"><table><thead><tr><th>المرحلة</th><th>الاحتكاك</th><th>الحل</th></tr></thead><tbody>
+  <tr><td><b>Attract</b></td><td>المحتوى عن الأدوات مش عن نتايج العملاء</td><td>دراسة حالة كل شهر برقم حقيقي</td></tr>
+  <tr><td><b>Engage</b></td><td>عرض السعر بياخد 4 أيام</td><td>3 باقات جاهزة، والعرض يتبعت في نفس اليوم</td></tr>
+  <tr><td><b>Delight</b></td><td>أسبوعين Warm-up والعميل قلقان وساكت</td><td>رسالة كل 3 أيام: عملنا إيه وفاضل إيه</td></tr>
+ </tbody></table></div>
+ <p>والاحتكاك المفيد: <b>فورم قصير قبل المكالمة</b> بيسأل عن حجم الصفقة والسوق. هيقلل عدد المكالمات، ويرفع جودتها.</p>
+ <p class="ex">مثال افتراضي من عندي. لاحظ إن الـ Warm-up نفسه احتكاك <b>مفيد</b>: متشيلوش، اشرحه.</p>
+ <p class="src"><b>المصادر:</b>
+  <a href="https://jimcollins.com/concepts/the-flywheel.html">Jim Collins: The Flywheel</a> ·
+  <a href="https://www.hubspot.com/flywheel">HubSpot: Flywheel</a> ·
+  <a href="https://entrepreneur.com/growing-a-business/get-up-to-speed-on-the-marketing-flywheel/347345">Entrepreneur</a> ·
+  <a href="https://omr.com/en/daily/flywheel-marketing/">OMR</a> ·
+  <a href="https://winningbydesign.com/resources/research/bowtie-standard/">Winning by Design: Bowtie</a> ·
+  <a href="https://www.techtarget.com/enterprise-software/tip/Sales-funnel-vs-flywheel-How-sales-and-marketing-has-evolved">TechTarget: Funnel vs flywheel</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Flywheel</dt><dd>نموذج دايري للنمو، العميل في نصه.</dd>
+  <dt>Funnel</dt><dd>نموذج قمع بينتهي عند البيع.</dd>
+  <dt>Inbound</dt><dd>تجذب وتتفاعل وتسعد بقيمة حقيقية.</dd>
+  <dt>Force</dt><dd>برنامج أو استراتيجية بتسرّع العجلة.</dd>
+  <dt>Friction</dt><dd>أي حاجة بتبطّأها.</dd>
+  <dt>Delight</dt><dd>تساعد العميل ينجح لحد ما يرشحك.</dd>
+  <dt>Commission clawback</dt><dd>رجوع العمولة لو العميل لغى بدري.</dd>
+  <dt>NPS</dt><dd>مقياس لاستعداد العميل يرشحك لغيره.</dd>
+  <dt>CSAT</dt><dd>مقياس رضا العميل عن تجربة معينة.</dd>
+  <dt>Self-service</dt><dd>العميل بيخلّص لوحده من غير موظف.</dd>
+  <dt>Word of mouth</dt><dd>كلام الناس عنك لبعض.</dd>
+  <dt>Topic cluster</dt><dd>مقالات مرتبطة حوالين صفحة رئيسية (Pillar page).</dd>
+ </dl>
+</div></section>
+</main>
+<section class="band" aria-label="التنقل بين الدروس"><div class="pager"><a class="p" href="lesson-1.html"><small>السابق: الدرس 1</small><b>يعني إيه RevOps؟</b></a><a class="n" href="lesson-3.html"><small>التالي: الدرس 3</small><b>الـ SLA بين التسويق والمبيعات</b></a></div></section>
+<footer class="band stage"><div class="in"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a>
+<p>شرح عربي مستقل من <a href="https://instagram.com/growithkhalaf">Grow With Khalaf</a> لكورس <bdi dir="ltr">Revenue Operations Certification</bdi>. مش تابع لـ HubSpot ولا معتمد منها، والأسئلة من تأليفنا مش من الامتحان الرسمي. HubSpot علامة تجارية لصاحبتها.</p>
+<p>الكورس الأصلي والشهادة: <a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy</a></p></div></footer>
+
+
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],v=id=>parseFloat($(id).value);
+const usd=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'—';
+const on=(ids,f)=>{ids.forEach(i=>$(i).oninput=f);f();};
+function game(box,score,labels,items){let s=0;items.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${labels.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])s++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$(score).textContent=s+' / '+items.length;});$(box).appendChild(d);});}
+
+let speed=30,ang=0,last=0;
+on(['fo','fr'],()=>{const f=v('fo'),r=v('fr');speed=f*(1-r/100);$('w1').textContent=f;$('w2').textContent=Math.round(f-speed);$('w3').textContent=Math.round(speed);$('w4').textContent=r>=60?'أغلب مجهودك بيضيع. أي قوة زيادة هتضيع معاها.':r<=20&&f<60?'احتكاك قليل: حتى قوة متوسطة بتوصل.':f>=80&&r>=35?'بتزق جامد. قلل الاحتكاك وهتوصل لنفس السرعة بمجهود أقل.':'جرّب تقلل الاحتكاك 20 نقطة، وقارنها بزيادة القوة 20.';});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(function t(n){const d=Math.min(n-last,50);last=n;ang=(ang+speed*d*.0012)%360;$('spin').setAttribute('transform',`rotate(${ang})`);requestAnimationFrame(t);});
+
+game('stGame','stScore',['Attract','Engage','Delight'],[
+['مقال بيجاوب على سؤال العميل بيبحث عنه في Google',0,'محتوى مفيد قبل ما يعرفك.'],
+['الرد على طلب عرض سعر خلال ساعة',1,'بيفكر في حلّك، وسرعة الرد بتفرق.'],
+['استبيان NPS بعد 3 شهور من الشراء',2,'بتقيس استعداده يرشحك.'],
+['صفحة أسعار واضحة يقدر يشتري منها لوحده',1,'خيار Self-service وهو بيقرر.'],
+['مكالمة متابعة تساعد العميل يستخدم المنتج صح',2,'بتساعده ينجح باللي اشتراه.']]);
+
+on(['c1','c2','c3','c4','c5'],()=>{const c=v('c1'),n=(a,b)=>Math.max(0,a-b)*c,A=n(v('c2'),v('c3')),B=n(v('c4'),v('c5')),a=v('c2')*c,b=v('c4')*c;$('k1').textContent=usd(a);$('k2').textContent=usd(b);$('k3').textContent=usd(A);$('k4').textContent=usd(B);$('k5').textContent=!isFinite(A+B)?'دخّل أرقام صحيحة.':a>b&&B>A?'النظام القديم بيكافئ أ، مع إن ب جاب عملاء بيقعدوا. الـ Clawback قلب الحافز لصالح العميل.':'قارن الصفين: النظام بيكافئ عدد الصفقات ولا العملاء اللي بيقعدوا؟';});
+
+const PR=[['فورم الموقع محدش بيرد عليه غير بعد يومين',5,4],['العميل بيعيد كلامه في كل تسليم',4,3],['صفحة الأسعار مش واضحة',3,5],['نغيّر الـ CRM كله',4,1]];
+$('pr').querySelector('tbody').innerHTML=PR.map(r=>`<tr><td>${r[0]}</td>${[1,2].map(k=>`<td><select aria-label="${k===1?'الأثر':'السهولة'}: ${r[0]}">${[1,2,3,4,5].map(n=>`<option${n===r[k]?' selected':''}>${n}</option>`).join('')}</select></td>`).join('')}<td><b></b></td></tr>`).join('');
+function pr(){let m=[-1,[]];all('#pr tbody tr').forEach((r,i)=>{const[a,b]=[...r.querySelectorAll('select')].map(s=>+s.value),p=a*b;r.querySelector('b').textContent=p;if(p>m[0])m=[p,[i]];else if(p===m[0])m[1].push(i);});$('prN').textContent=m[1].length>1?'فيه تعادل بين: '+m[1].map(i=>PR[i][0]).join('، و')+'. ابدأ باللي العميل بيحس بيه أكتر.':'ابدأ بـ: '+PR[m[1][0]][0]+'.';}
+$('pr').oninput=pr;pr();
+
+game('fgGame','fgScore',['شيله','سيبه'],[
+['لازم تتصل بينا عشان نغيّر لك الباسورد',0,'مجهود من غير أي قيمة. خليه Self-service.'],
+['مكالمة تشخيص قبل ما نقبل مشروع كبير',1,'لحظة مهمة، والتفكير هنا بيحمي الطرفين.'],
+['رسوم بتظهر في آخر خطوة في الدفع',0,'مفاجأة بتهد الثقة. قولها في الأول.'],
+['رسالة: جهّز الورق ده قبل ما تبدأ الفورم',1,'زي مثال الباسبور: تعب صغير بيوفر تعب كبير.']]);
+
+on(['u1','u2','u3','u4'],()=>{const x=['u1','u2','u3','u4'].map(i=>$(i).value.trim()),n=x.slice(0,3).filter(Boolean).length;$('uN').textContent=n<3?`كتبت ${n} من 3 مراحل. المرحلة الفاضية غالبًا هي اللي معطّلة العجلة.`:x[3]?`عجلتك: ${x[0]} ← ${x[1]} ← ${x[2]} ← ونلف تاني. وأول حاجة تشيلها: ${x[3]}.`:'العجلة كاملة. اكتب دلوقتي أكبر احتكاك فيها.';});
+
+const Q=[
+['أكبر مشكلة في الـ Funnel حسب الدرس:',['صعب يترسم','بيفترض إن فيه نهاية عند البيع','مش بيقيس Leads','غالي'],1,'والحقيقة فيه تجديد وترشيح بعد البيع.'],
+['ترتيب مراحل الـ Flywheel:',['Engage, Attract, Delight','Attract, Engage, Delight','Delight, Engage, Attract','Attract, Close, Delight'],1,'وبعد Delight بنرجع لـ Attract.'],
+['الـ Friction هو:',['استثمار في الدعم','أي حاجة بتبطّأ العجلة','خطة تسويق','نوع عمولة'],1,'وعكسه Force.'],
+['الكورس بينصح يبقى أغلب الـ Force ناحية:',['Attract','Engage','Delight','الإدارة'],2,'الرضا بيرجع عملاء جداد.'],
+['في HubSpot، لو العميل لغى خلال 8 شهور:',['البياع بياخد بونص','البياع بيخسر عمولة الصفقة','مفيش حاجة','العميل بيدفع غرامة'],1,'ده الـ Commission clawback.'],
+['من أمثلة الاحتكاك الداخلي:',['رسوم مفاجئة','انتظار الدعم','كل فريق وله مصدر بيانات مختلف','سعر عالي'],2,'الباقي العميل بيشوفه مباشرة.'],
+['تشبيه الـ Merry-go-round معناه:',['زقّ أقوى دايمًا','صلّح المحور بدل ما تزق أقوى','وقف اللعبة','زوّد الناس'],1,'قلل الاحتكاك الأول.'],
+['لما تشيل احتكاك من مكان:',['المشكلة اتحلت نهائي','غالبًا بيظهر احتكاك في مكان تاني','العملاء بيقلوا','لازم ترجعه'],1,'عشان كده راقب الأثر بعدها.'],
+['إمتى الاحتكاك يبقى مفيد؟',['عمره ما يفيد','لما كميته تساوي القيمة اللي بيضيفها','لما العميل ميعرفش','في صفحة الدفع بس'],1,'زي ميعاد البداية الثابت.'],
+['لسه بادئ مع الـ Flywheel. تعمل إيه الأول؟',['تضيف احتكاك مفيد','ترسم العجلة وتشيل أسوأ احتكاك','تغيّر الـ CRM','تلغي الـ Funnel من التقارير'],1,'المتقدم ييجي بعدين.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button><bdi>${o}</bdi></button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+</body>
+</html>

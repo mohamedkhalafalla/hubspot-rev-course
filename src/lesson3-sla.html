@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس ٣: الـ SLA بين التسويق والمبيعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5b5866,#a7a6b8);--blue:light-dark(#1d2bd8,#7d86ff);--band:light-dark(#1d2bd8,#151a6e);--grey:light-dark(#f1f2f6,#171a2b);--line:light-dark(#dcdde6,#2a2d45);--hot:light-dark(#d9480f,#ff8a50);--good:light-dark(#2f9e5a,#5fd08a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Inter,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#d6d9ff}
+.kicker{font:600 14px Inter,sans-serif;letter-spacing:.06em;color:#ffb38f;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#14110f;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#1d2bd8}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#ffb38f;margin-bottom:4px}
+.deal .side p{margin:0;color:#e8e9ff;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Inter,sans-serif;color:#d6d9ff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Inter,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:light-dark(#eef0ff,#1a1e3d);border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:light-dark(#fff3ec,#2a1a12);border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Inter,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Inter,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Inter,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Inter,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#ffcfb8}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Inter,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#14110f;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:light-dark(#1d2bd8,#3843d8);color:#fff;border:0}
+.matrix .g2{background:light-dark(#6f78e8,#2b3290);color:#fff;border:0}
+.matrix .g3{background:light-dark(#c9cdf7,#1e2360);border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px "IBM Plex Sans Arabic",sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Inter,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:light-dark(#e3f6ea,#123322);border-color:#2f9e5a}
+.q button.no{background:light-dark(#fde8e6,#3a1714);border-color:#d0453a}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Inter,sans-serif;color:var(--blue)}
+.ext{background:light-dark(#fff8f3,#1c140f)}
+section.ext.band{background:light-dark(#fff8f3,#1c140f)}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Inter,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">REVOPS CERTIFICATION · LESSON 3</div>
+   <h1>الـ SLA: اتفاقية بتخلّي التسويق والمبيعات يشيلوا الهدف مع بعض</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Holding Your Teams Accountable With a Service-Level Agreement</p>
+   <p class="lead">الدرس ده بيحوّل هدف الإيراد لأرقام: التسويق يسلّم كام Lead، والمبيعات تكلّمهم في قد إيه.</p>
+   <div class="def"><b>SLA</b> = اتفاق بين مقدّم خدمة والعميل بتاعه، بيضمن مخرَج (Output) معيّن. وبين التسويق والمبيعات بيبقى <b>اتفاق في الاتجاهين</b>.</div>
+  </div>
+  <div class="deal" aria-label="طرفي الاتفاق">
+   <div class="side"><h4>التسويق بيتعهّد</h4><p>يسلّم عدد معيّن من الـ Qualified leads كل شهر (أو قيمة Leads معيّنة بالفلوس).</p></div>
+   <div class="mid">⇅ مسؤولية مشتركة عن الإيراد ⇅</div>
+   <div class="side"><h4>المبيعات بتتعهّد</h4><p>تتواصل مع كل Lead في وقت محدد من استلامه (مثلًا 24 ساعة).</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#why">١. ليه SLA؟</a><a href="#create">٢. إزاي تحسبه</a><a href="#calc">حاسبة الـ SLA</a><a href="#value">Lead value</a><a href="#optimize">٣. تحسينه</a><a href="#beyond">٤. المشاكل الأربعة</a><a href="#workbook">الـ Workbook</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section class="band" id="why"><div class="in read">
+ <h2>١. ليه محتاجين SLA أصلًا؟</h2>
+ <p class="vids">Video 1: The Importance of the Sales and Marketing SLA</p>
+
+ <p>الدرس بيبدأ برقمين بيوضحوا المشكلة كلها:</p>
+ <div class="figs">
+  <div><div class="big">69%</div><p>من الشركات عالية الأداء شايفة إن <b>توصيل أهداف الشركة للكل</b> هو أهم طريقة لبناء فريق قوي.</p></div>
+  <div><div class="big">7%</div><p>بس من الموظفين في الشركة العادية <b>عارفين يعملوا إيه</b> عشان يساهموا في هدف الشركة.</p></div>
+ </div>
+ <p>يعني الشركة عندها هدف إيراد واضح، بس الفرق مش عارفة <b>دورها بالظبط</b> فيه. والـ SLA هو الأداة اللي بتترجم الهدف الكبير لالتزام واضح لكل فريق.</p>
+
+ <h3>المشكلة اللي الـ SLA بيحلها</h3>
+ <p>من غير SLA، التسويق والمبيعات ممكن يجروا ورا أهداف <b>مختلفة، وأحيانًا متعارضة</b>:</p>
+ <div class="cols">
+  <div><h4>التسويق بيقول</h4><p>"جبنا 2000 Lead الشهر ده! هدفنا اتحقق." 🎉</p></div>
+  <div><h4>المبيعات بتقول</h4><p>"الـ Leads دي زبالة، محدش فيهم عايز يشتري." 😤</p></div>
+  <div><h4>الإدارة بتقول</h4><p>"طب ليه الإيراد ما زادش؟" 🤷</p></div>
+ </div>
+
+ <div class="quote"><b>Janet Comenos:</b> عشان ميبقاش فيه احتكاك بين المبيعات والتسويق، لازم أهدافهم <b>تكمّل بعض</b> لدرجة إنهم يضطروا يشتغلوا مع بعض، بدل نظام حوافز يخليهم يتنافسوا.</div>
+ <div class="quote"><b>Matthew Cook:</b> مفيش فصل بين المبيعات والتسويق. الخط اللي بينهم اتمسح، والتركيز لازم يبقى على حاجة واحدة: <b>الإيراد</b>.</div>
+
+ <h3>الهدف: Leads على قد الحاجة بالظبط</h3>
+ <p>Steve Bookbinder قال حاجة مهمة: البياع مش محتاج Pipeline لا نهائي. هو محتاج <b>اللي يكفي يحقق هدفه بس</b>. ومش بس مبلغ إيراد، لكن <b>عدد صفقات</b> كمان، وأحيانًا <b>تشكيلة (Portfolio)</b>:</p>
+ <div class="sum">مثلًا: صفقة كبيرة واحدة في الربع + 3 صفقات صغيرة + صفقة متوسطة. التسويق الشاطر بيظبط مجهوده عشان يطلّع التشكيلة دي بالظبط.</div>
+ <p>ولما الـ SLA يبقى موجود، التسويق والمبيعات بيبقوا <b>مسؤولين مع بعض (Jointly accountable)</b> عن الإيراد.</p>
+
+ <div class="warn"><b>ربط بالدروس اللي فاتت:</b> في الدرس الأول قلنا إن الـ RevOps بيشتغل على <b>الفواصل</b> بين الأقسام. والـ SLA هو أوضح مثال: بيحوّل "الفاصل" بين التسويق والمبيعات لعقد بأرقام. وفي درس الـ Flywheel، ده بيشيل <b>Friction داخلي</b> (أهداف متضاربة).</div>
+</div></section>
+
+<!-- 2 -->
+<section class="band" id="create"><div class="in read">
+ <h2>٢. إزاي تعمل SLA لفرقك</h2>
+ <p class="vids">Video 2: Creating an SLA for Your Teams</p>
+
+ <p>أبسط نسخة من الـ SLA محتاجة <b>3 أرقام بس</b>:</p>
+ <ol class="steps">
+  <li><span>متوسط التحويل من <b>Lead → Opportunity</b></span></li>
+  <li><span>متوسط التحويل من <b>Opportunity → صفقة مقفولة</b></span></li>
+  <li><span><b>متوسط قيمة الصفقة</b> (Average deal value)</span></li>
+ </ol>
+ <p>بالـ 3 دول تقدر تحسب <b>كام Qualified lead</b> التسويق لازم يسلّمه للمبيعات عشان الشركة تحقق هدف الإيراد.</p>
+
+ <h3>مثال HubSpot الحقيقي (Mark Roberge)</h3>
+ <p>Mark Roberge كان أول عضو في فريق مبيعات HubSpot، وبعدين بقى محاضر في Harvard Business School. قال إنهم كانوا عارفين "زي الساعة" إن البياع الـ Mid-market لما ياخد 100 Lead في الشهر:</p>
+ <div class="funnel" aria-label="قمع بياع واحد في HubSpot">
+  <div><span>Leads</span><i style="width:100%">100</i></div>
+  <div><span>اتواصل معاهم</span><i style="width:50%">50</i></div>
+  <div><span>Discovery calls</span><i style="width:30%">30</i></div>
+  <div><span>Demos</span><i style="width:15%">15</i></div>
+  <div><span>عملاء</span><i style="width:7%;min-width:3.2em">5</i></div>
+ </div>
+ <p>وكل عميل بيدفع حوالي <span class="en">$800</span> اشتراك شهري (MRR). فالحسبة بقت سهلة:</p>
+ <div class="formula">10 reps × 100 MQLs = 1,000 leads / month</div>
+ <div class="slatext">"كل شهر، التسويق هيسلّم <b>1,000 Qualified lead</b> للمبيعات، والمبيعات هتتواصل مع كل Lead خلال <b>24 ساعة</b> من استلامه."</div>
+ <p>Mark قال إن المستوى ده لوحده بيحطك في <b>أعلى 5–10%</b> من الشركات.</p>
+
+ <h3>المبيعات مش بتفلت: لوحة "Don't Be On It"</h3>
+ <p>لو التسويق هيلتزم بالشكل ده، المبيعات لازم تلتزم بنفس الدرجة. فعملوا Dashboard بسيطة اسمها <b>"متبقاش عليها" (Don't be on it)</b>:</p>
+ <div class="cols">
+  <div><h4>⏰ قاعدة 1</h4><p>أي Lead ما اتكلمش خلال <b>24 ساعة</b>، اسمك يظهر على اللوحة ومعاه عدد الـ Leads دي.</p></div>
+  <div><h4>📞 قاعدة 2</h4><p>أي Lead بقاله <b>أسبوعين</b> في الدورة وما اتكلمش <b>5 مرات</b>، برضه تظهر.</p></div>
+ </div>
+ <p>الفكرة إنك بتحوّل <b>توقعاتك من سلوك البياع</b> لقواعد مكتوبة ومبرمجة في النظام، مش كلام في ميتنج.</p>
+</div></section>
+
+<!-- calc -->
+<section class="band" id="calc"><div class="in">
+ <div class="read">
+  <h2>حاسبة الـ SLA (جرّب بأرقامك)</h2>
+  <p>غيّر الأرقام وشوف الـ SLA بيتحسب إزاي. الحسبة بتمشي <b>بالعكس</b>: من الإيراد للصفقات للفرص للـ Leads.</p>
+ </div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="goal">هدف الإيراد الشهري ($)</label><input type="number" id="goal" value="100000" min="0"></div>
+   <div class="field"><label for="deal">متوسط قيمة الصفقة ($)</label><input type="number" id="deal" value="5000" min="1"></div>
+   <div class="field"><label for="o2c">تحويل Opportunity → Close (%)</label><input type="number" id="o2c" value="25" min="1" max="100"></div>
+   <div class="field"><label for="l2o">تحويل Lead → Opportunity (%)</label><input type="number" id="l2o" value="20" min="1" max="100"></div>
+   <div class="field"><label for="hrs">المبيعات تتواصل خلال (ساعة)</label><input type="number" id="hrs" value="24" min="0"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>صفقات محتاجها في الشهر</span><b id="r1"></b></div>
+   <div class="row"><span>Opportunities محتاجها</span><b id="r2"></b></div>
+   <div class="row"><span>Qualified leads محتاجها</span><b id="r3"></b></div>
+   <div class="row"><span>في اليوم تقريبًا (30 يوم)</span><b id="r4"></b></div>
+   <div class="sla" id="slaOut"></div>
+  </div>
+ </div>
+ <div class="read">
+  <div class="formula">deals = goal ÷ deal value<br>opportunities = deals ÷ (opp→close %)<br>leads = opportunities ÷ (lead→opp %)</div>
+  <div class="warn"><b>⚠️ غلطة في الـ Workbook (صفحة 12):</b> مكتوب "<bdi dir="ltr">Multiply your number of deals by your opportunity-to-close conversion rate</bdi>". الصح <b>تقسم</b> مش تضرب. لو ضربت 20 صفقة × 25% هيطلعلك 5 فرص، وده مستحيل (محتاج فرص <b>أكتر</b> من الصفقات مش أقل). نفس الكلام للخطوة اللي بعدها.</div>
+  <p class="ex"><b>نصيحة من الـ Workbook:</b> لو هدفك سنوي اقسمه على 12. واحسب النسب على <b>كل ربع سنة لوحده</b> عشان تشوف الـ Seasonality قبل ما تثبّت الأرقام.</p>
+ </div>
+</div></section>
+
+<!-- value -->
+<section class="band" id="value"><div class="in read">
+ <h2>المستوى الأعلى: Lead value بدل عدد الـ Leads</h2>
+ <p>الـ SLA بعدد الـ Leads ممتاز كبداية، بس فيه ثغرة كبيرة. <b>مش كل الـ MQLs زي بعض.</b></p>
+
+ <h3>القصة اللي حصلت في HubSpot</h3>
+ <div class="cols">
+  <div><h4>📘 Lead A</h4><p>VP Marketing في شركة Mid-market <b>نزّل eBook</b>.</p></div>
+  <div><h4>🙋 Lead B</h4><p>نفس الـ VP في شركة Mid-market <b>طلب Demo</b>.</p></div>
+ </div>
+ <p>الاتنين اتحسبوا MQL. بس مين بيقفل أكتر؟ طبعًا الـ Demo، <b>حوالي 3 أضعاف</b>. ومين أسهل للتسويق يجيبه؟ الـ eBook.</p>
+ <div class="warn"><b>اللي حصل:</b> لما التسويق كان يتأخر عن الـ SLA في آخر الشهر، كل الـ Calls to action اتحولت لـ eBook downloads عشان يلحقوا العدد. والمبيعات تقول: "<b>فين الـ Demo requests؟!</b>" ده مثال على إن المقياس الغلط بيخلّي الناس تعمل السلوك الغلط.</div>
+
+ <h3>الحل: احسب قيمة كل Lead</h3>
+ <div class="formula">Lead value = close rate (lead → customer) × average deal value</div>
+ <div class="tw"><table>
+  <thead><tr><th>نوع الـ Lead</th><th>بيتحول لعميل</th><th>قيمة الصفقة</th><th>قيمة الـ Lead</th></tr></thead>
+  <tbody>
+   <tr><td>VP نزّل eBook</td><td class="en">1%</td><td class="en">$100,000</td><td><b class="en">$1,000</b></td></tr>
+   <tr><td>VP طلب Demo</td><td class="en">3%</td><td class="en">$100,000</td><td><b class="en">$3,000</b></td></tr>
+  </tbody>
+ </table></div>
+ <p>فالهدف اتغير من "هات 1,000 MQL" لـ "<b>هات <span class="en">$300,000</span> Lead value</b>". سواء جبتها بـ 100 Demo أو 300 eBook، مش فارقة. والتسويق بياخد الـ Credit الصح على الـ Leads الأعلى قيمة.</p>
+ <div class="sum">اللحظة الكبيرة دي إنهم قدروا يحطوا <b>التسويق على Revenue quota زي المبيعات بالظبط</b>.</div>
+
+ <h3>مصفوفة تأهيل الـ Leads (2×3)</h3>
+ <p>الكورس بيرجّعك لمصفوفة من محورين: <b>الـ Fit</b> (مناسب للشركة ولا لأ) و<b>الاستعداد</b> (Hand raiser = رفع إيده وطلب يتكلم، Sales-ready = جاهز، Unready = لسه بدري). اضغط على أي خانة:</p>
+ <div class="matrix" role="group" aria-label="مصفوفة تأهيل الـ Leads">
+  <div class="h"></div><div class="h">Good fit</div><div class="h">Poor fit</div>
+  <div class="h">Hand raisers</div><button class="g1" data-n="أعلى قيمة. طلب Demo أو سعر وهو مناسب. ده اللي Mark لقاه بيقفل 3× أكتر، فبيتحسب بقيمة أعلى في الـ SLA ويتكلم فورًا.">⭐ أعلى قيمة</button><button class="p" data-n="طلب يتكلم بس مش مناسب (حجم صغير، صناعة غلط...). يتردّ عليه بأدب وتوجيه لخيار يناسبه، مش لازم ياخد وقت بياع.">رافع إيده بس مش مناسب</button>
+  <div class="h">Sales-ready</div><button class="g2" data-n="مناسب وجاهز بس ما طلبش. يروح للمبيعات ضمن الـ SLA، بقيمة أقل من الـ Hand raiser.">مناسب وجاهز</button><button class="p" data-n="جاهز بس مش مناسب. غالبًا ميتسلّمش للمبيعات، أو بيتراجع من الـ Judicial branch لو اتسلّم.">جاهز بس مش مناسب</button>
+  <div class="h">Unready</div><button class="g3" data-n="مناسب بس لسه بدري. يفضل مع التسويق في Nurturing لحد ما يسخن. لو المبيعات رفضته المفروض يرجع هنا مش يتساب.">Nurture</button><button class="p" data-n="مش مناسب ومش جاهز. أقل قيمة، والتسويق ميتحسبلوش في الـ SLA.">أقل قيمة</button>
+ </div>
+ <p class="ex" id="mxNote" aria-live="polite">اختار خانة عشان تشوف بتتعامل معاها إزاي.</p>
+ <p>لو تقدر تحسب <b>نسبة الإغلاق لكل خانة من الـ 6</b>، احسبها ودخّلها في الـ SLA. والنتيجة:</p>
+ <div class="slatext">"كل شهر، التسويق هيسلّم <b><span class="en">$100,000</span> Lead value</b> للمبيعات، والمبيعات هتتواصل مع كل MQL خلال <b>24 ساعة</b> من استلامه."</div>
+
+ <h3>حاسبة Lead value</h3>
+ <div class="tw"><table id="lvTable">
+  <thead><tr><th>النوع</th><th>العدد</th><th>% يتحول لعميل</th><th>متوسط الصفقة $</th><th>القيمة</th></tr></thead>
+  <tbody>
+   <tr><td>Demo requests</td><td><input type="number" value="60" aria-label="عدد طلبات الديمو"></td><td><input type="number" value="3" aria-label="نسبة تحويل الديمو"></td><td><input type="number" value="100000" aria-label="قيمة صفقة الديمو"></td><td class="en"></td></tr>
+   <tr><td>eBook downloads</td><td><input type="number" value="120" aria-label="عدد تنزيلات الكتاب"></td><td><input type="number" value="1" aria-label="نسبة تحويل الكتاب"></td><td><input type="number" value="100000" aria-label="قيمة صفقة الكتاب"></td><td class="en"></td></tr>
+   <tr><td>Webinar</td><td><input type="number" value="80" aria-label="عدد الويبينار"></td><td><input type="number" value="0.5" aria-label="نسبة تحويل الويبينار"></td><td><input type="number" value="100000" aria-label="قيمة صفقة الويبينار"></td><td class="en"></td></tr>
+  </tbody>
+ </table></div>
+ <div class="out" aria-live="polite"><div class="row"><span>إجمالي الـ Lead value</span><b id="lvTotal"></b></div><div class="row"><span>مقابل هدف <span class="en">$300,000</span></span><b id="lvGap"></b></div></div>
+ <p class="ex">أرقام الـ Webinar هنا للتجربة بس. الـ Demo والـ eBook من مثال Mark.</p>
+</div></section>
+
+<!-- 3 -->
+<section class="band" id="optimize"><div class="in read">
+ <h2>٣. تحسين الـ SLA</h2>
+ <p class="vids">Video 3: Optimizing Your SLA</p>
+ <p>بعد ما الحسبة تخلص، محتاج تفكر في <b>اللوجستيات</b>: كل فريق هينفذ وعده إزاي. والـ SLA هنا عبارة عن "<b>وصفة للنمو</b>"، فلازم تبص لقدام وتمنع المشاكل قبل ما تحصل.</p>
+
+ <h3>جانب التسويق: الـ Pacing (توزيع الـ Leads على الشهر)</h3>
+ <p>مش كفاية التسويق يجيب الرقم. لازم يجيبه <b>بإيقاع منتظم</b>. اضغط على كل سيناريو:</p>
+ <div class="tabs" role="group" aria-label="سيناريوهات توزيع الـ Leads">
+  <button aria-pressed="true" data-s="line">خط مستقيم ✅</button>
+  <button aria-pressed="false" data-s="front">حملة جبارة أول أسبوع</button>
+  <button aria-pressed="false" data-s="back">نوم ٣ أسابيع وبعدين حملة</button>
+ </div>
+ <svg id="pace" viewBox="0 0 640 260" role="img" aria-label="رسم تراكمي لقيمة الـ Leads على 30 يوم" style="width:100%;height:auto;direction:ltr">
+  <line x1="50" y1="220" x2="620" y2="220" stroke="currentColor" opacity=".3"/>
+  <line x1="50" y1="20" x2="50" y2="220" stroke="currentColor" opacity=".3"/>
+  <line x1="50" y1="40" x2="620" y2="40" stroke="currentColor" opacity=".15" stroke-dasharray="4 4"/>
+  <text x="56" y="34" font-size="12" fill="currentColor" opacity=".7">$100K goal</text>
+  <text x="50" y="242" font-size="12" fill="currentColor" opacity=".7">Day 1</text>
+  <text x="585" y="242" font-size="12" fill="currentColor" opacity=".7">Day 30</text>
+  <polyline points="50,220 620,40" fill="none" stroke="currentColor" opacity=".35" stroke-width="2" stroke-dasharray="6 5"/>
+  <polyline id="paceLine" points="50,220 620,40" fill="none" stroke="#d9480f" stroke-width="4" stroke-linejoin="round"/>
+ </svg>
+ <p id="paceNote" aria-live="polite" class="sum"></p>
+ <p>Mark قال إن ده مش مشكلة كبيرة وإنت عندك 5–6 بياعين، بس لما تكبر لازم "<b>تحضن الخط</b>" (Hug that line) بدقة، عشان <b>سعة الـ Leads اللي بتتبعت تساوي سعة المبيعات اللي هتستقبلها</b>.</p>
+ <p><b>والخط مش لازم يفضل مستقيم:</b> لو فيه مواسم أو معارض بتخلّي المبيعات مشغولة في شهور معينة، التسويق <b>يقلّل</b> في الشهور المزحومة و<b>يزوّد</b> في الشهور الهادية. ابدأ بالخط المستقيم وعدّل بعدين.</p>
+
+ <h3>جانب المبيعات: الوقت للتواصل (أدق جزء في الـ SLA)</h3>
+ <p>أرقام التسويق جاية من <b>حسبة رياضية</b>. لكن المبيعات تتواصل بسرعة قد إيه؟ الإجابة الصح: <b>بأسرع ما يمكن</b>. بس "بأسرع ما يمكن" مش رقم ينفع يتكتب في اتفاق.</p>
+ <div class="figs">
+  <div><div class="big">42h</div><p>متوسط وقت ما أغلب الشركات بتكلّم الـ Lead (حسب الدراسة اللي ذكرها Josh Harcus).</p></div>
+  <div><div class="big">5 min</div><p>القاعدة اللي Huify اشتغلت بيها: كل Lead يتكلم خلال 5 دقايق.</p></div>
+  <div><div class="big">6×</div><p>إيراد Huify اتضاعف 6 مرات في سنة واحدة، وهي شركة كان فيها <b>7 أشخاص بس</b>.</p></div>
+ </div>
+ <p>Josh Harcus (مؤسس Huify) قال إن الاتصال خلال 5 دقايق بدل 24 ساعة بيزوّد فرصة الإغلاق <b>"1000 مرة، مش 1000%"</b>. <span class="ex">(بص في قسم "برّه الكورس" تحت على الأرقام الأصلية للدراسات دي.)</span></p>
+ <div class="cols">
+  <div><h4>🏃 Huify (شركة صغيرة)</h4><p>لو فريق المبيعات كله في مؤتمر، <b>أي حد</b> يرد، حتى فريق نجاح العملاء: "حبيت أكلمك، شكلك عندك أسئلة، يمكن أجاوب على بعضها وأعرف ناس تجاوب على الباقي". والناس كان رد فعلها إيجابي جدًا.</p></div>
+  <div><h4>🏢 PeopleDoc (شركة أكبر)</h4><p>Laura Poggi نقلت فريق الـ Inside sales / BDR <b>جوه قسم التسويق</b>، عشان الرسالة تبقى واحدة من أول لمسة بشرية. النتيجة: <b>+60%</b> في الـ Qualified meetings.</p></div>
+ </div>
+ <div class="sum"><b>القاعدة العملية:</b> اتفق مع المبيعات على <b>أسرع وقت معقول</b> دلوقتي، وبعدين دوّر على طرق تقصّره مع الوقت. لو مفيش رقم عندك، الـ Workbook بيقترح تبدأ بـ <b>24 ساعة</b>.</div>
+
+ <h3>طب لو البياع ما عرفش يوصل للـ Lead؟</h3>
+ <p>يحاول تاني إمتى؟ وكام مرة قبل ما يستسلم؟ الإجابة بتعتمد على مين اللي بتبيعله. Mark لقى إن نمط الاتصال المثالي في HubSpot <b>مختلف</b> بين الـ Enterprise والـ Mid-market والـ Small business.</p>
+ <div class="quote"><b>نصيحة Mark لو معندكش داتا:</b> ابدأ من أبحاث السوق و<b>تخمينات منطقية</b> للنمط المثالي ولقيمة الـ Lead. حط البنية التحتية وابدأ تقيس. وبعد ربع أو 6 شهور هيبقى عندك داتا تقول: "إحنا كنا مقلّلين من قيمة النوع ده" أو "بنتصل بالشريحة دي أقل من اللازم".</div>
+ <p>والكورس بيقول إن <b>حتى SLA بسيط جدًا</b> هيميّزك عن المنافسين. ابدأ بأحسن تخمين وطوّر.</p>
+</div></section>
+
+<!-- 4 -->
+<section class="band" id="beyond"><div class="in read">
+ <h2>٤. ما بعد الـ SLA: المشاكل الأربعة وحلولها</h2>
+ <p class="vids">Video 4: Beyond the SLA</p>
+ <p>لما تطبّق الـ SLA هتقابل غالبًا 4 مخاوف. ودي حلولهم:</p>
+
+ <div class="concern">
+  <h3><span class="tag">1</span>الـ SLA طالب Leads أكتر مما التسويق يقدر يجيب</h3>
+  <p>لو الرقم <b>مستحيل</b>، الهدف نفسه مش واقعي ولازم يتراجع. بس لو هو بس <b>أكبر من أي وقت قبل كده</b>، ده مش معناه إنه مستحيل. الحل إنك تحسّن الـ <b>Marketing velocity</b>.</p>
+  <p>Jamie Shanks (CEO Sales for Life) قال إن عندك <b>3 روافع</b> تتحكم فيها:</p>
+  <div class="cols">
+   <div><h4>Volume</h4><p>بتعمل كام قطعة محتوى.</p></div>
+   <div><h4>Velocity</h4><p>بتعمل القطعة الواحدة في قد إيه.</p></div>
+   <div><h4>Conversion</h4><p>كل قطعة بتجيب كام Lead.</p></div>
+  </div>
+  <p>مثاله: "بنعمل 250 بلوج في السنة، كل واحدة بتجيب 5 Leads، وبتاخد 3 ساعات". لو نزّلتها لساعة واحدة، وفّرت <b>ساعتين × 250</b>، وتقدر تحطهم في Infographics مثلًا.</p>
+  <p><b>جرّب بنفسك</b> (زي جدول الـ Workbook): عدّل الأرقام وشوف أنهي أصل بيجيب Leads أكتر في الساعة.</p>
+  <div class="tw"><table id="mvTable">
+   <thead><tr><th>الأصل</th><th>Volume / سنة</th><th>Leads للقطعة</th><th>ساعات للقطعة</th><th>Leads / ساعة</th><th>إجمالي ساعات</th></tr></thead>
+   <tbody>
+    <tr><td>Blogs</td><td><input type="number" value="200" aria-label="عدد المقالات"></td><td><input type="number" value="0.25" aria-label="ليدز لكل مقال"></td><td><input type="number" value="4" aria-label="ساعات لكل مقال"></td><td class="en"></td><td class="en"></td></tr>
+    <tr><td>eBooks</td><td><input type="number" value="6" aria-label="عدد الكتب"></td><td><input type="number" value="40" aria-label="ليدز لكل كتاب"></td><td><input type="number" value="40" aria-label="ساعات لكل كتاب"></td><td class="en"></td><td class="en"></td></tr>
+    <tr><td>Webinars</td><td><input type="number" value="12" aria-label="عدد الويبينارات"></td><td><input type="number" value="30" aria-label="ليدز لكل ويبينار"></td><td><input type="number" value="15" aria-label="ساعات لكل ويبينار"></td><td class="en"></td><td class="en"></td></tr>
+   </tbody>
+  </table></div>
+  <p class="ex" id="mvNote" aria-live="polite"></p>
+  <p class="ex">مثال الـ Blogs من الـ Workbook (0.25 Lead للبوست، 4 ساعات، يعني 16 ساعة لكل Lead). الباقي أرقام للتجربة.</p>
+ </div>
+
+ <div class="concern">
+  <h3><span class="tag">2</span>التسويق بيجيب Leads أكتر مما المبيعات تقدر تشيل</h3>
+  <p>غالبًا فريق المبيعات <b>مش عارف</b> هو يقدر يشيل كام. فتحسب الـ <b>Sales velocity</b> (المعادلة من كتاب <span class="en">Aligned to Achieve</span>):</p>
+  <div class="formula">Sales Velocity = (# Opportunities × Avg Deal Value × Win Rate) ÷ Sales Cycle Length</div>
+  <div class="cols">
+   <div><h4># Opportunities</h4><p>البياع يقدر يشيل كام فرصة في الفترة. قليل في البيع المعقد، كتير في البيع الـ Transactional، وبيختلف حسب الخبرة.</p></div>
+   <div><h4>Avg deal value</h4><p>نفس الرقم اللي استخدمته في حسبة الـ SLA.</p></div>
+   <div><h4>Win rate</h4><p>لو واطي، ممكن التسويق بيجذب ناس غلط. راجع الـ ICP وادرس الصفقات الخسرانة.</p></div>
+   <div><h4>Sales cycle</h4><p>بياخد قد إيه من فرصة لعميل. المفروض ينزل مع الوقت.</p></div>
+  </div>
+  <div class="calc">
+   <div>
+    <div class="field"><label for="vOps">عدد الفرص المفتوحة</label><input type="number" id="vOps" value="40"></div>
+    <div class="field"><label for="vDeal">متوسط الصفقة ($)</label><input type="number" id="vDeal" value="10000"></div>
+    <div class="field"><label for="vWin">Win rate (%)</label><input type="number" id="vWin" value="25"></div>
+    <div class="field"><label for="vCyc">طول الدورة (يوم)</label><input type="number" id="vCyc" value="60"></div>
+    <div class="field"><label for="vGoal">هدف الإيراد الشهري ($)</label><input type="number" id="vGoal" value="500000"></div>
+   </div>
+   <div class="out" aria-live="polite">
+    <div class="row"><span>Sales velocity في اليوم</span><b id="v1"></b></div>
+    <div class="row"><span>في الشهر (30 يوم)</span><b id="v2"></b></div>
+    <div class="sla" id="v3"></div>
+   </div>
+  </div>
+  <p>مثال الكورس: لو هدفك <span class="en">$500K</span> في الشهر والـ Velocity بتاعتك <span class="en">$300K</span> بس، <b>إنت في مشكلة</b>. والتسويق يقدر يساعد في الـ 4 أرقام: يجيب فرص أكتر، ويرفع الـ Win rate بتأهيل أحسن، ويقصّر الدورة بالمحتوى.</p>
+ </div>
+
+ <div class="concern">
+  <h3><span class="tag">3</span>المبيعات رافضة Leads التسويق</h3>
+  <p>في أغلب الشركات الـ Lead اللي المبيعات مش عايزاه <b>بيتساب ويموت</b>. وده <b>ممنوع</b>:</p>
+  <ul>
+   <li>لو مش جاهز، يرجع للتسويق لـ <b>Nurturing</b>.</li>
+   <li>لو جاهز، المبيعات <b>لازم تكلّمه</b>.</li>
+   <li>لو فيه خلاف، يروح لـ <b>الـ Judicial branch</b>.</li>
+  </ul>
+  <h4>الـ Judicial branch (السلطة القضائية) ⚖️</h4>
+  <p>اسم من Dan McDade (CEO PointClear): <b>مجموعة صغيرة من القادة بتراجع كل Lead المبيعات رفضته</b>، وتحكم كان الرفض في محله ولا لأ، وتحدد الخطوة الجاية.</p>
+  <div class="cols">
+   <div><h4>لو الـ Lead كان وحش</h4><p>يشتغلوا مع التسويق: إزاي اتسلّم أصلًا وإزاي نمنع ده.</p></div>
+   <div><h4>لو الـ Lead كان كويس</h4><p>يتابعوا مع البياع اللي رفضه: إيه اللي حصل غلط.</p></div>
+  </div>
+  <p>Dan بيقول إن ساعات البياع بيبطّل يتابع "لأسباب حدسية" <b>قبل ما يدّي الـ Lead لمسات كفاية</b>. والـ Judicial branch بيكشف ده، وبيسد "القمع اللي بيسرّب من كل حتة".</p>
+  <div class="warn"><b>أهم شرط: الحياد.</b> مينفعش الـ CMO أو الـ SVP of Sales يقودوه (ممكن يبقوا أعضاء). صاحب القرار الأخير يبقى <b>COO أو حتى CEO</b>، حد مصلحته الأولى الشركة ككل.</div>
+  <ol class="steps">
+   <li><span><b>في الأول:</b> يتقابلوا وجهًا لوجه لو أمكن، والـ Leads المرفوضة هتبقى كتير.</span></li>
+   <li><span><b>مع الوقت:</b> العدد بيقل، التسويق بيأهّل أحسن، والمبيعات بتثق أكتر.</span></li>
+   <li><span><b>بعدين:</b> ممكن تبقى مهمة بالتناوب بين المديرين، مجرد Dashboard وتنبيه للقائد المناسب.</span></li>
+   <li><span><b>في شركة صغيرة:</b> قائد واحد محايد يكفي.</span></li>
+  </ol>
+  <div class="quote"><b>Jen Spencer (Allbound):</b> لما BDR قال "آخر دفعة Leads مش كويسة"، قالت: "استنى. تعالى نعدّي عليهم <b>واحد واحد</b>: جم منين؟ كلّمتهم إمتى؟ كانوا جاهزين؟" بعض المصادر (زي محتوى مشترك أو Webinar برعاية حد تاني) أقل سخونة من حد طالب Demo، بس ده <b>مش معناه إنهم مش ICP</b>. معناه إن الكلام معاهم محتاج طريقة مختلفة. وقالت إنها مصممة متسيبش الفجوة دي تحصل.</div>
+  <p class="ex"><b>ملاحظة:</b> الـ Workbook بيوصف الـ Judicial branch بإنها بتراجع الـ Leads اللي <b>ما اتكلمتش في الوقت المحدد</b> في الـ SLA، والفيديو بيقول اللي <b>المبيعات رفضتها</b>. الاتنين نفس الفكرة: أي Lead وقع من الـ SLA بيتراجع بحياد.</p>
+ </div>
+
+ <div class="concern">
+  <h3><span class="tag">4</span>Leads التسويق مش كويسة</h3>
+  <p>دي مشكلة <b>ليها حل</b>. Marcus Sheridan بيقول لما شركة تقوله "الـ Internet leads بتاعتنا وحشة"، إن ده <b>غلط من أساسه</b>:</p>
+  <div class="sum"><b>الـ Lead بيبقى كويس أو وحش على قد الرسالة (Messaging) اللي جابته.</b> لو رسالتك واضحة جدًا: إنت إيه ومش إيه، الـ Leads هتتحسن. صلّح الرسالة، هتصلّح الـ Leads.</div>
+  <div class="formula">Good content → good leads&nbsp;&nbsp;|&nbsp;&nbsp;Bad content → bad leads</div>
+ </div>
+</div></section>
+
+<!-- workbook -->
+<section class="band" id="workbook"><div class="in read">
+ <h2>تمرين الـ Workbook (اعمله على شركتك)</h2>
+ <ol class="steps">
+  <li><span>هات داتا مبيعات <b>سنة كاملة مقسومة على أرباع</b>: كام Qualified lead، كام بقوا Opportunities، كام بقوا عملاء، وقيمة كل صفقة.</span></li>
+  <li><span>احسب: <b>Lead→Opp</b> = الفرص ÷ الـ Leads. <b>Opp→Close</b> = العملاء ÷ الفرص. <b>Avg deal</b> = مجموع الصفقات ÷ عددها.</span></li>
+  <li><span>قارن الأرباع ببعض عشان الـ <b>Seasonality</b>.</span></li>
+  <li><span>احسب الـ SLA بالحاسبة فوق (<b>بالقسمة</b> مش الضرب) واملا القالب: "كل شهر التسويق هيسلّم ___ Qualified lead، والمبيعات هتتواصل خلال ___ ساعة".</span></li>
+  <li><span>لو عندك داتا، احسب Lead value لكل خانة في المصفوفة وحدّث القالب لـ "___ Lead value".</span></li>
+  <li><span>اكتب أسامي أعضاء الـ <b>Judicial branch</b> (محايدين، والقرار لـ COO/CEO).</span></li>
+  <li><span>اعمل جدول الـ <b>Marketing velocity</b> للأصول، واحسب الـ <b>Sales velocity</b>.</span></li>
+ </ol>
+</div></section>
+
+<!-- recap -->
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>الـ SLA اتفاق <b>في الاتجاهين</b>: التسويق يسلّم Leads، والمبيعات تتواصل في وقت محدد.</span></li>
+  <li><span>المشكلة: 7% بس من الموظفين عارفين دورهم في الهدف.</span></li>
+  <li><span>محتاج 3 أرقام: Lead→Opp، Opp→Close، Avg deal value. واحسب <b>بالقسمة</b>.</span></li>
+  <li><span>مثال HubSpot: 10 بياعين × 100 = 1,000 Lead، والتواصل خلال 24 ساعة، ولوحة "Don't be on it".</span></li>
+  <li><span>المستوى الأعلى: <b>Lead value</b> = نسبة الإغلاق × قيمة الصفقة. الـ Demo بـ <span class="en">$3,000</span> والـ eBook بـ <span class="en">$1,000</span>.</span></li>
+  <li><span>التسويق يوزّع الـ Leads على الشهر <b>بخط مستقيم</b> (Pacing)، ويعدّل حسب المواسم.</span></li>
+  <li><span>المبيعات: <b>بأسرع ما يمكن</b>. ابدأ بوقت معقول (24 ساعة) وقصّره. Huify: 5 دقايق = 6× إيراد.</span></li>
+  <li><span>Leads أقل من المطلوب؟ حسّن الـ <b>Marketing velocity</b> (Volume / Velocity / Conversion).</span></li>
+  <li><span>Leads أكتر من الطاقة؟ احسب الـ <b>Sales velocity</b> = (Opps × Deal × Win) ÷ Cycle.</span></li>
+  <li><span>رفض Leads؟ <b>Judicial branch</b> محايد. Leads وحشة؟ صلّح <b>الرسالة</b>.</span></li>
+ </ol>
+</div></section>
+
+<!-- quiz -->
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<!-- outside -->
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">برّه الكورس</div>
+ <h2>معلومات وأمثلة إضافية من بحث خارجي</h2>
+ <p>الجزء ده مش من HubSpot Academy. جمعته من مصادر خارجية عشان يكمّل الصورة، ومكتوب جنب كل معلومة مصدرها.</p>
+
+ <h3>١. الأرقام الحقيقية ورا "كلّم الـ Lead بسرعة"</h3>
+ <p>رقم "1000 مرة" اللي قاله Josh Harcus في الكورس <b>مش هتلاقيله دراسة منشورة بالشكل ده</b>. الدراستين المعروفتين فعلًا:</p>
+ <div class="cols">
+  <div><h4>دراسة Lead Response Management (2007)</h4><p>من InsideSales.com مع James Oldroyd (كان في MIT Sloan). فرصة إنك <b>توصل</b> للـ Lead <b>أعلى 100 مرة</b> لو حاولت خلال 5 دقايق بدل 30 دقيقة، وفرصة إنك <b>تؤهله أعلى 21 مرة</b>.</p></div>
+  <div><h4>Harvard Business Review (2011)</h4><p>مقال "The Short Life of Online Sales Leads": الشركات اللي حاولت تتواصل <b>خلال ساعة</b> كانت أكتر بحوالي <b>7 مرات</b> في إنها تؤهل الـ Lead من اللي حاولت بعد ساعة.</p></div>
+ </div>
+ <div class="warn"><b>انتبه:</b> الأرقام دي عن فرصة <b>الوصول والتأهيل</b> مش فرصة <b>البيع</b>. والدراسة الأولى معمولة على داتا شركة بتبيع برنامج اتصال، وكتير من المواقع بتسميها غلط "دراسة MIT". الرسالة نفسها صح (السرعة بتفرق جدًا)، بس متستخدمش "1000 مرة" كرقم علمي في عرض قدام مدير.</div>
+
+ <h3>٢. الـ Alignment بيفرق في الإيراد قد إيه؟</h3>
+ <div class="figs">
+  <div><div class="big">19%</div><p>نمو إيراد أسرع للشركات اللي فيها توافق مستمر بين الفرق (Forrester/SiriusDecisions).</p></div>
+  <div><div class="big">15%</div><p>ربحية أعلى لنفس الشركات (نفس المصدر).</p></div>
+  <div><div class="big">23%</div><p>بس من البياعين قالوا إن المبيعات والتسويق متوافقين بقوة (استطلاع HubSpot 2022).</p></div>
+ </div>
+
+ <h3>٣. مرحلة ناقصة في الكورس: SAL</h3>
+ <p>كتير من الشركات بتضيف مرحلة بين الـ MQL والـ SQL عشان تقيس الـ SLA بدقة:</p>
+ <div class="funnel">
+  <div><span>MQL</span><i style="width:100%">التسويق قال إنه مؤهل</i></div>
+  <div><span>SAL</span><i style="width:75%">البياع <b>قبله</b> (Accepted)</i></div>
+  <div><span>SQL</span><i style="width:50%">البياع أكّد إنه فرصة</i></div>
+ </div>
+ <p>كده تقدر تقيس حاجتين منفصلين: <b>الـ Acceptance</b> (المبيعات استلمت ولا رفضت؟ وفي قد إيه؟) و<b>الـ Qualification</b> (بقى فرصة ولا لأ؟). والرفض لازم يبقى بـ <b>سبب مكتوب (Disposition reason)</b> زي: مش مناسب، مش وقته، مفيش ميزانية. وكل سبب يرجّع الـ Lead لمسار Nurture مختلف أوتوماتيك. وده بيدّي الـ Judicial branch داتا جاهزة بدل الخناق.</p>
+
+ <h3>٤. السرعة مش رقم واحد لكل الـ Leads</h3>
+ <p>مصادر كتير بتقترح وقت مختلف حسب <b>نية الـ Lead</b>، وده بيكمّل فكرة Lead value في الكورس:</p>
+ <div class="tw"><table>
+  <thead><tr><th>نوع الـ Lead</th><th>وقت مقترح للتواصل</th></tr></thead>
+  <tbody>
+   <tr><td>Hand raiser (Demo / طلب سعر / رد إيجابي)</td><td>من 5 دقايق لـ 4 ساعات في ساعات العمل</td></tr>
+   <tr><td>MQL عادي (محتوى، Webinar)</td><td>خلال 24 ساعة</td></tr>
+   <tr><td>Unready</td><td>ميروحش للمبيعات، يروح Nurture</td></tr>
+  </tbody>
+ </table></div>
+ <p class="ex">دي اقتراحات من شركات استشارات وأدوات، مش معيار عالمي. ابدأ بيها وقيس زي ما Mark قال.</p>
+
+ <h3>٥. مثال عملي: SLA لشركة B2B صغيرة بتشتغل Outbound</h3>
+ <p>افترض وكالة تسويق فيها 2 SDR بيبعتوا Cold emails (زي Smartlead) و1 Account executive. هدفها 8 عملاء في الشهر، والـ Opp→Close عندها 25%، والـ Reply→Meeting 40%:</p>
+ <div class="formula">8 clients ÷ 25% = 32 meetings ÷ 40% = 80 positive replies / month</div>
+ <div class="slatext">"كل شهر، الـ SDRs هيسلّموا <b>80 رد إيجابي</b> (حوالي 4 في اليوم) للـ AE، والـ AE هيرد على كل واحد خلال <b>ساعة</b> في وقت الشغل ويحجز ميتنج. أي رد إيجابي يعدّي <b>يومين</b> من غير ميتنج بيتراجع في اجتماع الاتنين الأسبوعي مع المدير."</div>
+ <p class="ex">مثال افتراضي عشان توضيح فكرة إن الـ SLA بيشتغل في الـ Outbound كمان، مش Inbound بس. "التسويق" هنا = الـ SDRs، و"الـ Judicial branch" = المدير.</p>
+
+ <h3>٦. أخطاء شائعة في تطبيق الـ SLA</h3>
+ <ul>
+  <li><b>SLA من طرف واحد:</b> التسويق بس اللي عليه أرقام. Forrester سمّت النوع ده "Marketing selfies".</li>
+  <li><b>تعريف MQL مش متفق عليه</b> قبل الـ SLA، فالخناق بيرجع تاني.</li>
+  <li><b>محدش بيراجع:</b> SLA من غير Dashboard أسبوعي زي "Don't be on it" بيبقى ورقة في درج.</li>
+  <li><b>رقم مستحيل:</b> هدف أكبر من الـ Sales velocity أو الـ Marketing velocity، فالكل بيبطّل يصدّقه.</li>
+ </ul>
+
+ <p class="src"><b>المصادر:</b>
+  <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads">HBR: The Short Life of Online Sales Leads</a> ·
+  <a href="https://pt.slideshare.net/slideshow/insidesales-mit/1809952">Lead Response Management Study (InsideSales/Oldroyd)</a> ·
+  <a href="https://www.retellai.com/blog/speed-to-lead">Retell: Speed to lead</a> ·
+  <a href="https://workato.com/the-connector/lead-response-time-study">Workato: Lead response time study</a> ·
+  <a href="https://www.forrester.com/blogs/summit-2015-highlights-the-economics-of-alignment">Forrester: The Economics of Alignment</a> ·
+  <a href="https://www.forrester.com/blogs/whenslasbetweenmarketingandsalesarereallyjustmarketingselfies">Forrester: SLAs as Marketing Selfies</a> ·
+  <a href="https://pipeline.zoominfo.com/marketing/sales-and-marketing-alignment-statistics">ZoomInfo: Alignment statistics</a> ·
+  <a href="https://www.pedowitzgroup.com/difference-between-mqls-sqls-and-sals">Pedowitz: MQL vs SAL vs SQL</a> ·
+  <a href="https://resources.rework.com/libraries/marketing-sales-alignment/marketing-sales-sla-template">Rework: Marketing-Sales SLA template</a> ·
+  <a href="https://www.hubspot.com/podcasts/skill-up/s02/e08-how-to-create-a-sales-and-marketing-sla">HubSpot Skill Up podcast: SLA</a>
+ </p>
+</div></section>
+
+<!-- glossary -->
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>SLA</dt><dd>اتفاق بيضمن مخرَج معيّن. بين التسويق والمبيعات: Leads مقابل سرعة تواصل.</dd>
+  <dt>MQL</dt><dd>Lead التسويق شايفه مؤهل للمبيعات.</dd>
+  <dt>SAL</dt><dd>Lead المبيعات قبلته رسميًا (برّه الكورس).</dd>
+  <dt>SQL</dt><dd>Lead المبيعات أكدت إنه فرصة.</dd>
+  <dt>Opportunity</dt><dd>فرصة بيع حقيقية في الـ Pipeline.</dd>
+  <dt>Lead value</dt><dd>نسبة تحوّل الـ Lead لعميل × متوسط الصفقة.</dd>
+  <dt>Hand raiser</dt><dd>Lead طلب بنفسه يتكلم (Demo، سعر).</dd>
+  <dt>Lead qualification matrix</dt><dd>مصفوفة 2×3: Fit (Good/Poor) × استعداد (Hand raiser / Sales-ready / Unready).</dd>
+  <dt>Pacing</dt><dd>توزيع الـ Leads بانتظام على الشهر.</dd>
+  <dt>Nurturing</dt><dd>رعاية الـ Lead بالمحتوى لحد ما يبقى جاهز.</dd>
+  <dt>Judicial branch</dt><dd>مجموعة محايدة بتراجع الـ Leads المرفوضة أو المتأخرة.</dd>
+  <dt>Marketing velocity</dt><dd>كفاءة إنتاج الـ Leads: Volume وVelocity وConversion.</dd>
+  <dt>Sales velocity</dt><dd>(Opps × Deal × Win rate) ÷ Cycle length.</dd>
+  <dt>Win rate</dt><dd>نسبة الفرص اللي بتتقفل.</dd>
+  <dt>ICP</dt><dd>Ideal customer profile: وصف العميل المثالي.</dd>
+  <dt>Disposition reason</dt><dd>سبب مكتوب لرفض أو إغلاق Lead (برّه الكورس).</dd>
+ </dl>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="in">شرح الدرس الثالث من <span class="en">HubSpot Academy Revenue Operations Certification</span>، من النص والسلايدز والـ Workbook، مع قسم بحث خارجي.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('en-US'):'—';
+const usd=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'—';
+const v=id=>parseFloat($(id).value);
+
+function sla(){
+ const deals=Math.ceil(v('goal')/v('deal'));
+ const opps=Math.ceil(deals/(v('o2c')/100));
+ const leads=Math.ceil(opps/(v('l2o')/100));
+ $('r1').textContent=fmt(deals);$('r2').textContent=fmt(opps);$('r3').textContent=fmt(leads);
+ $('r4').textContent=fmt(Math.ceil(leads/30));
+ $('slaOut').innerHTML=isFinite(leads)?`"كل شهر، التسويق هيسلّم <b>${fmt(leads)}</b> Qualified lead للمبيعات، والمبيعات هتتواصل مع كل Lead خلال <b>${fmt(v('hrs'))}</b> ساعة."`:'دخّل أرقام صحيحة.';
+}
+['goal','deal','o2c','l2o','hrs'].forEach(i=>$(i).addEventListener('input',sla));sla();
+
+function lv(){
+ let t=0;
+ document.querySelectorAll('#lvTable tbody tr').forEach(r=>{
+  const [c,p,d]=[...r.querySelectorAll('input')].map(x=>parseFloat(x.value)||0);
+  const per=p/100*d, tot=per*c;t+=tot;
+  r.lastElementChild.textContent=usd(per)+' × '+fmt(c)+' = '+usd(tot);
+ });
+ $('lvTotal').textContent=usd(t);
+ const g=t-300000;$('lvGap').textContent=(g>=0?'+':'−')+usd(Math.abs(g));
+}
+document.querySelectorAll('#lvTable input').forEach(i=>i.addEventListener('input',lv));lv();
+
+function mv(){
+ let best=null;
+ document.querySelectorAll('#mvTable tbody tr').forEach(r=>{
+  const [vol,l,h]=[...r.querySelectorAll('input')].map(x=>parseFloat(x.value)||0);
+  const lph=h?l/h:0, tot=vol*h;
+  r.children[4].textContent=lph.toFixed(3);r.children[5].textContent=fmt(tot);
+  const name=r.children[0].textContent;
+  if(!best||lph>best.lph)best={name,lph};
+ });
+ $('mvNote').textContent=best?`الأكفأ دلوقتي: ${best.name} (${best.lph.toFixed(2)} Lead في الساعة). فكّر تنقل ساعات من الأضعف ليه.`:'';
+}
+document.querySelectorAll('#mvTable input').forEach(i=>i.addEventListener('input',mv));mv();
+
+function vel(){
+ const day=v('vOps')*v('vDeal')*(v('vWin')/100)/v('vCyc');
+ const mon=day*30;
+ $('v1').textContent=usd(day);$('v2').textContent=usd(mon);
+ const g=v('vGoal');
+ $('v3').innerHTML=!isFinite(mon)?'دخّل أرقام صحيحة.':mon>=g?`✅ الفريق يقدر يحقق هدف ${usd(g)} في الشهر.`:`⚠️ الفريق بيطلّع ${usd(mon)} بس، ناقص <b>${usd(g-mon)}</b>. محتاج فرص أكتر، أو Win rate أعلى، أو دورة أقصر.`;
+}
+['vOps','vDeal','vWin','vCyc','vGoal'].forEach(i=>$(i).addEventListener('input',vel));vel();
+
+const mx=document.querySelectorAll('.matrix button');
+mx.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{mx.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('mxNote').textContent=b.dataset.n;});});
+
+const pace={
+ line:{p:'50,220 620,40',n:'✅ الخط المستقيم: الـ Leads بتوصل بانتظام، والبياعين شغالين طول الشهر بطاقتهم الطبيعية. ده نقطة البداية اللي الكورس بيقترحها.'},
+ front:{p:'50,220 120,90 190,40 620,40',n:'❌ حملة جبارة أول أسبوع ووصلنا للهدف ونمنا: المبيعات مش هتلحق تكلّم كل الـ Leads دي، فكتير منها هيبرد ويضيع (وده Decay rate من الدرس الأول).'},
+ back:{p:'50,220 480,212 560,120 620,40',n:'❌ نوم 3 أسابيع وحملة في الآخر: البياعين قاعدين 3 أسابيع من غير شغل، وبعدين بيغرقوا في الأسبوع الأخير.'}
+};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');$('paceLine').setAttribute('points',pace[b.dataset.s].p);$('paceNote').textContent=pace[b.dataset.s].n;
+}));
+$('paceNote').textContent=pace.line.n;
+
+const Q=[
+ ['الـ SLA بين التسويق والمبيعات بيبقى:',['التزام على التسويق بس','اتفاق في الاتجاهين: Leads مقابل سرعة تواصل','عقد مع العميل','هدف للمبيعات بس'],1,'التسويق بيتعهد بعدد أو قيمة Leads، والمبيعات بتتعهد تتواصل في وقت محدد.'],
+ ['أنهي 3 أرقام محتاجها لأبسط SLA؟',['عدد البياعين، الميزانية، الـ CAC','Lead→Opp، Opp→Close، متوسط الصفقة','الـ NPS، الـ Churn، الـ LTV','عدد الزيارات، الـ CTR، الـ CPC'],1,'بيهم تحسب بالعكس من هدف الإيراد لعدد الـ Leads.'],
+ ['هدف $100K، صفقة $5K، Opp→Close 25%، Lead→Opp 20%. كام Lead محتاج؟',['5','100','400','20'],2,'100K ÷ 5K = 20 صفقة ÷ 0.25 = 80 فرصة ÷ 0.20 = 400 Lead.'],
+ ['ليه HubSpot غيّرت الـ SLA من عدد MQLs لـ Lead value؟',['عشان تقلل الـ Leads','لأن التسويق كان بيحوّل الـ CTAs لـ eBooks عشان يلحق العدد','عشان المبيعات طلبت كده','عشان الـ eBooks غالية'],1,'المقياس بالعدد خلّى التسويق يجيب Leads أسهل وأقل قيمة. الـ Lead value بيدّي Credit أكبر للـ Demo.'],
+ ['VP طلب Demo بيتحول 3% وصفقته $100K. قيمة الـ Lead:',['$300','$3,000','$30,000','$100,000'],1,'3% × 100,000 = 3,000.'],
+ ['ليه التسويق ميجيبش هدف الشهر كله في الأسبوع الأول؟',['عشان الميزانية','لأن المبيعات مش هتلحق تكلّمهم وهيضيعوا','عشان الـ SEO','مفيش مشكلة'],1,'لازم سعة الـ Leads تساوي سعة المبيعات (Pacing بخط مستقيم).'],
+ ['أنهي معلومة عن Huify صح؟',['كانت 700 موظف','كلمت الـ Leads خلال 5 دقايق وإيرادها زاد 6× في سنة','نقلت الـ BDRs للتسويق','بتكلّم الـ Leads خلال 42 ساعة'],1,'كانت 7 أشخاص بس. نقل الـ BDRs للتسويق ده PeopleDoc، و42 ساعة متوسط السوق.'],
+ ['معادلة الـ Sales velocity:',['Opps + Deal + Win − Cycle','(Opps × Deal × Win rate) ÷ Cycle length','Deal ÷ Opps','Leads × Win rate'],1,'من كتاب Aligned to Achieve.'],
+ ['مين المفروض يكون صاحب القرار الأخير في الـ Judicial branch؟',['الـ CMO','الـ SVP of Sales','COO أو CEO','أقدم بياع'],2,'لازم يكون محايد ومصلحته الشركة ككل.'],
+ ['حسب Marcus Sheridan، الـ Leads الوحشة سببها:',['الـ CRM','الرسالة (Messaging) اللي جابتهم','البياعين','السعر'],1,'الـ Lead كويس أو وحش على قد الرسالة. صلّح الرسالة تصلّح الـ Leads.']
+];
+let sc=0;
+const qs=$('qs');
+Q.forEach((q,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+`<div class="why">${q[3]}</div>`;
+ d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(d.classList.contains('done'))return;
+  d.classList.add('done');const j=+b.dataset.j;
+  d.querySelectorAll('button')[q[2]].classList.add('ok');
+  if(j===q[2])sc++;else b.classList.add('no');
+  $('score').textContent=sc+' / '+Q.length;
+ }));
+ qs.appendChild(d);
+});
+</script>
+</body>
+</html>

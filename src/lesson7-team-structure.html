@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس ٧: هيكلة فريق الـ RevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5b5866,#a7a6b8);--blue:light-dark(#1d2bd8,#7d86ff);--band:light-dark(#1d2bd8,#151a6e);--grey:light-dark(#f1f2f6,#171a2b);--line:light-dark(#dcdde6,#2a2d45);--hot:light-dark(#d9480f,#ff8a50);--good:light-dark(#2f9e5a,#5fd08a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Inter,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#d6d9ff}
+.kicker{font:600 14px Inter,sans-serif;letter-spacing:.06em;color:#ffb38f;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#14110f;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#1d2bd8}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#ffb38f;margin-bottom:4px}
+.deal .side p{margin:0;color:#e8e9ff;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Inter,sans-serif;color:#d6d9ff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Inter,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:light-dark(#eef0ff,#1a1e3d);border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:light-dark(#fff3ec,#2a1a12);border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Inter,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Inter,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Inter,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Inter,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#ffcfb8}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Inter,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#14110f;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:light-dark(#1d2bd8,#3843d8);color:#fff;border:0}
+.matrix .g2{background:light-dark(#6f78e8,#2b3290);color:#fff;border:0}
+.matrix .g3{background:light-dark(#c9cdf7,#1e2360);border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px "IBM Plex Sans Arabic",sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Inter,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:light-dark(#e3f6ea,#123322);border-color:#2f9e5a}
+.q button.no{background:light-dark(#fde8e6,#3a1714);border-color:#d0453a}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Inter,sans-serif;color:var(--blue)}
+.ext{background:light-dark(#fff8f3,#1c140f)}
+section.ext.band{background:light-dark(#fff8f3,#1c140f)}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Inter,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+textarea{font:16px/1.7 "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:8px;margin:14px 0}
+.a3>div{display:flex;flex-direction:column;gap:8px}
+.a3 button{flex:1;min-height:56px;font:600 15px Inter,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.a3 .sig{flex:none;min-height:44px;border-style:dashed}
+.a3 button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0d0e18);border-color:var(--blue)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fish>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.fish p{font-size:15px;margin:0}
+.fish .head{grid-column:1/-1;background:var(--band);color:#fff;text-align:center;font-weight:600;border:0}
+@media(max-width:600px){.fish{grid-template-columns:1fr 1fr}.a3 button{font-size:13px;padding:8px}}
+.ob{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ob summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.ob p{padding:0 16px 14px;margin:0}
+.ladder{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+.ladder>div{flex:1;background:var(--band);color:#fff;border-radius:8px;padding:12px;text-align:center}
+.ladder b{display:block;font:700 24px Inter,sans-serif}.ladder span{font-size:14px}
+.ladder i{align-self:center;font:700 20px Inter,sans-serif;color:var(--hot)}
+.org{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:var(--bg)}
+.lv{display:flex;gap:28px;justify-content:center}.lv+.lv,.bar+.lv{margin-top:14px}.lv.ok{gap:6px}
+.bx{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center;font-size:15px;font-weight:600;background:light-dark(#e9ebf5,#2a2d44);color:var(--ink);min-width:0}
+.bx.top{background:var(--band);color:#fff;border:0}.bx.rv{background:var(--blue);color:light-dark(#fff,#0d0e18)}
+.bar{margin-top:14px;border:2px solid var(--blue);border-radius:8px;text-align:center;padding:8px;font-weight:600;color:var(--blue)}
+.bar.bad{border:2px dashed var(--hot);color:var(--hot)}.bar.dash{border-style:dotted}
+@media(max-width:600px){.ladder{flex-direction:column}.ladder i{transform:rotate(90deg)}.lv{gap:10px}.bx{font-size:12px;padding:10px 3px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">REVOPS CERTIFICATION · LESSON 7</div>
+   <h1>إزاي تهيكل فريق الـ RevOps</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Structuring Your RevOps Team</p>
+   <p class="lead">العميل بيشوفك شركة واحدة. لو جواك جزر منفصلة، هو اللي هيدفع تمن المسافة بينهم.</p>
+   <div class="def"><b>أساس الدرس:</b> الاحتكاك جوه الشركة بيطلع <b>احتكاك عند العميل</b>. والتوافق جوه بيطلع تجربة سلسة.</div>
+  </div>
+  <div class="deal" aria-label="محاور الدرس الأربعة">
+   <div class="side"><h4>المشكلة</h4><p>الـ Silos وإزاي بتتكوّن من غير ما حد يقصد.</p></div>
+   <div class="side"><h4>الهيكل</h4><p>قائد واحد، أو اجتماع منتظم، أو حتى عقلية.</p></div>
+   <div class="side"><h4>الاستراتيجية</h4><p>Customer-in بدل Function-out.</p></div>
+   <div class="side"><h4>المحاسبة</h4><p>قيس اللي يهم العميل.</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#cx">تجربة العميل</a><a href="#silo">الـ Silos</a><a href="#cost">تمن التعقيد</a><a href="#cv">CV &gt; EV &gt; TV</a><a href="#vision">اختبار الرؤية</a><a href="#struct">الهياكل</a><a href="#cadence">الـ Cadence</a><a href="#customerin">Customer-in</a><a href="#measure">المحاسبة</a><a href="#work">التطبيق</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="cx"><div class="in read">
+ <h2>تجربة العميل بقت هي المنافسة</h2>
+ <p class="vids">Video 1: How Silos Impede You From Delivering Delightful Customer Experiences</p>
+ <p><b>Customer experience</b> هي الانطباع الكامل عن شركتك في <b>كل</b> مراحل رحلة الشراء. مش خدمة العملاء بس.</p>
+ <div class="cols">
+  <div><h4>2009</h4><p><b>منتجك</b> لازم يبقى أحسن 10 مرات من المنافس.</p></div>
+  <div><h4>2019</h4><p><b>تجربة عميلك</b> هي اللي لازم تبقى أحسن 10 مرات.</p></div>
+ </div>
+ <p class="ex">الكلام ده رأي Brian Halligan (HubSpot) في بوست، مش دراسة.</p>
+ <h3>قصتين من الكورس</h3>
+ <div class="cols">
+  <div><h4>مرتبة Casper</h4><p>Alison Elworthy اشترت مرتبة وصلت ملفوفة لحد البيت، وممكن ترجّعها. بتقول يمكن فيه مرتبة أحسن، بس هي هترشّح Casper <b>عشان التجربة</b>.</p></div>
+  <div><h4>فندق في الهند</h4><p>Yamini Rangan نزلت في فندق في دلهي، وبعدين في فرع تاني في جايبور. الفرع التاني كان عارف مين بيشرب قهوة ومين شاي وعصير كل طفل. <b>التسليم</b> بين الفرعين كان مثالي.</p></div>
+ </div>
+ <div class="sum"><b>الدرس من القصتين:</b> السحر مش في المنتج ولا في موظف شاطر. السحر في إن المعلومة <b>بتتنقل</b> من فريق لفريق من غير ما العميل يعيدها.</div>
+</div></section>
+
+<section class="band" id="silo"><div class="in read">
+ <h2>يعني إيه Silo؟ وبيتكوّن إزاي؟</h2>
+ <p>الـ <b>Silo</b> هو قسم شغال لوحده بشكل بيعطّل التواصل والتعاون. ومحدش بيصحى الصبح ويقول "يلا نعمل Silos". بتتكوّن كده:</p>
+ <ol class="steps">
+  <li><span><b>شركة صغيرة:</b> كام شخص بيتكلموا كل يوم. التوافق سهل.</span></li>
+  <li><span><b>نمو سريع:</b> أسهل نسيب كل فريق يجري لوحده بدل ما نبطّأه بعمليات.</span></li>
+  <li><span><b>التركيز بيضيق:</b> كل فريق شايف هدفه بس.</span></li>
+  <li><span><b>فجوات:</b> التسليم بين الفرق مالوش صاحب، فالعميل بيحكي مشكلته 3 مرات.</span></li>
+  <li><span><b>ترقيع:</b> اجتماعات أكتر، ومديرين مشاريع أكتر، عشان تسد الفجوات.</span></li>
+ </ol>
+ <h3>المشهد اللي بيولّد Silo</h3>
+ <div class="quote"><b>Matthew Volm</b> بيحكي: عندك Ops واحد بيخدم الكل. اختار الربع ده مشروع التسويق. المبيعات زعلت: "بس بتاعي أهم". فقرروا يعيّنوا Ops <b>خاص بيهم</b> بيبلّغهم هم. وبس، اتولد Silo.</div>
+ <p>لاحظ إن محدش غلطان. كل واحد عايز شغله يمشي. عشان كده الحل في <b>الهيكل وطريقة الأولويات</b> مش في لوم الناس.</p>
+ <h3>إمتى تحتاج Ops؟</h3>
+ <p>رأي Volm: حتى لو التسويق شخص والمبيعات شخص وخدمة العملاء شخص، في شركة من <b>10 أفراد</b>، خلاص بقى عندك أدوات مختلفة وتسليمات. ده وقت دعم الـ Ops.</p>
+</div></section>
+
+<section class="band" id="cost"><div class="in">
+ <div class="read"><h2>تمن التعقيد</h2>
+ <p>Alison قالت إن شغلها زمان كان شبه <b>لمّ القطط</b>: عشان تعمل حاجة لازم تنسّق مع 10 أشخاص. والقرار بيبطأ لأن محدش عارف <b>مين صاحبه</b>، فالتنفيذ يبطأ. احسب ده عندك:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="xT">عدد الفرق اللي لازم تنسّق مع بعض</label><input type="number" id="xT" value="5" min="1"></div>
+   <div class="field"><label for="xM">ساعات اجتماعات التنسيق في الأسبوع</label><input type="number" id="xM" value="4"></div>
+   <div class="field"><label for="xP">عدد الحاضرين في المتوسط</label><input type="number" id="xP" value="6"></div>
+   <div class="field"><label for="xC">تكلفة ساعة الشخص ($)</label><input type="number" id="xC" value="30"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>خطوط تواصل بين الفرق</span><b id="x1"></b></div>
+   <div class="row"><span>ساعات تنسيق في السنة</span><b id="x2"></b></div>
+   <div class="row"><span>تكلفتها</span><b id="x3"></b></div>
+   <div class="sla" id="x4"></div>
+  </div>
+ </div>
+ <p class="ex read">الحاسبة من عندي (50 أسبوع). خطوط التواصل = <span class="en">n × (n − 1) ÷ 2</span>. ولو فاكر الـ Cost of Poor Quality من الدرس السادس، دي تكلفة تتحط هناك.</p>
+</div></section>
+
+<section class="band" id="cv"><div class="in read">
+ <h2>ترتيب الأولويات: CV قبل كل حاجة</h2>
+ <p>قاعدة HubSpot من أيامها الأولى. لما تتلخبط، امشي بالترتيب ده:</p>
+ <div class="ladder" dir="ltr">
+  <div><b>CV</b><span>Customer Value</span></div><i>&gt;</i>
+  <div><b>EV</b><span>Enterprise Value</span></div><i>&gt;</i>
+  <div><b>TV</b><span>Team Value</span></div><i>&gt;</i>
+  <div><b>IV</b><span>Individual Value</span></div>
+ </div>
+ <p>العميل، وبعدين الشركة، وبعدين الفريق، وبعدين أنا. وميزتها إنها <b>مش محتاجة إعادة هيكلة</b>، أي موظف يقدر يستخدمها النهارده.</p>
+ <h3>كل حجة بتخدم مين؟</h3>
+ <div id="cvGame"></div><p id="cvScore" style="font:600 16px Inter,sans-serif;color:var(--blue)"></p>
+ <p class="ex">المواقف من عندي، على ترتيب الكورس.</p>
+</div></section>
+
+<section class="band" id="vision"><div class="in">
+ <div class="read"><h2>اختبار سريع: عندك Silos؟</h2>
+ <p>روح لكل قائد فريق واسأله: <b>"إيه رؤيتك؟"</b>. لو الإجابات مافيهاش كلمة <b>العميل</b>، دي إشارة إنكم شغالين Silos. الإجابات اللي هتسمعها غالبًا مكتوبة تحت. عدّلها وشوف:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="v0">المبيعات</label><textarea id="v0" rows="2">نوصل 100 مليون دولار</textarea></div>
+   <div class="field"><label for="v1">التسويق</label><textarea id="v1" rows="2">نكبّر البراند ونزوّد الـ Leads المؤهلة</textarea></div>
+   <div class="field"><label for="v2">نجاح العملاء</label><textarea id="v2" rows="2">Net Promoter Score عالي</textarea></div>
+  </div>
+  <div class="out" aria-live="polite"><div class="row"><span>رؤى فيها "العميل"</span><b id="v9"></b></div><div class="sla" id="v8"></div></div>
+ </div>
+ <div class="read"><div class="warn"><b>متفهمهاش غلط:</b> الأرقام مطلوبة في الـ <b>KPIs</b>. لكن الـ <b>رؤية</b> اللي بتختار منها الـ KPIs لازم تبقى عن العميل. رؤية HubSpot: تقديم تجارب مبهجة للعملاء على نطاق واسع.</div></div>
+</div></section>
+
+<section class="band" id="struct"><div class="in read">
+ <h2>الهياكل: 3 طرق لنفس الهدف</h2>
+ <p class="vids">Video 2: Breaking Down Silos and Fueling the Flywheel With Your RevOps Team</p>
+ <p>اضغط على كل شكل وشوف التسليمات بيحصل فيها إيه:</p>
+ <div class="tabs" role="group" aria-label="شكل الهيكل">
+  <button data-o="0" aria-pressed="true">منفصلين (Silos)</button><button data-o="1" aria-pressed="false">فريق واحد تحت قائد</button><button data-o="2" aria-pressed="false">اجتماع منتظم</button><button data-o="3" aria-pressed="false">عقلية بس</button>
+ </div>
+ <div class="org" id="org"></div>
+ <p class="sum" id="orgN" aria-live="polite"></p>
+ <h3>ليه فريق واحد أقوى؟</h3>
+ <p><b>Greg Keshian</b> بيقول إن أخطر النقط هي <b>نقط الانتقال</b>: من التسويق للمبيعات، ومن المبيعات لنجاح العملاء. هناك الحاجات بتقع. لما الـ Ops فريق واحد، حد بيركّز على النقط دي بالذات. و<b>Chloe Barritault</b> شافت فرق Ops متفرقة بتتعاون كويس جدًا، بس أولوياتها <b>بتتخانق</b> لأن كل واحد تحت مدير مختلف.</p>
+ <h3>الـ RevOps يبلّغ مين؟</h3>
+ <div class="def" style="border:1px solid var(--line)"><b>نصيحة Doug Davidoff:</b> نفس الشخص اللي بيبلّغه المبيعات والتسويق ونجاح العملاء. كده الـ RevOps محايد ومش تابع لواحد منهم.</div>
+ <h3>ولو مش هتقدر تغيّر الهيكل؟</h3>
+ <p><b>Yuri Dekiba</b> شايف إن الـ RevOps <b>عقلية</b> أكتر منه خانة في الهيكل. لو إنت Sales Ops، افتح كلام دايم مع الـ Marketing Ops والـ CS Ops. وكل ما الشركة أكبر وأقدم، كل ما احتمال الـ Silos الهيكلية أعلى. الشركات الصغيرة عندها فرصة تبدأ صح.</p>
+</div></section>
+
+<section class="band" id="cadence"><div class="in read">
+ <h2>الـ Operating cadence: إيقاع الاجتماعات</h2>
+ <p>لو معندكش قائد واحد، ده بديلك. <b>إيقاع ثابت</b> القادة بيقعدوا فيه مع بعض وياخدوا قرارات.</p>
+ <div class="quote"><b>التوافق أهم من الاستراتيجية.</b> لو كل فريق عنده استراتيجية ممتازة بس مختلفة، النتيجة شغل متكرر وأهداف متضاربة وفلوس ضايعة. تخيلها زي أسهم (Vectors): لو كلها في اتجاه واحد القوة بتتجمع، ولو كل سهم في اتجاه بتلغي بعض.</div>
+ <div class="cols">
+  <div><h4>HubSpot كل أسبوعين</h4><p>قادة التسويق والمبيعات ونجاح العملاء والدعم والـ RevOps. بيراجعوا التوافق والتنفيذ.</p></div>
+  <div><h4>HubSpot كل شهر</h4><p>اجتماع الإدارة بيتكلم عن <b>العميل</b> بدل عدد الموظفين والإيراد، وبيعزموا عميل في كل مرة.</p></div>
+  <div><h4>Voice of the Customer</h4><p>فريق مخصوص بيحاسب الإدارة على تجربة العميل.</p></div>
+ </div>
+ <h3>أسئلة تحطها في الأجندة</h3>
+ <ul>
+  <li>إزاي نتوافق على المشروع الجديد ده؟</li>
+  <li>الناس الصح في الأوضة؟</li>
+  <li>كلنا مركزين على نفس الهدف النهائي؟</li>
+  <li>هنحاسب نفسنا إزاي؟</li>
+ </ul>
+ <h3>ولو مفيش Head of RevOps، اسأل نفسك</h3>
+ <div id="cad"></div><p class="sum" id="cadN" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="customerin"><div class="in read">
+ <h2>استراتيجية Customer-in</h2>
+ <div class="cols">
+  <div><h4>Function-out</h4><p>إيه الأسهل لكل قسم؟ النتيجة: رحلة مليانة مطبات للعميل.</p></div>
+  <div><h4>Customer-in</h4><p>إيه الأسلس للعميل؟ وبعدين نرتّب الأقسام حوالين ده.</p></div>
+ </div>
+ <h3>صنّف القرارات دي</h3>
+ <div id="ciGame"></div><p id="ciScore" style="font:600 16px Inter,sans-serif;color:var(--blue)"></p>
+ <p class="ex">الأمثلة من عندي.</p>
+ <h3>الخطوات الأربعة</h3>
+ <ol class="steps">
+  <li><span><b>Winning aspiration:</b> النجاح شكله إيه بعد 3 لـ 5 سنين؟ اسأل فريقك هو فاكرها إيه، وهو شايف المفروض تبقى إيه. الفرق بين الإجابات هو فجوة التوافق.</span></li>
+  <li><span><b>Team structure:</b> هنركّز على إيه؟ و<b>هنسيب إيه دلوقتي</b>؟</span></li>
+  <li><span><b>How you will win:</b> خطوات وتكتيكات محددة على مستوى السنة.</span></li>
+  <li><span><b>Metrics:</b> هنعرف منين إننا نجحنا؟ وإيه بيحرّك الأرقام دي؟</span></li>
+ </ol>
+ <p>في HubSpot ده أخد <b>3 شهور</b> من كل المعنيين، لخطة 3 لـ 5 سنين. فمتتوقعش تخلصه في قعدة.</p>
+ <h3>وبعدين كرّر الكلام</h3>
+ <div class="quote"><b>Alison Elworthy:</b> مفيش تواصل كفاية لحد ما إنت نفسك تزهق من سماع كلامك.</div>
+ <p>لو أهملت التواصل، الـ Silos هترجع أو تكبر، حتى لو الاستراتيجية ممتازة.</p>
+</div></section>
+
+<section class="band" id="measure"><div class="in read">
+ <h2>المحاسبة: قيس اللي يهم</h2>
+ <p>الشركات بتغرق في أرقام الإيراد. الكورس مش بيقول سيبها، بيقول حط جنبها أرقام العميل:</p>
+ <div class="tw"><table><thead><tr><th>غالبًا بتقيس</th><th>ضيف عليه</th></tr></thead><tbody>
+  <tr><td>عدد الـ Leads المؤهلة</td><td>كام عميل دخل كل ربع؟</td></tr>
+  <tr><td>الإيراد السنوي المتكرر (ARR)</td><td>كام عميل خرج كل ربع؟ و<b>ليه</b>؟</td></tr>
+  <tr><td>Revenue retention</td><td>الـ NPS للتجربة كلها، من المنتج لخدمة العملاء</td></tr>
+ </tbody></table></div>
+ <div class="quote"><b>Lyndon Brathwaite</b> دخّل خدمة العملاء في اجتماعات المبيعات وشاركهم أهداف الإيراد. النتيجة إنهم بقوا يساعدوا في اختيار المعدات والحلول الأنسب لكل عميل.</div>
+ <h3>إمتى نبدأ؟</h3>
+ <p><b>Jen Spencer:</b> مفيش وقت مثالي. لما تعملها هتقول "ياريتنا عملناها بدري". ولإقناع الإدارة، Yuri بيعتبرها Business case: "لو عايزين نكبر، ده اعتبار هيكلي. وأصلًا عندنا ناس متفرقة بتعمل الشغل ده، فخلّونا نلمّهم في مجموعة واحدة".</p>
+</div></section>
+
+<section class="band" id="work"><div class="in read">
+ <h2>التطبيق من الـ Workbook</h2>
+ <ol class="steps">
+  <li><span><b>ارسم الهيكل الحالي</b>، وعلّم على الـ Silos والأماكن اللي التوافق بيقع فيها.</span></li>
+  <li><span><b>ارسم الهيكل المثالي</b>، رسمي (قائد Ops) أو غير رسمي (Cadence).</span></li>
+  <li><span><b>اكتب التغييرات</b> بينهم، و<b>بالترتيب</b>.</span></li>
+  <li><span><b>حدد مين لازم يوافق.</b> وهنا ترجع للـ A3 والـ Prewiring من الدرس السادس.</span></li>
+ </ol>
+ <h3>عشان متحصلش ردّة</h3>
+ <p>تمرين <b>Avoiding a Backslide</b> في الـ Workbook (تابع قسم الدرس السادس، بس مهم هنا): الناس بترجع للقديم، والقادة أسرعهم لأنهم بعيد عن التنفيذ. المثال من مقال HBR عن <b>William Bratton</b> في شرطة نيويورك:</p>
+ <ul>
+  <li>ركّز على <b>المؤثرين</b> القليلين، زي أول بنسة في البولينج: توقع الباقي.</li>
+  <li>اجتماع ثابت، واحد من القادة يعرض نتايجه بالأرقام قدام الكل.</li>
+  <li>مينفعش يلوم الجيران، لأنهم <b>قاعدين في الأوضة</b>.</li>
+  <li>واللي أداؤه حلو بياخد حقه من التقدير قدام الناس.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>تجربة العميل هي الانطباع عن كل الرحلة.</span></li>
+  <li><span>الاحتكاك الداخلي بيبان عند العميل.</span></li>
+  <li><span>الـ Silos نتيجة نمو سريع مش نية وحشة.</span></li>
+  <li><span>أخطر النقط هي التسليم بين الفرق.</span></li>
+  <li><span>CV &gt; EV &gt; TV &gt; IV.</span></li>
+  <li><span>رؤية من غير كلمة العميل علامة Silo.</span></li>
+  <li><span>الهيكل: قائد واحد، أو Cadence، أو عقلية.</span></li>
+  <li><span>الـ RevOps يبلّغ نفس الشخص اللي بيبلّغه الباقي.</span></li>
+  <li><span>Customer-in: طموح، هيكل، طريقة الفوز، مقاييس.</span></li>
+  <li><span>كرّر الكلام، وقيس أرقام العميل جنب الإيراد.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">OUTSIDE THE COURSE</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy. قريت ملخصات نتايج البحث مش الصفحات كاملة، فافتح المصدر قبل ما تستشهد برقم.</p>
+
+ <h3>١. العميل فعلًا حاسس بالـ Silos</h3>
+ <div class="figs"><div><div class="big">~60%</div><p>من العملاء بيحسوا إنهم بيتعاملوا مع <b>أقسام منفصلة</b> مش شركة واحدة (تقارير Salesforce State of the Connected Customer، 59% في نسخة 2019).</p></div></div>
+ <p class="ex">Salesforce بتبيع الحل لنفس المشكلة، فخد الرقم كمؤشر.</p>
+
+ <h3>٢. Conway's Law: الفكرة دي عمرها أكتر من 50 سنة</h3>
+ <p>في 1968 كتب Melvin Conway إن المؤسسات بتصمم أنظمة <b>شبه طريقة تواصلها</b>. يعني لو التسويق والمبيعات مش بيتكلموا، غالبًا الـ CRM والموقع والإيميلات هيبان عليهم. والعكس بيتستخدم كحيلة اسمها <b>Inverse Conway maneuver</b>: غيّر شكل الفرق الأول عشان النظام يطلع بالشكل اللي عايزه.</p>
+
+ <h3>٣. المركزي والموزّع والهجين</h3>
+ <div class="tw"><table><thead><tr><th>النموذج</th><th>ميزته</th><th>خطره</th></tr></thead><tbody>
+  <tr><td><b>Centralized</b></td><td>معايير وبيانات موحدة</td><td>يبقى عنق زجاجة</td></tr>
+  <tr><td><b>Embedded</b></td><td>قريب من شغل كل فريق</td><td>كل واحد يشتغل بطريقته</td></tr>
+  <tr><td><b>Hybrid</b></td><td>مركز للمعايير وناس جوه الفرق</td><td>"مسؤولية مشتركة" ومحدش عارف مين بيقرر</td></tr>
+ </tbody></table></div>
+ <h3>٤. يبلّغ مين؟ المصادر مختلفة</h3>
+ <div class="tw"><table><thead><tr><th>المدير</th><th>مناسب لما</th><th>الخطر</th></tr></thead><tbody>
+  <tr><td><b>CRO</b></td><td>الإيراد كله تحت شخص واحد</td><td>المبيعات تسيطر على الأولويات</td></tr>
+  <tr><td><b>COO</b></td><td>المشكلة في الانضباط التشغيلي</td><td>يبعد عن السوق</td></tr>
+  <tr><td><b>CFO</b></td><td>المشكلة في التوقعات والثقة في الأرقام</td><td>الفرق تشوفه رقابة</td></tr>
+ </tbody></table></div>
+ <p class="ex">فيه مصدر بيقول "عمره ما يبلّغ الـ CFO" ومصدر تاني شايفه خيار كويس. دي آراء شركات ومدونات مش أبحاث.</p>
+
+ <h3>٥. محتاج كام واحد؟</h3>
+ <p>أرقام متداولة: واحد RevOps لكل <b>20 لـ 30</b> بياع، وتقل لحوالي 15 أو 8 لو الشغل معقد. وأول تعيين غالبًا لما يبقى عندك من 3 لـ 10 بياعين، ويكون <b>Generalist</b>. ومصدر تاني (Fullcast) بيرفض أي نسبة ثابتة، وبيقول المقياس هو التعقيد.</p>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="hR">عدد البياعين</label><input type="number" id="hR" value="25" min="0"></div>
+   <div class="field"><label for="hX">تعقيد الشغل</label><select id="hX"><option value="25">بسيط أو عادي (1 لكل 25)</option><option value="15">معقد (1 لكل 15)</option><option value="8">عالمي ومعقد جدًا (1 لكل 8)</option></select></div>
+  </div>
+  <div class="out" aria-live="polite"><div class="row"><span>نقطة بداية للفريق</span><b id="h1"></b></div><div class="sla">رقم تبدأ منه الكلام، مش قاعدة.</div></div>
+ </div>
+
+ <h3>٦. مثال: وكالة Cold email من 6 أفراد</h3>
+ <p>2 بيجيبوا Leads، و2 بيكتبوا الحملات، و1 مبيعات، و1 بيتابع العملاء. المشكلة: العميل الجديد بيشرح نشاطه 3 مرات.</p>
+ <div class="cols">
+  <div><h4>غلط</h4><p>يعيّنوا Project manager يلف وراهم.</p></div>
+  <div><h4>صح</h4><p>نموذج واحد بيتملي وقت البيع، وكل الفرق بتقرا منه. واجتماع 30 دقيقة كل أسبوع على سؤال واحد: "أنهي عميل اتعطل بيننا؟". وشخص واحد صاحب التسليمات، حتى لو نص وقته.</p></div>
+ </div>
+ <p>والمقاييس: كام مرة العميل اتسأل نفس السؤال، وكام يوم من التوقيع لأول حملة.</p>
+ <p class="ex">مثال افتراضي من عندي.</p>
+ <p class="src"><b>المصادر:</b>
+  <a href="https://salesforce.com/eu/resources/research-reports/state-of-the-connected-customer-2022">Salesforce: State of the Connected Customer</a> ·
+  <a href="https://www.martinfowler.com/bliki/ConwaysLaw.html">Martin Fowler: Conway's Law</a> ·
+  <a href="https://en.wikipedia.org/wiki/Conway%27s_law">Wikipedia: Conway's law</a> ·
+  <a href="https://resources.rework.com/libraries/revenue-operations/revops-team-structure">Rework: RevOps team structure</a> ·
+  <a href="https://www.fullcast.com/content/revops-reporting-structure/">Fullcast: Reporting structure</a> ·
+  <a href="https://www.fullcast.com/content/headcount-planning-revops/">Fullcast: Headcount planning</a> ·
+  <a href="https://therevopsreport-com.pages.dev/insights/revops-team-structure-guide/">The RevOps Report</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Customer experience</dt><dd>انطباع العميل عن الشركة في كل الرحلة.</dd>
+  <dt>Silo</dt><dd>قسم معزول بيعطّل التواصل والتعاون.</dd>
+  <dt>GTM</dt><dd>Go-to-market: الفرق اللي بتوصل للعميل وتخدمه.</dd>
+  <dt>Handoff</dt><dd>تسليم العميل من فريق لفريق.</dd>
+  <dt>Flywheel team</dt><dd>التسويق والمبيعات ونجاح العملاء والـ Ops بتاعتهم مع بعض.</dd>
+  <dt>Operating cadence</dt><dd>إيقاع ثابت للاجتماعات والقرارات.</dd>
+  <dt>Customer-in</dt><dd>استراتيجية بتبدأ من تجربة العميل.</dd>
+  <dt>Function-out</dt><dd>استراتيجية بتبدأ من راحة كل قسم.</dd>
+  <dt>Winning aspiration</dt><dd>شكل النجاح بعد 3 لـ 5 سنين.</dd>
+  <dt>True north</dt><dd>الاتجاه اللي كل الشركة ماشية عليه.</dd>
+  <dt>NPS</dt><dd>مقياس لاستعداد العميل يرشّحك لغيره.</dd>
+  <dt>Voice of the Customer</dt><dd>فريق بينقل صوت العميل ويحاسب عليه.</dd>
+ </dl>
+</div></section>
+</main>
+<footer class="band"><div class="in">شرح الدرس السابع من <span class="en">HubSpot Academy Revenue Operations Certification</span>، من النص والسلايدز والـ Workbook، مع قسم بحث خارجي.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],v=id=>parseFloat($(id).value);
+const usd=n=>isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'—';
+const on=(ids,f)=>{ids.forEach(i=>$(i).oninput=f);f();};
+function game(box,score,labels,items){let s=0;items.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${labels.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])s++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$(score).textContent=s+' / '+items.length;});$(box).appendChild(d);});}
+
+on(['xT','xM','xP','xC'],()=>{const n=v('xT'),l=n*(n-1)/2,h=v('xM')*v('xP')*50,m=n+1;$('x1').textContent=isFinite(l)?l:'—';$('x2').textContent=isFinite(h)?h.toLocaleString('en-US'):'—';$('x3').textContent=usd(h*v('xC'));$('x4').textContent=isFinite(l)?`لو زوّدت فريق واحد، الخطوط تبقى ${m*(m-1)/2}. التعقيد بيزيد أسرع من عدد الفرق.`:'دخّل أرقام صحيحة.';});
+
+game('cvGame','cvScore',['CV العميل','EV الشركة','TV الفريق','IV أنا'],[
+['"عايز Ops خاص بفريقي عشان شغلي يمشي أسرع"',2,'بيفيد فريق واحد، وده بداية Silo.'],
+['"نقلّل بيانات الـ Onboarding عشان العميل ميعيدش كلامه"',0,'العميل أول المستفيدين، فدي الأولوية.'],
+['"نوقف المشروع ده عشان مش هيبان في تقييمي السنوي"',3,'مصلحة شخصية، آخر الترتيب.'],
+['"نقفل المنتج الجانبي اللي بيخسّر الشركة"',1,'مصلحة الشركة، بعد ما تتأكد إن العملاء عليه مش هيتضروا.']]);
+
+on(['v0','v1','v2'],()=>{const c=[0,1,2].filter(i=>/عميل|عملا|زبون|زباين|customer/i.test($('v'+i).value)).length;$('v9').textContent=c+' / 3';$('v8').textContent=c===3?'الرؤى التلاتة بتتكلم عن العميل. بداية كويسة، اتأكد إنها بتتطبق.':c===0?'ولا رؤية فيها العميل. إشارة Silos واضحة.':'بعضهم بس شايف العميل. ابدأ من اللي ناقصة.';});
+
+const OR=[
+ [['مدير التسويق','مدير المبيعات','مدير نجاح العملاء'],['Marketing Ops','Sales Ops','CS Ops'],'gap','كل Ops تابع لمديره. الفجوتين اللي بين الأعمدة مالهمش صاحب، وهناك العميل بيقع.'],
+ [['قائد واحد للـ GTM'],['Marketing','RevOps واحد','Sales','CS'],'ok','نموذج HubSpot: الفرق كلها والـ Ops تحت قائد واحد. التسليمات ليها صاحب، والأولويات بتتحدد في مكان واحد.'],
+ [['مدير التسويق','مدير المبيعات','مدير نجاح العملاء'],['Marketing Ops','Sales Ops','CS Ops'],'link','الهيكل زي ما هو، بس فيه اجتماع ثابت بيربط القادة. أرخص وأسرع، ومحتاج التزام وقواعد واضحة للقرار.'],
+ [['مدير التسويق','مدير المبيعات','مدير نجاح العملاء'],['Marketing Ops','Sales Ops','CS Ops'],'soft','ولا هيكل ولا اجتماع رسمي. ناس الـ Ops بيكلموا بعض بمبادرة منهم. بداية ممكنة من بكرة، بس معتمدة على الأشخاص.']];
+function org(i){const o=OR[i];$('org').innerHTML=`<div class="lv">${o[0].map(x=>`<div class="bx top">${x}</div>`).join('')}</div>`+(o[2]==='link'?'<div class="bar">اجتماع منتظم كل أسبوعين</div>':'')+`<div class="lv ${o[2]}">${o[1].map(x=>`<div class="bx${x==='RevOps واحد'?' rv':''}">${x}</div>`).join('')}</div>`+(o[2]==='gap'?'<div class="bar bad">فجوات في التسليم</div>':o[2]==='soft'?'<div class="bar dash">كلام مستمر بين الـ Ops</div>':'');$('orgN').textContent=o[3];}
+all('[data-o]').forEach(b=>b.onclick=()=>{all('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));org(+b.dataset.o);});org(0);
+
+['بجمع قادة التسويق والمبيعات ونجاح العملاء بانتظام','الفرق متفقة على شكل استراتيجية العميل','فيه اتفاق على إمتى وإزاي بناخد القرارات'].forEach(t=>{const l=document.createElement('label');l.className='ck';l.innerHTML=`<input type="checkbox"> <span>${t}</span>`;$('cad').appendChild(l);});
+function cad(){const n=all('#cad input:checked').length;$('cadN').textContent=['ابدأ بأول واحدة: حدد ميعاد ثابت الأسبوع ده.','بداية. كمّل الباقي قبل ما تكبر.','قربت. الناقص غالبًا هو اللي بيعطّلك.','عندك Cadence شغالة حتى من غير Head of RevOps.'][n];}
+$('cad').onchange=cad;cad();
+
+game('ciGame','ciScore',['Customer-in','Function-out'],[
+['العميل يملا فورم جديد لكل قسم عشان كل قسم له سيستم',1,'مريح للأقسام ومتعب للعميل.'],
+['أخصائي التنفيذ يحضر آخر مكالمة بيع',0,'العميل بيعرف هيشتغل مع مين قبل ما يمضي.'],
+['الدعم يرد على إيميل بس عشان ده أسهل في التقارير',1,'القرار اتاخد عشان التقرير مش العميل.']]);
+
+on(['hR','hX'],()=>{const r=v('hR');$('h1').textContent=!isFinite(r)?'—':r<3?'لسه بدري':Math.max(1,Math.round(r/v('hX')));});
+
+const Q=[
+['الـ Silo هو:',['أي قسم في الشركة','قسم معزول بيعطّل التعاون','نظام CRM','اجتماع أسبوعي'],1,'المشكلة في العزلة مش في وجود قسم.'],
+['حسب Halligan، إيه اللي لازم يبقى أحسن 10 مرات في 2019؟',['المنتج','السعر','تجربة العميل','الإعلانات'],2,'والمنتج كان في 2009.'],
+['ترتيب HubSpot للأولويات:',['EV > CV > TV > IV','CV > EV > TV > IV','CV > TV > EV > IV','TV > CV > EV > IV'],1,'العميل، الشركة، الفريق، الفرد.'],
+['سألت القادة عن رؤيتهم وماحدش ذكر العميل. ده معناه:',['محتاجين KPIs أكتر','غالبًا شغالين Silos','الاستراتيجية ممتازة','لازم تغيّر الـ CRM'],1,'دي الإشارة اللي الكورس حددها.'],
+['حسب Greg Keshian، أعلى خطر فين؟',['أول إعلان','نقط الانتقال بين الفرق','التسعير','التوظيف'],1,'هناك الحاجات بتقع.'],
+['حسب Doug Davidoff، الـ RevOps يبلّغ:',['مدير المبيعات','مدير التسويق','نفس الشخص اللي بيبلّغه قادة المبيعات والتسويق ونجاح العملاء','مدير الـ IT'],2,'عشان يفضل محايد.'],
+['شركتك مش هتعمل إعادة هيكلة. تعمل إيه؟',['تستنى','تعمل Operating cadence بين القادة','تلغي الـ Ops','تعيّن Ops لكل فريق'],1,'الطريقة غير الرسمية.'],
+['Function-out معناها:',['نبدأ من تجربة العميل','نبدأ من راحة كل قسم','نبيع برّه البلد','نلغي الأقسام'],1,'وعكسها Customer-in.'],
+['أول خطوة في استراتيجية Customer-in:',['Metrics','Team structure','Winning aspiration','How you will win'],2,'النجاح شكله إيه الأول.'],
+['إيه الأهم حسب الكورس وإنتم بتقرروا تمشوا إزاي؟',['الاستراتيجية أهم من التوافق','التوافق أهم من الاستراتيجية','عدد الموظفين','ميزانية الأدوات'],1,'استراتيجيات ممتازة في اتجاهات مختلفة بتلغي بعض.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button><bdi>${o.replace(/>/g,'&gt;')}</bdi></button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+
+</body>
+</html>

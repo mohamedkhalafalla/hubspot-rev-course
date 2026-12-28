@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس ٦: إقناع الإدارة بقيمة الـ RevOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--soft:light-dark(#5b5866,#a7a6b8);--blue:light-dark(#1d2bd8,#7d86ff);--band:light-dark(#1d2bd8,#151a6e);--grey:light-dark(#f1f2f6,#171a2b);--line:light-dark(#dcdde6,#2a2d45);--hot:light-dark(#d9480f,#ff8a50);--good:light-dark(#2f9e5a,#5fd08a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Inter,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#d6d9ff}
+.kicker{font:600 14px Inter,sans-serif;letter-spacing:.06em;color:#ffb38f;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#14110f;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#1d2bd8}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#ffb38f;margin-bottom:4px}
+.deal .side p{margin:0;color:#e8e9ff;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Inter,sans-serif;color:#d6d9ff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Inter,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:light-dark(#eef0ff,#1a1e3d);border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:light-dark(#fff3ec,#2a1a12);border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Inter,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Inter,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Inter,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Inter,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#ffcfb8}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Inter,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#14110f;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:light-dark(#1d2bd8,#3843d8);color:#fff;border:0}
+.matrix .g2{background:light-dark(#6f78e8,#2b3290);color:#fff;border:0}
+.matrix .g3{background:light-dark(#c9cdf7,#1e2360);border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px "IBM Plex Sans Arabic",sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Inter,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:light-dark(#e3f6ea,#123322);border-color:#2f9e5a}
+.q button.no{background:light-dark(#fde8e6,#3a1714);border-color:#d0453a}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Inter,sans-serif;color:var(--blue)}
+.ext{background:light-dark(#fff8f3,#1c140f)}
+section.ext.band{background:light-dark(#fff8f3,#1c140f)}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Inter,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+textarea{font:16px/1.7 "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:8px;margin:14px 0}
+.a3>div{display:flex;flex-direction:column;gap:8px}
+.a3 button{flex:1;min-height:56px;font:600 15px Inter,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.a3 .sig{flex:none;min-height:44px;border-style:dashed}
+.a3 button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0d0e18);border-color:var(--blue)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fish>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.fish p{font-size:15px;margin:0}
+.fish .head{grid-column:1/-1;background:var(--band);color:#fff;text-align:center;font-weight:600;border:0}
+@media(max-width:600px){.fish{grid-template-columns:1fr 1fr}.a3 button{font-size:13px;padding:8px}}
+.ob{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ob summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.ob p{padding:0 16px 14px;margin:0}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">REVOPS CERTIFICATION · LESSON 6</div>
+   <h1>إزاي تقنع الإدارة بقيمة الـ RevOps</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Communicating the Value of RevOps to Company Leaders</p>
+   <p class="lead">ممكن تبقى أشطر واحد في الأوضة، بس لو مش عارف توصّل فكرتك، محدش هيموّلها. الدرس ده بيديك اللغة والأرقام والورقة والعرض.</p>
+   <div class="def"><b>أساس الدرس:</b> الإدارة شايفة الـ Ops <b>مصروف</b>. شغلك تترجمه لـ <b>أصل بيجيب إيراد</b>.</div>
+  </div>
+  <div class="deal" aria-label="نصائح أليشيا الأربعة">
+   <div class="side"><h4>النصيحة الأولى</h4><p>اتعلم لغة البيزنس: المحاسبة.</p></div>
+   <div class="side"><h4>النصيحة التانية</h4><p>حوّل القيمة لفلوس: Cost of Poor Quality.</p></div>
+   <div class="side"><h4>النصيحة التالتة</h4><p>صور ونقط بدل الكلام الطويل: A3.</p></div>
+   <div class="side"><h4>النصيحة الرابعة</h4><p>اتقن الكلام: Monroe و Prewiring.</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#lang">١. لغة البيزنس</a><a href="#balance">Balance sheet</a><a href="#income">Income statement</a><a href="#cash">Cash flow</a><a href="#copq">٢. Cost of Poor Quality</a><a href="#case">حاسبة القضية</a><a href="#a3">٣. الـ A3</a><a href="#root">السبب الجذري</a><a href="#persuade">٤. الإقناع</a><a href="#object">الاعتراضات</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="lang"><div class="in read">
+ <h2>١. اتكلم لغة البيزنس</h2>
+ <p class="vids">Video 1: Learning the Language of Business</p>
+ <p>Alicia Butler Pierre، بخبرة حوالي 23 سنة في الـ Operations، بتقول إن مشكلتنا إن شغلنا <b>مش متشاف</b>، مع إن العميل بيحس بيه. وفي القوائم المالية هو حرفيًا بند مصروفات. فبنفضل نبرر وجودنا.</p>
+ <div class="quote"><b>Matt Bolian</b> وصف الموقف: تروح للـ CEO وتقوله "هقلّل الـ Friction وأزوّد الـ Velocity وأكسر الـ Silos"، فيرد: "جميل، ده اللي بعمله من 20 سنة. إيه الجديد؟". وتلاقي نفسك مش عارف تجاوب.</div>
+ <p>الموظفين بيتكلموا <b>لغة تخصصهم</b>، وكل ما تطلع لفوق الكلام بيبقى <b>محاسبة ومالية</b>. وكلمة زي "هنبقى أكفأ" بتبقى فاضية لو مش مربوطة برقم. جرّب الترجمة:</p>
+ <div class="tabs" role="group" aria-label="ترجمة أفكار الـ Ops">
+  <button data-t="0" aria-pressed="true">تقليل تكلفة العميل الجديد</button><button data-t="1" aria-pressed="false">البيع للعملاء الحاليين</button><button data-t="2" aria-pressed="false">مبيعات أكتر بنفس الفريق</button>
+ </div>
+ <div class="out" aria-live="polite"><div class="row"><span>المدير بيسمعها كـ</span><b id="trB"></b></div><div class="sla" id="trN"></div></div>
+ <p style="margin-top:14px">الأمثلة التلاتة من الكورس. والقوائم اللي لازم تفهمها 3:</p>
+ <div class="cols">
+  <div><h4>Balance sheet</h4><p><b>صورة</b> لوضع الشركة في لحظة واحدة.</p></div>
+  <div><h4>Income statement</h4><p><b>فيديو</b> للإيراد والمصروفات خلال فترة.</p></div>
+  <div><h4>Cash flow statement</h4><p>الفلوس نفسها <b>دخلت منين وراحت فين</b>.</p></div>
+ </div>
+ <p class="ex">القواعد اللي بتنظم القوائم دي اسمها GAAP في أمريكا (بتصدرها FASB)، و IFRS في أغلب الدول التانية (بتصدرها IASB).</p>
+</div></section>
+
+<section class="band" id="balance"><div class="in read">
+ <h2>الـ Balance sheet (الميزانية)</h2>
+ <div class="formula">Assets = Liabilities + Equity</div>
+ <p>كل حاجة الشركة تملكها اتموّلت من حاجتين بس: فلوس <b>عليها لغيرها</b>، أو فلوس <b>أصحابها</b>.</p>
+ <div class="cols">
+  <div><h4>Assets: اللي عندك</h4><p><b>Current:</b> كاش، استثمارات قصيرة، فلوس عند العملاء، مخزون.<br><b>Fixed:</b> مباني، معدات، وأصول غير ملموسة زي البراءات.</p></div>
+  <div><h4>Liabilities: اللي عليك</h4><p><b>Current:</b> خلال سنة.<br><b>Non-current:</b> بعد أكتر من سنة.<br><b>Contingent:</b> ممكن تيجي وممكن لأ، زي الضمان.</p></div>
+  <div><h4>Equity: حق الملاك</h4><p><b>Share capital:</b> فلوس المساهمين.<br><b>Retained earnings:</b> أرباح فضلت في الشركة وما اتوزعتش.</p></div>
+ </div>
+ <ul>
+  <li>الأصول مترتبة حسب <b>السيولة (Liquidity)</b>: الكاش فوق، والصعب بيعه تحت.</li>
+  <li><b>Depreciation</b> هو نقص قيمة المعدات مع الوقت، و<b>Amortization</b> نفس الفكرة للأصول غير الملموسة. والاتنين مع بعض اسمهم <b>D&amp;A</b>.</li>
+ </ul>
+ <div class="sum"><b>إيه اللي يهمك كـ RevOps؟</b> الأصول المتداولة لازم تكفّي الالتزامات القريبة. وأغلب اقتراحاتك بتزوّد الأصول من غير ما تزوّد الالتزامات بنفس القدر، ودي نقطة قوية تقولها.</div>
+</div></section>
+
+<section class="band" id="income"><div class="in">
+ <div class="read"><h2>الـ Income statement (قائمة الدخل)</h2>
+ <p>بتبدأ من فوق بالإيراد، ومن هنا جت كلمة <b>Topline revenue</b>، وبتطرح لحد ما توصل لصافي الربح. غيّر الأرقام وشوف كل قرار بيأثر على أنهي سطر:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="iR">الإيراد Revenue ($)</label><input type="number" id="iR" value="1000000"></div>
+   <div class="field"><label for="iC">تكلفة المنتج COGS ($)</label><input type="number" id="iC" value="400000"></div>
+   <div class="field"><label for="iO">مصاريف التشغيل Operating expenses ($)</label><input type="number" id="iO" value="450000"></div>
+   <div class="field"><label for="iT">ضرايب وبنود تانية ($)</label><input type="number" id="iT" value="30000"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>Gross profit</span><b id="i1"></b></div>
+   <div class="row"><span>Operating income</span><b id="i2"></b></div>
+   <div class="row"><span>Net income</span><b id="i3"></b></div>
+   <div class="sla" id="i4"></div>
+  </div>
+ </div>
+ <div class="read"><div class="formula">Gross profit = Revenue − COGS<br>Operating income = Gross profit − Operating expenses</div>
+ <p><b>COGS</b> هي تكلفة إنتاج المنتج نفسه. و<b>Operating expenses</b> كل الباقي: مرتبات، إيجار، تسويق. ومرتبك إنت غالبًا هنا، وعشان كده بيتشاف مصروف.</p></div>
+</div></section>
+
+<section class="band" id="cash"><div class="in">
+ <div class="read"><h2>الـ Cash flow statement (التدفقات النقدية)</h2>
+ <p>ممكن الشركة تبقى <b>كسبانة على الورق</b> ومفيش كاش في البنك. القايمة دي بتوري حركة الفلوس الحقيقية، وفيها 3 أجزاء: Operating و Investing و Financing. الكورس بيقولك ركّز على الأول.</p>
+ <div class="formula">Operating cash flow = Net income + D&amp;A − Changes in working capital</div></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="cN">Net income ($)</label><input type="number" id="cN" value="120000"></div>
+   <div class="field"><label for="cD">D&amp;A ($)</label><input type="number" id="cD" value="20000"></div>
+   <div class="field"><label for="cW">التغيّر في الـ Working capital ($)</label><input type="number" id="cW" value="50000"></div>
+  </div>
+  <div class="out" aria-live="polite"><div class="row"><span>Operating cash flow</span><b id="c1"></b></div><div class="sla" id="c2"></div></div>
+ </div>
+ <div class="read">
+  <h3>الجزئين اللي بيلخبطوا</h3>
+  <ul>
+   <li><b>ليه بنجمع D&amp;A؟</b> لأنها نقص قيمة على الورق، مش فلوس خرجت.</li>
+   <li><b>ليه بنطرح زيادة الـ Working capital؟</b> الـ Working capital = الأصول المتداولة − الالتزامات المتداولة. لو المخزون زاد، يبقى دفعت فلوس تجيبه، والكاش قلّ. والعكس لو نقص.</li>
+   <li>القايمة بتوري <b>التغيّر</b> خلال الفترة، مش الرقم الحالي.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="copq"><div class="in read">
+ <h2>٢. الـ Cost of Poor Quality</h2>
+ <p class="vids">Video 2: The Cost of Poor Quality</p>
+ <p>أي فكرة لازم تتربط بـ <b>فلوس بتتوفر</b> أو <b>فلوس بتتكسب</b> أو الاتنين. في Lean Six Sigma بيقولوا:</p>
+ <div class="formula">Y = f(X)</div>
+ <p><b>Y</b> هدف الشركة، وغالبًا مالي. و<b>X</b> الحاجة اللي هتغيّرها وتأثر عليه. مشروعك هو الـ X، فلازم تبيّن هو بيحرّك الـ Y إزاي.</p>
+ <div class="def" style="border:1px solid var(--line)"><b>Cost of Poor Quality</b> = التكاليف اللي كانت هتختفي لو كل أنظمتك وعملياتك ومنتجاتك <b>مثالية</b>. مستحيل يحصل، بس مفيد جدًا في ترتيب المشاكل.</div>
+ <h3>الأنواع الأربعة</h3>
+ <div class="cols">
+  <div><h4>Internal failure</h4><p>خسارة <b>قبل</b> ما المنتج يوصل للعميل. مشروع اتلغى في نصه، أو خشب اتكسر.</p></div>
+  <div><h4>External failure</h4><p>خسارة <b>بعد</b> ما العميل يشتري. دولاب اتعمل بمقاس غلط. وكمان بتخسر ثقته.</p></div>
+  <div><h4>Appraisal</h4><p>تكلفة <b>الفحص</b> عشان الغلط الداخلي ميوصلش للعميل.</p></div>
+  <div><h4>Prevention</h4><p>تكلفة <b>منع</b> الغلط من الأساس. وهنا بتحط مشروعك.</p></div>
+ </div>
+ <div class="sum"><b>الحركة الذكية:</b> المدير بيسمع اقتراحك كمصروف جديد. إنت بتعرضه كـ <b>Prevention</b> بيقلّل مصاريف أكبر موجودة بالفعل، فيمكن يدفع تمن نفسه.</div>
+ <h3>صنّف الحالات دي</h3>
+ <div id="cqGame"></div><p id="cqScore" style="font:600 16px Inter,sans-serif;color:var(--blue)"></p>
+ <p class="ex">الحالات من عندي، على تعريفات الكورس.</p>
+
+ <h3>إزاي تحسبها</h3>
+ <ol class="steps">
+  <li><span>خد مشكلة واحدة وقسّمها لمهام.</span></li>
+  <li><span>كل مهمة: الساعات × تكلفة الساعة + الخامات.</span></li>
+  <li><span>اجمع المهام، فيطلع تكلفة المرة الواحدة.</span></li>
+  <li><span>اضرب في عدد المرات في السنة.</span></li>
+ </ol>
+ <div class="tw"><table><thead><tr><th>مهمة في مشروع اتلغى</th><th>الحسبة</th><th>التكلفة</th></tr></thead><tbody>
+  <tr><td>تخطيط المشروع</td><td><span class="en">2h × $20</span></td><td><span class="en">$40</span></td></tr>
+  <tr><td>مراجعة القادة</td><td><span class="en">0.5h × $200 + $0.50</span></td><td><span class="en">$100.50</span></td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="case"><div class="in">
+ <div class="read"><h2>القضية الكاملة: بياع عايز يبقى Ops</h2>
+ <p>بياع هدفه <span class="en">$120,000</span> في السنة، وعايز يبقى Ops بمرتب <span class="en">$100,000</span>. الـ CEO شايفها خسارة <span class="en">$220,000</span>. إزاي تقنعه؟ احسب وقت الشغل الإداري اللي هتشيله من الفريق:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="kP">عدد البياعين الباقيين</label><input type="number" id="kP" value="10"></div>
+   <div class="field"><label for="kH">ساعات إدخال بيانات في اليوم لكل بياع</label><input type="number" id="kH" value="1" step="0.25"></div>
+   <div class="field"><label for="kC">تكلفة ساعة البياع ($)</label><input type="number" id="kC" value="50"></div>
+   <div class="field"><label for="kS">مرتب الـ Ops ($)</label><input type="number" id="kS" value="100000"></div>
+   <div class="field"><label for="kU">نسبة الوقت اللي هيرجع للبيع فعلًا (%)</label><input type="number" id="kU" value="100" min="0" max="100"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>ساعات بترجع في السنة</span><b id="k1"></b></div>
+   <div class="row"><span>قيمة الوقت ده</span><b id="k2"></b></div>
+   <div class="row"><span>بعد خصم المرتب</span><b id="k3"></b></div>
+   <div class="row"><span>يساوي كام بياع (2,600 ساعة)</span><b id="k4"></b></div>
+   <div class="sla" id="k5"></div>
+  </div>
+ </div>
+ <div class="read">
+  <p style="margin-top:14px">أرقام الكورس: 10 بياعين × 260 يوم × ساعة = <b>2,600 ساعة</b>، قيمتها <span class="en">$130,000</span>. يعني <span class="en">$30,000</span> فوق المرتب، وكمان 2,600 ساعة هي سنة شغل كاملة لبياع بيشتغل 50 ساعة في الأسبوع، فبتغطي مكانك.</p>
+  <div class="warn"><b>نقطة ضعف في المثال، جهّز ردها (ملاحظتي مش من الكورس):</b>
+   <ul style="margin:6px 0 0">
+    <li>الـ <span class="en">$130,000</span> هي <b>قيمة وقت</b> مش كاش هيتوفر. البياعين هياخدوا نفس مرتباتهم.</li>
+    <li>المثال بيستخدم نفس الساعات <b>مرتين</b>: مرة كتوفير، ومرة كمبيعات بتعوّض مكانك. مدير مالي شاطر هيمسكها.</li>
+    <li>مش كل الوقت هيرجع بيع. جرّب 60% في الحاسبة بدل 100%.</li>
+   </ul>
+   الأضمن تقول: "هنرجّع 2,600 ساعة، ولو نصها بس بقى بيع، النتيجة كذا".</div>
+ </div>
+</div></section>
+
+<section class="band" id="a3"><div class="in read">
+ <h2>٣. قالب الـ A3: فكرتك في ورقة واحدة</h2>
+ <p class="vids">Video 3: The A3 (11x17) Template</p>
+ <p>المديرين مشغولين ومش هيقروا إيميل طويل. صور ونقط قصيرة. وAlicia عندها قاعدة: <b>لو مش عارف تحط فكرتك في صفحة واحدة، يبقى إنت مش فاهمها كويس</b>.</p>
+ <p>القالب اشتهر من <b>Toyota</b>، على ورقة A3 (قد ورقتين A4 جنب بعض). الشمال فيها هو <b>المشكلة</b>، واليمين <b>الحل</b>. اضغط على أي خانة:</p>
+ <div class="a3" dir="ltr" role="group" aria-label="خانات قالب A3">
+  <div><button data-a="0">1. Background</button><button data-a="1">2. Current conditions</button><button data-a="2">3. Goals / Targets</button><button data-a="3">4. Analysis</button></div>
+  <div><button data-a="7" class="sig">Initials &amp; dates</button><button data-a="4">5. Proposed countermeasures</button><button data-a="5">6. Plan</button><button data-a="6">7. Followup</button></div>
+ </div>
+ <p class="sum" id="a3N" aria-live="polite"></p>
+ <div class="warn"><b>أشهر غلطة:</b> تبقى مقرر الحل من الأول وتملا الـ A3 كأنه استمارة. القالب مش عشان <b>توثّق</b> فكرتك، ده عشان <b>تطوّرها</b>.</div>
+ <h3>نفس المشكلة بطريقتين</h3>
+ <p>التسويق بيجيب 1,000 Lead في الشهر، والمبيعات بتكلّم <b>15 بس</b>.</p>
+ <div class="cols">
+  <div><h4>A3 ضعيف</h4><p>"المبيعات غالبًا مش واثقة في التسويق." الحل: SLA. مفيش سؤال لحد، ومفيش رسم، والسبب تخمين.</p></div>
+  <div><h4>A3 قوي</h4><p>سأل الفريقين، ورسم الأرقام، وطلّع 17 سبب. الـ SLA بقى <b>جزء</b> من الحل، ومعاه محتوى للمبيعات ومراجعة للأدوات واجتماعات مشتركة.</p></div>
+ </div>
+ <h3>التوقيعات: سلاح مخفي</h3>
+ <p>فوق خانة الحل فيه مربعات لتوقيع وتاريخ. ابدأ بنفسك، وبعدين مديرك، وبعدين كل حد ساعدك. لما توصل للإدارة، الورقة نفسها بتقول إن <b>ناس كتير معاك</b>.</p>
+ <h3>DARCI: مين بيعمل إيه في الخطة</h3>
+ <div class="tw"><table><thead><tr><th>الدور</th><th>معناه</th><th>في مثال الـ SLA</th></tr></thead><tbody>
+  <tr><td><b>Decision maker</b></td><td>الموافقة النهائية والفيتو</td><td>الإدارة التنفيذية</td></tr>
+  <tr><td><b>Accountable</b></td><td>شخص واحد بيتحاسب على النجاح</td><td>إنت</td></tr>
+  <tr><td><b>Responsible</b></td><td>اللي بينفّذوا</td><td>إنت ومدير المبيعات اللي هيدرّب فريقه</td></tr>
+  <tr><td><b>Consulted</b></td><td>بناخد رأيهم</td><td>البياعين والمسوقين اللي سألتهم</td></tr>
+  <tr><td><b>Informed</b></td><td>بنبلّغهم بالتطورات</td><td>باقي الفرق المتأثرة</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="root"><div class="in read">
+ <h2>السبب الجذري: 5 Whys و Fishbone</h2>
+ <h3>5 Whys</h3>
+ <p>اسأل "ليه؟" خمس مرات على الأقل. كشف السلسلة خطوة خطوة:</p>
+ <div class="tabs"><button id="whyB" type="button">ليه؟</button></div>
+ <ol class="steps" id="whyL" aria-live="polite"><li><span>المبيعات مش بتكلّم Leads التسويق.</span></li></ol>
+ <p class="ex">أول إجابة من الكورس، وباقي السلسلة مثال من عندي. الكورس بيضيف احتمال تاني: البياع يقول "<b>ماكنتش أعرف إن التسويق بيبعتلنا Leads!</b>"، وساعتها المشكلة في الـ CRM والتسليم مش في الثقة. واسأل <b>الفريقين</b> مش واحد بس.</p>
+ <h3>Fishbone diagram (عضم السمكة)</h3>
+ <p>المشكلة في الراس، و6 ضلوع بأنواع الأسباب. ده ملء الكورس لمشكلة الـ Lead generation:</p>
+ <div class="fish">
+  <div><h4>People</h4><p>المسوقين، البياعين، الـ Ops</p></div>
+  <div><h4>Methods</h4><p>التأهيل، التسليم، التواصل</p></div>
+  <div><h4>Materials</h4><p>إيميلات الـ Nurturing، الـ CTAs، الـ Playbooks</p></div>
+  <div class="head">المشكلة: Lead generation</div>
+  <div><h4>Equipment</h4><p>الـ CRM، الموقع، أدوات تانية</p></div>
+  <div><h4>Environment</h4><p>أهداف متضاربة، حوافز مش متوافقة، تواصل ضعيف</p></div>
+  <div><h4>Management</h4><p>مدير التسويق ومدير المبيعات</p></div>
+ </div>
+ <p>الرسم أصله للمصانع، فغيّر أسماء الضلوع حسب شغلك. وادّي كل سبب <b>رقم</b>، عشان في خانة الحلول تربط كل حل بأرقام الأسباب اللي بيعالجها.</p>
+</div></section>
+
+<section class="band" id="persuade"><div class="in">
+ <div class="read"><h2>٤. الإقناع</h2>
+ <p class="vids">Video 4: Learning to Persuade</p>
+ <p>Alicia شافت ناس عباقرة فاتتهم ترقيات لأنهم ماعرفوش يعرضوا أفكارهم. بترشّح Toastmasters للتدريب، وكتابين: How to Win Friends and Influence People، و How to Get Your Point Across in 30 Seconds or Less. وفيه تقنيتين:</p>
+ <h3>Monroe's Motivated Sequence</h3>
+ <div class="tw"><table><thead><tr><th>الخطوة</th><th>بتعمل إيه</th><th>انتبه</th></tr></thead><tbody>
+  <tr><td><b>Attention</b></td><td>جملة واحدة قصيرة تصحّيهم</td><td>مش قصة ولا سؤال طويل</td></tr>
+  <tr><td><b>Need</b></td><td>المشكلة، بالرسوم والأرقام</td><td>خلّيهم يحسوا بيها</td></tr>
+  <tr><td><b>Satisfaction</b></td><td>الحل في <b>جملة واحدة</b></td><td>من غير تفاصيل الحسبة</td></tr>
+  <tr><td><b>Visualization</b></td><td>المستقبل لو نفذنا</td><td>متقولش رقم مش معاك دليله</td></tr>
+  <tr><td><b>Action</b></td><td>طلب محدد</td><td>من غيره محدش هيتحرك</td></tr>
+ </tbody></table></div>
+ <p>وينفع لإيميل كمان، <b>جملة لكل خطوة</b>. اكتب إيميلك (المثال على مشكلة الكورس: التسليم من المبيعات للتنفيذ):</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="m0">Attention</label><textarea id="m0" rows="2">شفت آخر تقرير للـ Pipeline؟ (مرفق)</textarea></div>
+   <div class="field"><label for="m1">Need</label><textarea id="m1" rows="2">نمونا السنوي بيهدى لأننا بنخسر ناس في التسليم من المبيعات للتنفيذ.</textarea></div>
+   <div class="field"><label for="m2">Satisfaction</label><textarea id="m2" rows="2">عندي فكرة: نعرّف العميل على أخصائي التنفيذ قبل ما الصفقة تتقفل مش بعدها.</textarea></div>
+   <div class="field"><label for="m3">Visualization</label><textarea id="m3" rows="2">كده العميل هيعرف هيشتغل مع مين من الأول، ويجهّز كل حاجة لبداية ناجحة.</textarea></div>
+   <div class="field"><label for="m4">Action</label><textarea id="m4" rows="2">ينفع نحجز 30 دقيقة نراجع التفاصيل؟</textarea></div>
+  </div>
+  <div class="out"><h4 style="margin-bottom:10px">الإيميل</h4><div class="sla" id="mail" style="white-space:pre-line;line-height:2" aria-live="polite"></div><p id="mailN" style="margin:12px 0 0;font-size:15px"></p></div>
+ </div>
+ <div class="read">
+  <h3>Prewiring: اقنعهم واحد واحد قبل الاجتماع</h3>
+  <p>لو أول مرة يسمعوا فكرتك في الاجتماع، هيبقى فيه واحد على الأقل مش مقتنع، وممكن يشكّك الباقي. فقابلهم <b>لوحدهم</b> الأول.</p>
+  <div class="cols">
+   <div><h4>مع واحد أو اتنين</h4><p>هيبقى ليك حد يرد على الاعتراضات من جوه.</p></div>
+   <div><h4>مع الكل</h4><p>الاجتماع يتحول من "هل ننفذ؟" لـ "<b>هننفذ إزاي؟</b>"</p></div>
+   <div><h4>مكسب إضافي</h4><p>اللي اقتنع ممكن يحطك على الأجندة، وتدخل ومعاك <b>Sponsor</b>.</p></div>
+  </div>
+  <p>والـ Workbook بيأكد: الأهم تعمل Prewiring مع <b>المعارضين</b> مش المؤيدين بس. ولو ماقدرتش تحل اعتراض، اسأل صاحبه: نعدّل إيه عشان تدعمه؟</p>
+ </div>
+</div></section>
+
+<section class="band" id="object"><div class="in read">
+ <h2>الاعتراضات العشرة وردودها</h2>
+ <p>دي من الـ Workbook. حاول ترد في دماغك قبل ما تفتح كل واحد:</p>
+ <div id="obj"></div>
+ <h3>قواعد الرد (من كتاب Buy-In)</h3>
+ <ul>
+  <li><b>رحّب بالمعترضين.</b> لو محدش اعترض، غالبًا محدش مهتم.</li>
+  <li>رد <b>باحترام</b> حتى لو هو هجومي. الناس هتلاحظ لوحدها.</li>
+  <li>الرد <b>قصير وواضح ومنطقي</b>. المنطق البسيط أقوى من سيل بيانات.</li>
+  <li>جمهورك الحقيقي هو <b>المترددين</b> اللي في النص.</li>
+ </ul>
+ <h3>اعمل ده قبل أي اجتماع (تمارين الـ Workbook)</h3>
+ <ol class="steps">
+  <li><span><b>كن صريح مع نفسك:</b> هل ساهمت في المشكلة دي؟ لو اتذكرت، اعترف واطلب مساعدتهم.</span></li>
+  <li><span><b>سمّي الخسارة:</b> إنت بتطلب من الناس تتخلى عن إيه؟ عادات؟ راحة؟ قولها قبل ما تعرض الحل.</span></li>
+  <li><span><b>حدد حلفاءك.</b></span></li>
+  <li><span><b>جدول Prewiring:</b> الاسم، علاقته، مخاوفه المتوقعة، وطلبك منه.</span></li>
+  <li><span><b>اكتب العرض</b> بخطوات Monroe الخمسة، وبعدين جهّز ردود الاعتراضات.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>ترجم الـ Ops من مصروف لأصل بيجيب إيراد.</span></li>
+  <li><span>الـ Balance sheet لحظة، والـ Income statement فترة، والـ Cash flow حركة الفلوس.</span></li>
+  <li><span>Assets = Liabilities + Equity.</span></li>
+  <li><span>Operating income = Revenue − COGS − Operating expenses.</span></li>
+  <li><span>Y دالة في X: اربط مشروعك بالهدف المالي.</span></li>
+  <li><span>COPQ: داخلي، خارجي، فحص، وقاية. ومشروعك وقاية.</span></li>
+  <li><span>الـ A3 لتطوير الفكرة مش توثيقها. الشمال مشكلة واليمين حل.</span></li>
+  <li><span>5 Whys و Fishbone للسبب، و DARCI للأدوار.</span></li>
+  <li><span>Monroe: Attention، Need، Satisfaction، Visualization، Action.</span></li>
+  <li><span>Prewiring قبل الاجتماع، وخصوصًا مع المعارضين.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">OUTSIDE THE COURSE</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy.</p>
+
+ <h3>١. مثال الشغل الإداري مش مبالغة</h3>
+ <div class="figs"><div><div class="big">70%</div><p>من وقت البياع رايح في حاجات غير البيع، زي الشغل الإداري والتحضير للاجتماعات (Salesforce State of Sales 2024، 5,500 بياع في 27 دولة).</p></div>
+ <div><div class="big">28%</div><p>بس من الأسبوع بيع فعلي، في نسخة 2023 من نفس التقرير.</p></div></div>
+ <p class="ex">Salesforce بتبيع أدوات بتقلل الوقت ده. استخدم الرقم كبداية كلام، وقيس فريقك إنت.</p>
+
+ <h3>٢. الـ COPQ بيوصل لكام؟</h3>
+ <div class="figs"><div><div class="big">~15%</div><p>من المبيعات في المتوسط في شركات <b>التصنيع</b>، ومداه من 5% لـ 35% (Crandall و Julien، مجلة IISE).</p></div></div>
+ <p class="ex">الأرقام دي للمصانع، فمتطبقهاش على شركة خدمات أو SaaS. وفي مصادر كتير، زي ASQ، بتلاقي نفس الأنواع الأربعة تحت اسم Cost of quality.</p>
+
+ <h3>٣. Prewiring له اسم ياباني: Nemawashi</h3>
+ <p>فكرة مرتبطة بثقافة Toyota: تكلم كل شخص متأثر <b>لوحده</b> قبل القرار الرسمي، تجمع اعتراضاته، وتعدّل. والاجتماع بعدها بيأكد قرار اتاخد تقريبًا. والسبب بسيط: اللي يتفاجئ بالاقتراح في الاجتماع ممكن يرفضه لمجرد إنه أول مرة يسمعه.</p>
+
+ <h3>٤. مثال: وكالة Cold email عايزة تشتري أداة تنضيف قوايم</h3>
+ <p>عندها 3 موظفين، كل واحد بيضيّع ساعة في اليوم ينضّف Leads بإيده:</p>
+ <div class="tw"><table><thead><tr><th>البند</th><th>الحسبة</th><th>في السنة</th></tr></thead><tbody>
+  <tr><td>تكلفة المشكلة (Internal failure)</td><td><span class="en">3 × 1h × 260 × $10</span></td><td><span class="en">$7,800</span></td></tr>
+  <tr><td>الأداة هتشيل 70% بس</td><td><span class="en">$7,800 × 70%</span></td><td><span class="en">$5,460</span></td></tr>
+  <tr><td>تكلفة الوقاية</td><td><span class="en">$1,200 + 40h × $10</span></td><td><span class="en">−$1,600</span></td></tr>
+  <tr><td><b>الصافي</b></td><td></td><td><b class="en">$3,860</b></td></tr>
+ </tbody></table></div>
+ <p>والجملة للمدير: "بنصرف وقت قيمته <span class="en">$7,800</span> في السنة على تنضيف يدوي. أداة بـ <span class="en">$1,600</span> أول سنة هترجّعلنا حوالي 546 ساعة. موافق نجرّبها شهر؟"</p>
+ <p class="ex">أرقام افتراضية من عندي. لاحظ: 70% مش 100%، والكلام عن وقت بيرجع مش كاش، والطلب تجربة شهر.</p>
+
+ <h3>٥. أسئلة المدير المالي هيسألها</h3>
+ <ul>
+  <li>ده <b>كاش</b> هيتوفر ولا وقت؟</li>
+  <li>لو نص الافتراضات بس طلعت صح، لسه تستاهل؟</li>
+  <li>هنشوف نتيجة إمتى؟</li>
+  <li>هنعرف إزاي إنها فشلت، ونوقف إمتى؟</li>
+ </ul>
+ <p class="ex">القايمة من عندي.</p>
+ <p class="src"><b>المصادر:</b>
+  <a href="https://www.salesforce.com/news/stories/sales-ai-statistics-2024/">Salesforce: State of Sales 2024</a> ·
+  <a href="https://www.salesforce.com/ap/news/stories/sales-research-2023/">Salesforce: Sales research 2023</a> ·
+  <a href="https://asq.org/quality-resources/cost-of-quality">ASQ: Cost of quality</a> ·
+  <a href="https://iise.org/details.aspx?id=22118">IISE: Measuring the cost of quality</a> ·
+  <a href="https://mag.toyota.co.uk/nemawashi">Toyota UK: Nemawashi</a> ·
+  <a href="https://en.wikipedia.org/wiki/Nemawashi">Wikipedia: Nemawashi</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Assets</dt><dd>كاش وكل حاجة ممكن تتحول لكاش.</dd>
+  <dt>Liabilities</dt><dd>التزامات هتكلّفك في المستقبل.</dd>
+  <dt>Equity</dt><dd>الأصول ناقص الالتزامات.</dd>
+  <dt>Retained earnings</dt><dd>أرباح ما اتوزعتش على المساهمين.</dd>
+  <dt>Liquidity</dt><dd>سهولة تحويل الأصل لكاش.</dd>
+  <dt>D&amp;A</dt><dd>نقص قيمة الأصول الثابتة وغير الملموسة.</dd>
+  <dt>COGS</dt><dd>تكلفة إنتاج المنتج.</dd>
+  <dt>Operating expenses</dt><dd>باقي مصاريف التشغيل.</dd>
+  <dt>Topline revenue</dt><dd>الإيراد قبل أي خصم.</dd>
+  <dt>Working capital</dt><dd>الأصول المتداولة ناقص الالتزامات المتداولة.</dd>
+  <dt>COPQ</dt><dd>تكاليف كانت هتختفي لو كل حاجة مثالية.</dd>
+  <dt>A3</dt><dd>قالب صفحة واحدة لتحليل المشكلة وتطوير الحل.</dd>
+  <dt>5 Whys</dt><dd>تكرار سؤال ليه لحد السبب الجذري.</dd>
+  <dt>Fishbone</dt><dd>رسم بيجمّع الأسباب في 6 أنواع.</dd>
+  <dt>Countermeasure</dt><dd>إجراء بيعالج سبب محدد.</dd>
+  <dt>DARCI</dt><dd>Decision maker، Accountable، Responsible، Consulted، Informed.</dd>
+  <dt>Prewiring</dt><dd>مقابلة الجمهور فرد فرد قبل العرض.</dd>
+ </dl>
+</div></section>
+</main>
+<footer class="band"><div class="in">شرح الدرس السادس من <span class="en">HubSpot Academy Revenue Operations Certification</span>، من النص والسلايدز والـ Workbook، مع قسم بحث خارجي. الجزء المحاسبي تبسيط تعليمي.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],v=id=>parseFloat($(id).value);
+const usd=n=>isFinite(n)?(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US'):'—';
+const on=(ids,f)=>{ids.forEach(i=>$(i).oninput=f);f();};
+function press(sel,b){all(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
+
+const TR=[['Operating income ↑','متقولش "حسّنا الـ Funnel". قول "بنصرف أقل على كل عميل جديد، فالدخل التشغيلي بيزيد".'],['Topline revenue ↑','متقولش "حملة Upsell". قول "إيراد جديد من ناس عندنا بالفعل".'],['Operating expenses ↓','متقولش "رفعنا الإنتاجية". قول "بنكبر من غير ما نعيّن، فمصاريف التشغيل أقل من اللي كنا هندفعه".']];
+function tr(i){$('trB').textContent=TR[i][0];$('trN').textContent=TR[i][1];}
+all('[data-t]').forEach(b=>b.onclick=()=>{press('[data-t]',b);tr(+b.dataset.t);});tr(0);
+
+on(['iR','iC','iO','iT'],()=>{const g=v('iR')-v('iC'),o=g-v('iO'),n=o-v('iT');$('i1').textContent=usd(g);$('i2').textContent=usd(o);$('i3').textContent=usd(n);const s=v('iO')*.1;$('i4').textContent=!isFinite(n)?'دخّل أرقام صحيحة.':o>0?`لو وفّرت 10% من مصاريف التشغيل (⁦${usd(s)}⁩)، الـ Operating income يزيد ${(s/o*100).toFixed(0)}%.`:'الشركة خسرانة تشغيليًا. ابدأ كلامك من المصاريف.';});
+on(['cN','cD','cW'],()=>{const w=v('cW'),c=v('cN')+v('cD')-w;$('c1').textContent=usd(c);$('c2').textContent=!isFinite(c)?'دخّل أرقام صحيحة.':w>0?'الـ Working capital زاد، يعني فلوس اتحبست (مخزون أو فواتير لسه ماتدفعتش)، فالكاش قلّ.':w<0?'الـ Working capital قلّ، يعني فلوس اتفكّت، فالكاش زاد.':'مفيش تغيّر في الـ Working capital.';});
+
+const CT=['Internal failure','External failure','Appraisal','Prevention'];
+const CQ=[['حملة كاملة اتجهزت واتلغت قبل ما تتبعت',0,'الخسارة حصلت قبل ما توصل للعميل.'],['عميل ألغى لأن الـ Onboarding كان غلط، ورجّعنا فلوسه',1,'حصلت بعد البيع، وكمان خسرنا ثقته.'],['موظف بيراجع كل عرض سعر قبل ما يتبعت',2,'فحص بيمنع الغلط يوصل للعميل.'],['تدريب البياعين و Template موحد لعروض السعر',3,'بيمنع الغلط من الأساس.']];let cs=0;
+CQ.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${CT.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])cs++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$('cqScore').textContent=cs+' / '+CQ.length;});$('cqGame').appendChild(d);});
+
+on(['kP','kH','kC','kS','kU'],()=>{const h=v('kP')*v('kH')*260*v('kU')/100,m=h*v('kC'),n=m-v('kS');$('k1').textContent=isFinite(h)?Math.round(h).toLocaleString('en-US'):'—';$('k2').textContent=usd(m);$('k3').textContent=usd(n);$('k4').textContent=isFinite(h)?(h/2600).toFixed(1):'—';$('k5').textContent=!isFinite(n)?'دخّل أرقام صحيحة.':n>=0?'قيمة الوقت لوحدها بتغطي المرتب، قبل أي تحسين في العملية.':`الوقت لوحده مش مغطي المرتب. محتاج تثبت ${usd(-n)} من مصدر تاني، زي تحسين نسب التحويل.`;});
+
+const A=['Background: إيه المشكلة اللي بتحلها؟ ارسمها كقصة. الكورس رسم التسويق بيزعق "دهب!" والمبيعات بترد "دي زبالة".','Current conditions: وضعك الحالي برسوم من بيانات حقيقية. 1,000 Lead في الشهر و15 بس اتكلموا. وتحتها نقط بالخلاصة.','Goals / Targets: نفس الرسم بس بالشكل اللي عايز توصله.','Analysis: إيه سبب الفجوة؟ هنا 5 Whys و Fishbone. دي أهم خانة، وممكن تغيّر الحل اللي كان في دماغك.','Proposed countermeasures: جدول فيه كل سبب برقمه، والحل، والوصف، والفايدة، والناس.','Plan: الجدول الزمني ومين مسؤول عن إيه (DARCI).','Followup: هتقيس النجاح بإيه وكل قد إيه؟ أصغر خانة، بس فيها اللي الإدارة مستنياه: هنشوف نتيجة إمتى.','Initials & dates: توقيع وتاريخ كل حد وافق. كل ما زادوا، الدعم بان أكتر.'];
+const ab=all('.a3 button');function a3(b){ab.forEach(x=>x.setAttribute('aria-pressed',x===b));$('a3N').textContent=A[+b.dataset.a];}ab.forEach(b=>b.onclick=()=>a3(b));a3(ab[0]);
+
+const W=['لأنهم شايفين إن الـ Leads مش مؤهلة.','لأن تعريف "مؤهل" عندهم غير تعريف التسويق.','لأن الفريقين عمرهم ما قعدوا يتفقوا عليه.','لأن كل فريق ليه هدف منفصل، فمحدش محتاج التاني.','لأن الإدارة بتحاسب التسويق على العدد والمبيعات على الإيراد. ده السبب الجذري.'];let wi=0;
+$('whyB').onclick=()=>{if(wi>=W.length)return;const l=document.createElement('li'),s=document.createElement('span');s.textContent=W[wi++];l.appendChild(s);$('whyL').appendChild(l);$('whyB').textContent=wi<W.length?`ليه؟ (${wi+1} من 5)`:'وصلنا للسبب الجذري';$('whyB').disabled=wi===W.length;};
+
+on(['m0','m1','m2','m3','m4'],()=>{const t=[0,1,2,3,4].map(i=>$('m'+i).value.trim());$('mail').textContent=['أهلًا،',...t.filter(Boolean)].join('\n');const w=t.join(' ').split(/\s+/).filter(Boolean).length,miss=['Attention','Need','Satisfaction','Visualization','Action'].filter((_,i)=>!t[i]);$('mailN').textContent=miss.length?'ناقص: '+miss.join('، '):w>90?`${w} كلمة. حاول تختصر.`:`${w} كلمة، والخطوات الخمسة موجودة.`;});
+
+const O=[['إحنا ناجحين، نغيّر ليه؟','اعترف بالنجاح، وقول إنك عايز تكبّره. واشرح الفرق بين النمو الخطي والـ Scale.'],['يعني فريقنا شغله وحش؟','امدح اللي بيعملوه كويس، ووضّح إن المشروع هيدفعه لقدام.'],['طب وده؟ وده؟ وده؟','اشكره على اهتمامه، واعرض عليه ينضم للفريق اللي هيحل النقط دي. مش لازم ترد على كل حاجة.'],['ده قليل أوي / ده كتير أوي','الاتنين بيأكدوا إن التغيير مطلوب. اتفقوا على المبدأ، والتفاصيل بعدين.'],['إنت بتتخلى عن قيمنا','وضّح إن الهدف نخدم العملاء أحسن، مش نهتم بيهم أقل.'],['لو فكرة حلوة، ليه الناس مش بتعملها؟','احكي قصة قصيرة لشركة شبهكم نجحت. الكورس مليان أمثلة.'],['جرّبنا قبل كده ومانفعش','احكي قصص نجاح، ووضّح الموارد اللي هتخلي المرة دي مختلفة.'],['هندرّب الناس إزاي؟','جهّز خطة تدريب. الـ Workbook بيقترح كورسات HubSpot Academy المجانية.'],['خطة حلوة بس مش وقتها','التأجيل بيضيّع الحماس. وافق إن كتر التغييرات صعب، واقترح مراجعة المبادرات الأقل نتيجة.'],['فاهمين المشكلة بس ده مش هينفع عندنا','وريهم الأجزاء المتفصلة على شركتكم في الـ A3.']];
+O.forEach((o,i)=>{const d=document.createElement('details');d.className='ob';d.innerHTML=`<summary>${i+1}. ${o[0]}</summary><p>${o[1]}</p>`;$('obj').appendChild(d);});
+
+const Q=[
+['أنهي قايمة بتوري وضع الشركة في لحظة واحدة؟',['Income statement','Balance sheet','Cash flow statement','A3'],1,'الـ Income statement بتغطي فترة، والـ Balance sheet لحظة.'],
+['المعادلة الأساسية في المحاسبة:',['Revenue = COGS + Equity','Assets = Liabilities + Equity','Equity = Assets + Liabilities','Cash = Revenue − Taxes'],1,'ولازم الطرفين يتساووا.'],
+['إيراد 500K، و COGS بـ 200K، ومصاريف تشغيل 220K. الـ Operating income:',['300K','280K','80K','120K'],2,'500 − 200 = 300 (Gross profit)، ناقص 220 = 80.'],
+['ليه بنضيف D&A في الـ Operating cash flow؟',['لأنها إيراد','لأنها مش فلوس خرجت فعلًا','لأنها ضريبة','لأنها قرض'],1,'نقص قيمة على الورق، فبنرجّعه.'],
+['منتج وصل للعميل بمقاس غلط واتعمل من جديد. ده:',['Internal failure','External failure','Appraisal','Prevention'],1,'حصل بعد ما العميل اشترى.'],
+['أحسن خانة تعرض فيها تكلفة مشروعك في الـ COPQ:',['Internal failure','External failure','Appraisal','Prevention'],3,'مصروف بيقلل المصاريف التانية.'],
+['أشهر غلطة في استخدام الـ A3:',['كتر الرسوم','إنك تملاه بحل مقرره من الأول','إنك تكتبه بإيدك','كتر التوقيعات'],1,'الـ A3 لتطوير الفكرة مش توثيقها.'],
+['في DARCI، مين الـ Accountable؟',['كل اللي بينفّذوا','اللي بيتحاسب على نجاح المشروع','اللي بناخد رأيهم','صاحب الفيتو'],1,'والفيتو للـ Decision maker.'],
+['ترتيب Monroe الصح:',['Need, Attention, Action, Satisfaction, Visualization','Attention, Need, Satisfaction, Visualization, Action','Attention, Satisfaction, Need, Action, Visualization','Action, Need, Attention, Visualization, Satisfaction'],1,'والطلب المحدد دايمًا في الآخر.'],
+['Prewiring معناها:',['تجهيز الكهربا والشاشة','مقابلة الحضور فرد فرد قبل العرض','إرسال العرض بعد الاجتماع','التدريب قدام المراية'],1,'عشان تحل الاعتراضات قبل الاجتماع.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button>${o}</button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+
+</body>
+</html>
