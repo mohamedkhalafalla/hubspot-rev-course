@@ -12,6 +12,7 @@ L=[ # file, out, title, one line, tools
  ('lesson6-communicating-value','lesson-6','إقناع الإدارة','تترجم شغل الـ RevOps للغة الفلوس اللي الإدارة بتفهمها.','حاسبة Business case'),
  ('lesson7-team-structure','lesson-7','هيكلة الفريق','تكسر الـ Silos وترتب الفرق حوالين رحلة العميل.','رسم هيكل، وحاسبة تكلفة التنسيق'),
  ('lesson8-hiring','lesson-8','توظيف الفريق','تعرف محتاج مين، وتختبره إزاي قبل ما توظفه.','مربع المرشحين، وبطاقة تقييم'),
+ ('lesson9-evaluating','lesson-9','التقييم والتحسين','من رؤية 3 سنين لأولويات النهارده، وتراجع إيه كل ربع.','لاقي الفجوة، وترتيب RICE'),
 ]
 HEX={'#1d2bd8':'#00273C','#d9480f':'#FF660F','#2f9e5a':'#16ECED','#d0453a':'#FF660F','#14110f':'#00273C','#5b5866':'#48606E','#ffb38f':'#16ECED','#ff8a50':'#FF660F','#ffcfb8':'#16ECED','#d6d9ff':'#D2FFFF','#e8e9ff':'#D2FFFF',
  '#f1f2f6':'#EFFCFD','#dcdde6':'#D3E1E6','#eef0ff':'#D2FFFF','#fff3ec':'#FDEEE5','#fff8f3':'#FAD9C6','#e3f6ea':'#D2FFFF','#fde8e6':'#FAD9C6','#6f78e8':'#0A3A55','#c9cdf7':'#D2FFFF','#e9ebf5':'#D2FFFF','#b9c0ff':'#D2FFFF','#7e88ff':'#16ECED','#0e1470':'#00273C','#ff6b4a':'#FF660F'}
@@ -21,7 +22,8 @@ def brand(t):
     t=re.sub(r'<link[^>]*fonts\.g[^>]*>\s*','',t); t=re.sub(r'<meta name="claude:[^>]*>\s*','',t)
     t=re.sub('[\U0001F000-\U0001FAFF\u2600-\u26FF\u2B50\u2705\u274C]\uFE0F?\u200D?[\u2640\u2642]?\uFE0F? ?','',t)
     t=re.sub(r'(?<![\u0600-\u06FF])و(<b>|<span class="en">)?(?=[A-Za-z])',r'و \1',t)
-    return t.replace('"IBM Plex Sans Arabic"','Cairo').replace("'IBM Plex Sans Arabic'",'Cairo').replace('"Inter"','Cairo').replace('Inter','Cairo').replace('color-scheme:light dark','color-scheme:light')
+    t=re.sub(r'\bInter\b(?=\s*[,;:"\'}&])','Cairo',t)
+    return t.replace('"IBM Plex Sans Arabic"','Cairo').replace("'IBM Plex Sans Arabic'",'Cairo').replace('"Inter"','Cairo').replace('color-scheme:light dark','color-scheme:light')
 def head(title,desc,path):
     e=html.escape
     return f'''<meta name="description" content="{e(desc)}">
@@ -39,7 +41,7 @@ FOOT=f'''<footer class="band stage"><div class="in"><a class="brand" href="./"><
 def pager(i):
     def a(j,cls,lab):
         if j<0: return '<a href="./"><small>البداية</small><b>كل الدروس</b></a>'
-        if j>=len(L): return '<a class="n" href="summary.html#l9"><small>التالي: الدرس 9</small><b>ملخص التقييم والتحسين</b></a>'
+        if j>=len(L): return '<a class="n" href="summary.html"><small>خلصت الدروس</small><b>راجع الملخص الكامل</b></a>'
         return f'<a class="{cls}" href="{L[j][1]}.html"><small>{lab}: الدرس {j+1}</small><b>{L[j][2]}</b></a>'
     return f'<section class="band" aria-label="التنقل بين الدروس"><div class="pager">{a(i-1,"p","السابق")}{a(i+1,"n","التالي")}</div></section>\n'
 def page(src,out,title,desc,pg):
@@ -58,7 +60,6 @@ p=D/'summary.html'; t=p.read_text('utf8')
 t=t.replace('، من الملفات اللي على الديسكتوب (التسعة دروس والـ Workbook)','، التسعة دروس والـ Workbook').replace('التعريف اللي هتقابله في الامتحان:','التعريف:')
 p.write_text(t,'utf8')
 cards=''.join(f'<a class="cell{" big" if i==0 else ""}" href="{o}.html"><span class="no">{i+1}</span><h3>{t}</h3><p>{d}</p><span class="tl">{x}</span></a>' for i,(s,o,t,d,x) in enumerate(L))
-cards+='<a class="cell soon" href="summary.html#l9"><span class="no">9</span><h3>التقييم والتحسين</h3><p>إزاي تراجع استراتيجيتك وتحسنها كل ربع سنة.</p><span class="tl">ملخص دلوقتي، والشرح الكامل قريب</span></a>'
 desc='شرح كورس Revenue Operations من HubSpot Academy بالمصري، درس بدرس، بحاسبات وتمارين وأسئلة.'
 (D/'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,7 +89,7 @@ h2{{font-size:clamp(28px,4vw,44px);margin:0 0 8px}}.sub{{color:var(--soft);font-
 <h1>كورس الـ RevOps من HubSpot، <b>بالمصري</b></h1>
 <p class="lead">كل درس مشروح بعمق، ومعاه حاسبات تجربها بأرقام شركتك، وأسئلة تختبر بيها نفسك، وأمثلة من برّه الكورس.</p>
 <div class="ct"><a class="pillb" href="lesson-1.html">ابدأ بالدرس الأول</a><a class="pillb ghost" href="summary.html">الملخص في صفحة واحدة</a></div>
-<div class="nums"><div><b>8</b><span>دروس كاملة</span></div><div><b>80</b><span>سؤال تدريب</span></div><div><b>0</b><span>تسجيل أو دفع</span></div></div>
+<div class="nums"><div><b>9</b><span>دروس كاملة</span></div><div><b>90</b><span>سؤال تدريب</span></div><div><b>0</b><span>تسجيل أو دفع</span></div></div>
 </div></header>
 <main><section class="band" id="lessons"><div class="in"><h2>الدروس بالترتيب</h2><p class="sub">كل درس مبني على اللي قبله، بس تقدر تدخل على اللي محتاجه دلوقتي.</p>
 <div class="bento">{cards}<a class="cell sumc" href="summary.html"><span class="no">+</span><h3>الملخص الكامل</h3><p>التسعة دروس في صفحة واحدة، للمراجعة قبل الامتحان.</p><span class="tl">حاسبات، وقاموس مصطلحات</span></a></div></div></section>

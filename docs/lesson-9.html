@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس 9: التقييم والتحسين | Grow With Khalaf</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#00273C;--soft:#48606E;--blue:#00273C;--band:#00273C;--grey:#EFFCFD;--line:#D3E1E6;--hot:#FF660F;--good:#16ECED}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,"Cairo",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.read{max-width:780px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.25;margin:0 0 6px;font-weight:700}
+h3{font-size:20px;margin:30px 0 6px;color:var(--blue)}
+h4{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.en{font-family:Cairo,sans-serif;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.lead{font-size:19px;color:var(--soft);margin-bottom:22px}
+header.band{background:var(--band);color:#fff}
+header .lead{color:#D2FFFF}
+.kicker{font:600 14px Cairo,sans-serif;letter-spacing:.06em;color:#16ECED;margin-bottom:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.def{background:#fff;color:#00273C;border-radius:10px;padding:16px 18px;font-size:18px}
+.def b{color:#00273C}
+.deal{display:grid;gap:10px}
+.deal .side{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:14px 16px}
+.deal .side h4{color:#16ECED;margin-bottom:4px}
+.deal .side p{margin:0;color:#D2FFFF;font-size:16px}
+.deal .mid{text-align:center;font:600 15px Cairo,sans-serif;color:#D2FFFF}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--grey)}
+section.band:nth-of-type(even){background:var(--grey)}
+.vids{font:14px/1.6 Cairo,sans-serif;color:var(--soft);text-align:left;margin:2px 0 8px}
+.sum{border-inline-start:4px solid var(--blue);padding:10px 16px;background:#D2FFFF;border-radius:4px;margin:14px 0 18px}
+.warn{border-inline-start:4px solid var(--hot);padding:10px 16px;background:#FDEEE5;border-radius:4px;margin:14px 0}
+.quote{border-inline-start:3px solid var(--line);padding:4px 16px;margin:14px 0;color:var(--soft)}
+.quote b{color:var(--ink)}
+.steps{display:grid;gap:8px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font:600 14px Cairo,sans-serif;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0 16px}
+.cols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+section.band:nth-of-type(odd) .cols>div{background:var(--grey);border-color:transparent}
+.cols p{font-size:16px;margin:0}
+.ex{color:var(--soft);font-size:16px}
+.big{font:600 clamp(30px,4.4vw,46px)/1.1 Cairo,sans-serif;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px;margin:14px 0 18px}
+.figs p{font-size:15px;color:var(--soft);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:14px 0 18px}
+.funnel div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.funnel i{display:block;height:28px;background:var(--blue);border-radius:4px;color:#fff;font:600 13px/28px Cairo,sans-serif;padding-inline:8px;font-style:normal;white-space:nowrap}
+.formula{font:600 17px/1.6 Cairo,sans-serif;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:10px 0 14px}
+.slatext{background:var(--band);color:#fff;border-radius:10px;padding:16px 18px;font-size:18px;margin:12px 0 16px}
+.slatext b{color:#16ECED}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:15px;font-weight:600}
+input[type=number],input[type=text]{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;direction:ltr;text-align:left;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{background:var(--band);color:#fff;border-radius:12px;padding:20px}
+.out .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff33;font-size:16px}
+.out .row:last-child{border:0}
+.out b{font:600 20px Cairo,sans-serif}
+.out .sla{margin-top:12px;background:#fff;color:#00273C;padding:12px 14px;border-radius:8px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 18px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:600}
+.tw{overflow-x:auto}
+.matrix{display:grid;grid-template-columns:8em repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.matrix>div{padding:12px;border-radius:8px;font-size:15px}
+.matrix .h{font-weight:600;color:var(--soft);background:none;padding:6px 12px}
+.matrix button{all:unset;cursor:pointer;display:block;padding:12px;border-radius:8px;font-size:15px;min-height:44px;background:var(--bg);border:1px solid var(--line)}
+.matrix button[aria-pressed=true]{outline:3px solid var(--hot)}
+.matrix .g1{background:#00273C;color:#fff;border:0}
+.matrix .g2{background:#0A3A55;color:#fff;border:0}
+.matrix .g3{background:#D2FFFF;border:0}
+.matrix .p{background:var(--grey)}
+#mxNote{min-height:3.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tabs button{font:15px Cairo,sans-serif;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+svg text{font-family:Cairo,sans-serif}
+.concern{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.concern>h3{margin-top:0}
+.tag{display:inline-block;font:600 13px Cairo,sans-serif;background:var(--hot);color:#fff;border-radius:999px;padding:2px 10px;margin-inline-end:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:start;font:16px Cairo,sans-serif;padding:10px 14px;min-height:44px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--grey);color:var(--ink);cursor:pointer}
+.q button.ok{background:#D2FFFF;border-color:#16ECED}
+.q button.no{background:#FAD9C6;border-color:#FF660F}
+.q .why{display:none;font-size:15px;color:var(--soft);margin-top:6px}
+.q.done .why{display:block}
+#score{font:600 18px Cairo,sans-serif;color:var(--blue)}
+.ext{background:#FAD9C6}
+section.ext.band{background:#FAD9C6}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--blue)}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 16px;margin:0}
+dt{font:600 15px Cairo,sans-serif;direction:ltr;text-align:right}
+dd{margin:0;font-size:16px}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{text-align:start;margin-top:8px}.matrix{grid-template-columns:5.5em repeat(2,minmax(0,1fr))}}
+footer{font-size:14px;color:var(--soft)}
+.q .tabs button{display:inline-block;width:auto;margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{flex:none}
+.tabs button:disabled{opacity:.5;cursor:default}
+#ddT tbody tr:hover{background:var(--grey)}
+textarea{font:16px/1.7 Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.a3{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:2px solid var(--ink);border-radius:8px;padding:8px;margin:14px 0}
+.a3>div{display:flex;flex-direction:column;gap:8px}
+.a3 button{flex:1;min-height:56px;font:600 15px Cairo,sans-serif;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.a3 .sig{flex:none;min-height:44px;border-style:dashed}
+.a3 button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fish{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fish>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.fish p{font-size:15px;margin:0}
+.fish .head{grid-column:1/-1;background:var(--band);color:#fff;text-align:center;font-weight:600;border:0}
+@media(max-width:600px){.fish{grid-template-columns:1fr 1fr}.a3 button{font-size:13px;padding:8px}}
+.ob{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.ob summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.ob p{padding:0 16px 14px;margin:0}
+.ladder{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+.ladder>div{flex:1;background:var(--band);color:#fff;border-radius:8px;padding:12px;text-align:center}
+.ladder b{display:block;font:700 24px Cairo,sans-serif}.ladder span{font-size:14px}
+.ladder i{align-self:center;font:700 20px Cairo,sans-serif;color:var(--hot)}
+.org{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;background:var(--bg)}
+.lv{display:flex;gap:28px;justify-content:center}.lv+.lv,.bar+.lv{margin-top:14px}.lv.ok{gap:6px}
+.bx{flex:1;border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center;font-size:15px;font-weight:600;background:#D2FFFF;color:var(--ink);min-width:0}
+.bx.top{background:var(--band);color:#fff;border:0}.bx.rv{background:var(--blue);color:#fff}
+.bar{margin-top:14px;border:2px solid var(--blue);border-radius:8px;text-align:center;padding:8px;font-weight:600;color:var(--blue)}
+.bar.bad{border:2px dashed var(--hot);color:var(--hot)}.bar.dash{border-style:dotted}
+@media(max-width:600px){.ladder{flex-direction:column}.ladder i{transform:rotate(90deg)}.lv{gap:10px}.bx{font-size:12px;padding:10px 3px}}
+select{font:16px Cairo,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#sc8 select{min-width:76px;padding:8px}
+.gs{font:600 16px Cairo,sans-serif;color:var(--blue)}
+.quadw{max-width:780px}
+.quad{display:grid;grid-template-columns:7em 1fr 1fr;gap:8px;margin:14px 0}
+.ax{font-size:15px;font-weight:600;color:var(--soft);align-self:center;text-align:center}
+.qc{min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:15px Cairo,sans-serif}
+.qc.bad{border:2px dashed var(--hot)}
+.qc i{width:22px;height:22px;border-radius:50%;background:#fff;align-self:center;visibility:hidden}
+.qc.on{background:var(--band);color:#fff}.qc.on i{visibility:visible}
+.vb{display:grid;gap:8px;margin:14px 0 18px}
+.vb>div{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.vb i{height:22px;background:var(--blue);border-radius:4px}.vb b{font:600 16px Cairo,sans-serif;direction:ltr}
+@media(max-width:600px){#sc8 select{min-width:0;font-size:14px;padding:6px 4px}#sc8 th,#sc8 td{padding:8px 3px;font-size:14px}.quad{grid-template-columns:4.2em 1fr 1fr;gap:6px}.ax{font-size:13px}.qc{font-size:13px;padding:8px;min-height:96px}.vb>div{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+input.ar{direction:rtl!important;text-align:right!important}
+#sc1 select,#pr select{min-width:64px;padding:8px}
+#wheel{display:block;width:min(100%,400px);margin-inline:auto}
+@media(max-width:600px){#pr th,#pr td{padding:8px 4px;font-size:14px}#pr select{min-width:0;padding:6px 4px}}
+#gp input,#st input[type=number]{min-width:70px;max-width:120px;padding:8px}
+#rc input{min-width:62px;max-width:90px;padding:8px}
+@media(max-width:600px){#gp th,#gp td,#st th,#st td{padding:8px 4px;font-size:14px}#gp input,#st input[type=number]{min-width:0;width:64px;padding:6px}#rc th,#rc td{padding:8px 4px;font-size:14px}}
+</style>
+<meta name="description" content="من رؤية 3 سنين لأولويات النهارده، وتراجع إيه كل ربع.">
+<meta property="og:type" content="article"><meta property="og:title" content="الدرس 9: التقييم والتحسين"><meta property="og:description" content="من رؤية 3 سنين لأولويات النهارده، وتراجع إيه كل ربع.">
+<meta property="og:url" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/lesson-9.html"><meta property="og:image" content="https://mohamedkhalafalla.github.io/hubspot-rev-course/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00273C"><link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body>
+<div class="topbar"><div class="tin"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a><a class="pillb" href="./">كل الدروس</a></div></div>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="kicker">HubSpot Rev Course · الدرس 9</div>
+   <h1>قيّم وحسّن: الـ RevOps دايرة مش مشروع بيخلص</h1>
+   <p class="lead" style="margin-bottom:4px" dir="ltr">Evaluating and Iterating Your RevOps Strategy</p>
+   <p class="lead">بنيت الأنظمة والفريق. دلوقتي إزاي تعرف إنك ماشي صح، وتعمل إيه بكرة الصبح؟</p>
+   <div class="def"><b>أساس الدرس:</b> اجمع بيانات، وصّل الفرص للإدارة، وحّد الفرق على نفس الأرقام. <b>وكرّر.</b></div>
+  </div>
+  <div class="deal" aria-label="محاور الدرس الأربعة">
+   <div class="side"><h4>الدايرة</h4><p>3 عناصر أساسية بتتكرر طول الوقت.</p></div>
+   <div class="side"><h4>الاختيار</h4><p>فرص كتير؟ ابدأ باللي تقدر تقيسه.</p></div>
+   <div class="side"><h4>الترجمة</h4><p>من رؤية 3 سنين، لهدف ربع سنة، لمهمة النهارده.</p></div>
+   <div class="side"><h4>التركيز</h4><p>3 أولويات في اليوم، وقايمة حاجات توقفها.</p></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="أقسام الصفحة"><div class="scroll">
+ <a href="#loop">الدايرة</a><a href="#gap">لاقي الفجوة</a><a href="#pick">تبدأ بإيه</a><a href="#sales">البيع الأول</a><a href="#watch">راقب العميل</a><a href="#time">العائد بياخد وقت</a><a href="#goals">من الرؤية للهدف</a><a href="#daily">أولويات اليوم</a><a href="#stop">Stop doing</a><a href="#work">التطبيق</a><a href="#course">الكورس كله</a><a href="#recap">الخلاصة</a><a href="#quiz">اختبر نفسك</a><a href="#outside">برّه الكورس</a><a href="#glossary">المصطلحات</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="loop"><div class="in read">
+ <h2>3 عناصر في أي استراتيجية RevOps</h2>
+ <p class="vids">Video 1: Improving Your RevOps Strategy</p>
+ <ol class="steps">
+  <li><span><b>أنظمة تجمع البيانات</b> اللي بتكشف فرص النمو.</span></li>
+  <li><span><b>توصيل الفرص للإدارة</b>، والالتزام بخطة.</span></li>
+  <li><span><b>توحيد الفرق</b> على مقاييس وأهداف مشتركة بتخدم الخطة.</span></li>
+ </ol>
+ <p>أول ما الفرق تبدأ تنفذ، البيانات الجديدة بتكشف فرص جديدة، فترجع لرقم 1. <b>العناصر التلاتة دول ملخص الكورس كله</b>، فلو هتفتكر حاجة واحدة من الدرس، افتكرهم بالترتيب.</p>
+ <h3>كل عنصر جه منين؟</h3>
+ <div class="tw"><table><thead><tr><th>العنصر</th><th>الدروس اللي شرحته</th><th>لو ناقص</th></tr></thead><tbody>
+  <tr><td><b>البيانات</b></td><td>1 و 2 و 5</td><td>بتقرر بالإحساس</td></tr>
+  <tr><td><b>التوصيل</b></td><td>6</td><td>فكرة ممتازة من غير ميزانية</td></tr>
+  <tr><td><b>التوحيد</b></td><td>3 و 4 و 7 و 8</td><td>كل فريق ينفذ خطة مختلفة</td></tr>
+ </tbody></table></div>
+ <p class="ex">الربط بالدروس من عندي.</p>
+</div></section>
+
+<section class="band" id="gap"><div class="in">
+ <div class="read"><h2>لاقي الفجوة، وارجع منها بالعكس</h2>
+ <p>نصيحة <b>Lyndon Brathwaite</b>: تابع التحويلات <b>لحد الإيراد</b>. لو النتيجة مش كويسة، فيه فجوة في مكان ما في الطريق. اكتب أرقامك، والهدف بتاعك لكل خطوة:</p></div>
+ <div class="tw"><table id="gp"><thead><tr><th>الخطوة</th><th>دلوقتي (%)</th><th>الهدف (%)</th><th>لو وصلت للهدف</th></tr></thead><tbody></tbody></table></div>
+ <div class="sum read" id="gpN" aria-live="polite"></div>
+ <p class="ex read">الأرقام مثال من عندي. عمود "لو وصلت للهدف" = زيادة الإيراد لو صلّحت الخطوة دي بس وثبّت الباقي.</p>
+ <div class="read"><h3>وبعدين اسأل ليه</h3>
+ <ol class="steps">
+  <li><span>أنهي هدف اللي ماتحققش؟</span></li>
+  <li><span>أنهي خطوة قبله نزلت؟</span></li>
+  <li><span><b>اسأل العملاء:</b> ممكن تحتاج Focus group مع التسويق.</span></li>
+  <li><span><b>اسأل الفريق:</b> دي اللي بننساها، وغالبًا الإجابة عندهم.</span></li>
+  <li><span>عدّل حاجة، وقيس تاني.</span></li>
+ </ol>
+ <div class="quote">فكرة <b>Jasmine Powers</b>: لما تقفل الفجوة، ويبان بعدها إن المبيعات زادت أو العملاء بطلوا يمشوا، الناس ساعتها بتفهم ليه كانوا محتاجينك.</div></div>
+</div></section>
+
+<section class="band" id="pick"><div class="in read">
+ <h2>فرص كتير؟ ابدأ باللي تقدر تقيسه</h2>
+ <p class="vids">Video 2: Turning Opportunities Into Goals</p>
+ <p>في الأول هتلاقي عشرات الحاجات تتصلّح. لو الأولوية واضحة من أهداف الشركة، خلاص. لو <b>كلهم مهمين بنفس الدرجة</b>، ابدأ بالمشكلة اللي ليها رقم، لأن الرقم بيدي هدف واضح وتقدم بيتشاف.</p>
+ <h3>احتكاك ليه رقم</h3>
+ <div class="cols">
+  <div><h4>التسويق</h4><p>كام كليك لحد ما يبعت فورم التواصل؟ وكام % بيسيبوه في النص؟</p></div>
+  <div><h4>المبيعات</h4><p>الصفقة بتاخد كام يوم؟ وواقفة قد إيه في مراجعة العقد أو القانوني؟</p></div>
+  <div><h4>نجاح العملاء</h4><p>بنرد في قد إيه؟ والعميل بيستخدم المنتج قد إيه؟</p></div>
+ </div>
+ <h3>هدف واضح ولا كلام عام؟</h3>
+ <div id="mGame"></div><p id="mScore" class="gs"></p>
+ <p class="ex">المواقف من عندي.</p>
+</div></section>
+
+<section class="band" id="sales"><div class="in read">
+ <h2>مهما كانت الفرص، عينك على عملية البيع</h2>
+ <p>السلايد بتقولها صريحة: الأولوية الأولى تحسين <b>الـ Sales process</b>. الشركة محتاجة إيراد ثابت عشان تفضل شغالة، والإيراد بييجي من هناك.</p>
+ <div class="cols">
+  <div><h4>الأول</h4><p>Pipeline تقدر تتوقعه، وقيادة قوية على الفريق ده.</p></div>
+  <div><h4>بعدها</h4><p>ابتكر في نجاح العملاء، وحلقات الـ Feedback، والتوسعة مع العملاء الحاليين.</p></div>
+ </div>
+ <p>رأي <b>Jen Spencer</b> إن الـ Pipeline الثابت ده هو <b>الحد الأدنى</b>، ومن غيره الشركة مش هتكمل. ولما عملية البيع تمشي بسلاسة، هيبقى عندك وقت أكتر لتجربة العميل.</p>
+ <h3>ولما الماكينة تشتغل لوحدها؟</h3>
+ <p>هتوصل لمرحلة الدنيا ماشية فيها بسلاسة. ساعتها تنقل تركيزك من <b>حل المشاكل</b> لـ<b>البحث عن فرص</b>: سوق جديد؟ شريحة عملاء تانية؟ وكل فرصة هتيجي بمشاكلها، فتلف الدايرة من الأول.</p>
+</div></section>
+
+<section class="band" id="watch"><div class="in read">
+ <h2>راقب تغيّر سلوك العميل قبل ما يفاجئك</h2>
+ <p>متستناش المشكلة. تغيّر سلوك العملاء النهارده بيقولك الشركة هتحتاج إيه بكرة، ودي معلومة الإدارة لازم تسمعها.</p>
+ <div class="figs"><div><div class="big">12 شهر</div><p>أقصى مدة بين كل رسم لرحلة العميل والتاني، بنصيحة Sarah Doughty.</p></div></div>
+ <p>ليه؟ لو بتكبر، احتياجات كل شريحة بتتغير، والمنتج نفسه بيتغير. الرحلة اللي رسمتها السنة اللي فاتت ممكن تبقى بتوصف شركة تانية.</p>
+ <h3>علامات تستاهل تبلّغ بيها</h3>
+ <ul>
+  <li>أسئلة جديدة بتتكرر في مكالمات البيع.</li>
+  <li>شريحة بدأت تلغي أكتر من الباقي.</li>
+  <li>العملاء بيستخدموا المنتج بطريقة ماخططتش لها.</li>
+  <li>مدة القرار طالت، أو دخل فيها ناس جداد.</li>
+ </ul>
+ <p class="ex">العلامات أمثلة من عندي.</p>
+</div></section>
+
+<section class="band" id="time"><div class="in">
+ <div class="read"><h2>العائد بياخد وقت، وده طبيعي</h2>
+ <p>من كلام <b>Doug Davidoff</b>: الـ RevOps استثمار من <b>سنة لـ 3 سنين</b>. والهدف إن بعد 18 شهر الشغل يبقى <b>أسهل</b>. أغلب الشركات بيحصل لها العكس.</p>
+ <p>زي ميزانية التسويق بالظبط: بتدفع كل شهر، والفلوس بترجع بعدها بشهور. جرّب:</p></div>
+ <div class="calc">
+  <div>
+   <div class="field"><label for="p1">تكلفة الـ RevOps في الشهر ($)</label><input type="number" id="p1" value="4000"></div>
+   <div class="field"><label for="p2">كام شهر قبل ما الأثر يبدأ</label><input type="number" id="p2" value="4"></div>
+   <div class="field"><label for="p3">الربح الزيادة في الشهر بعد ما يبدأ ($)</label><input type="number" id="p3" value="6000"></div>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="row"><span>أقصى مبلغ مدفوع قبل العائد</span><b id="r1"></b></div>
+   <div class="row"><span>بترجع فلوسك في الشهر</span><b id="r2"></b></div>
+   <div class="row"><span>الصافي بعد 18 شهر</span><b id="r3"></b></div>
+   <div class="sla" id="r4"></div>
+  </div>
+ </div>
+ <p class="ex read">حساب مبسط من عندي: الأثر بيبدأ مرة واحدة ويفضل ثابت. في الحقيقة بيزيد بالتدريج.</p>
+ <div class="read"><h3>أول علامات إن الموضوع شغال</h3>
+ <div class="cols"><div><h4>تكلفة الـ Lead</h4><p>بتقل</p></div><div><h4>التحويلات</h4><p>بتزيد</p></div><div><h4>LTV</h4><p>بيزيد</p></div></div>
+ <div class="sum">قول ده للإدارة <b>من أول يوم</b>. لو وعدت بنتيجة في شهر، هتبان فاشل وإنت ماشي صح.</div></div>
+</div></section>
+
+<section class="band" id="goals"><div class="in read">
+ <h2>من رؤية 3 سنين لهدف الربع ده</h2>
+ <p>صعب تشوف العلاقة بين شغل النهارده وهدف بعد 18 شهر. الحل: أهداف قصيرة فوق بعضها لحد ما توصل.</p>
+ <div class="vb">
+  <div><span>3 سنين</span><i style="width:100%"></i><b></b></div>
+  <div><span>سنة</span><i style="width:72%"></i><b></b></div>
+  <div><span>ربع سنة</span><i style="width:44%"></i><b></b></div>
+  <div><span>النهارده</span><i style="width:16%"></i><b></b></div>
+ </div>
+ <p>طريقة شركة <b>Jen Spencer</b>: أهداف سنوية وأهداف 3 سنين، وبعدها تتكسر لـ <b>Quarterly rocks</b>، يعني الحاجات الكبيرة القليلة للربع ده.</p>
+ <div class="warn"><b>الفخ:</b> تكتب هدف 3 سنين وتستنى السنة التالتة عشان تبدأ فيه. لازم تبدأ قبلها بكتير.</div>
+ <p>وفيه فايدة تانية: لما القادة يسألوا "إيه اللي واقف في طريق الهدف ده؟"، <b>الاحتكاك بيبان لوحده</b>. وبعدها كل فريق ياخد جزء ويشتغل عليه بالتفصيل.</p>
+</div></section>
+
+<section class="band" id="daily"><div class="in read">
+ <h2>3 أولويات كل يوم الصبح</h2>
+ <p class="vids">Video 3: Establishing Daily Priorities</p>
+ <p>نظام فريق <b>Chloe Barritault</b>:</p>
+ <ol class="steps">
+  <li><span>كل يوم الصبح، حدد <b>3 حاجات</b> هتخلص آخر اليوم.</span></li>
+  <li><span>ابعتهم للـ CEO والفرق اللي شغالة معاكم.</span></li>
+  <li><span>جه طلب مستعجل؟ العب لعبة <b>المقايضة</b>: ده يدخل مكان مين من التلاتة؟</span></li>
+  <li><span>قول "لأ" كل ما تقدر، عشان المشاريع الكبيرة تتحرك.</span></li>
+ </ol>
+ <h3>جرّب المقايضة</h3>
+ <div class="field"><label for="d1">أولوية 1</label><input class="ar" type="text" id="d1" value="تنظيف بيانات العملاء قبل تقرير الربع"></div>
+ <div class="field"><label for="d2">أولوية 2</label><input class="ar" type="text" id="d2" value="ربط الفورم بالـ CRM"></div>
+ <div class="field"><label for="d3">أولوية 3</label><input class="ar" type="text" id="d3" value="مراجعة مرحلة العقود مع القانوني"></div>
+ <div class="field"><label for="d4">طلب جديد دخل عليك</label><input class="ar" type="text" id="d4" value="تقرير لمدير المبيعات"></div>
+ <div class="field"><label for="d5">يدخل مكان مين؟</label><select id="d5"><option value="0">ولا واحدة، يستنى لبكرة</option><option value="1">أولوية 1</option><option value="2">أولوية 2</option><option value="3">أولوية 3</option></select></div>
+ <div class="sum" id="dN" aria-live="polite"></div>
+ <p class="ex">صيغة الرد من عندي. اللي بتكتبه مش بيتحفظ.</p>
+</div></section>
+
+<section class="band" id="stop"><div class="in">
+ <div class="read"><h2>اعمل Stop-doing list</h2>
+ <p>نصيحة وصلت لـ <b>Doug Davidoff</b> وفضلت معاه: بدل الـ To-do list، اعمل قايمة <b>حاجات هتبطلها</b>. أقصر بكتير، وأقوى بكتير. والقاعدة بسيطة: مهمة يومية مش بتخدم الرؤية؟ لاقي طريقة تشيلها.</p>
+ <p>علّم على اللي ممكن توقفه، وعدّل الساعات:</p></div>
+ <div class="tw"><table id="st"><thead><tr><th>أوقفها؟</th><th>المهمة</th><th>ساعات في الأسبوع</th></tr></thead><tbody></tbody></table></div>
+ <div class="figs"><div><div class="big" id="stH"></div><p>ساعة ترجعلك في السنة</p></div></div>
+ <div class="sum read" id="stN" aria-live="polite"></div>
+ <p class="ex read">المهام أمثلة من عندي، والحساب على 50 أسبوع. قبل ما توقف تقرير، اسأل مين بيستخدمه.</p>
+ <div class="read"><h3>وابدأ بأي حاجة</h3>
+ <p>رأي <b>Jasmine Powers</b> في سؤال "أبدأ بإيه؟": اعمل حاجة وطلّعها. زي الـ <b>MVP</b>: شوفها شغالة إزاي، وحسّنها. ومن كلام <b>Asia Corbett</b>: الشغلانة صعبة بس ممتعة، وكل ما تتكلم عن اللي بتعمله، الناس بتفهم إنك <b>مساعد مش عائق</b>.</p></div>
+</div></section>
+
+<section class="band" id="work"><div class="in read">
+ <h2>التطبيق: خطة 12 شهر</h2>
+ <p>آخر تمرين في الـ Workbook. أسئلته:</p>
+ <ol class="steps">
+  <li><span>إيه الرؤية البعيدة اللي الـ RevOps هيساعد فيها؟</span></li>
+  <li><span>إيه التقدم المطلوب في 12 شهر؟ وهتقيسه إزاي؟ والنجاح شكله إيه؟</span></li>
+  <li><span>قسّمه على 4 أرباع.</span></li>
+  <li><span>عشان أهداف الربع ده، أولوياتك اليومية إيه؟</span></li>
+  <li><span>هتعرف منين إن الاستراتيجية محتاجة تتغير؟ وهتراجع كل قد إيه؟</span></li>
+ </ol>
+ <h3>مثال مكتمل</h3>
+ <p><b>الرؤية:</b> إيراد يتضاعف في 3 سنين، والفريق يزيد 40% بس.</p>
+ <div class="tw"><table><thead><tr><th>الربع</th><th>الهدف</th><th>المقياس</th><th>النجاح</th></tr></thead><tbody>
+  <tr><td><b>الحالي</b></td><td>مصدر واحد لبيانات العملاء</td><td>% سجلات كاملة</td><td>من 55 لـ 90</td></tr>
+  <tr><td><b>التاني</b></td><td>SLA بين التسويق والبيع</td><td>% Leads اتكلمناهم في 24 ساعة</td><td>85</td></tr>
+  <tr><td><b>التالت</b></td><td>تقصير مرحلة العقد</td><td>متوسط الأيام</td><td>من 14 لـ 7</td></tr>
+  <tr><td><b>الرابع</b></td><td>Onboarding موحد</td><td>% عملاء بدأوا في أسبوع</td><td>80</td></tr>
+ </tbody></table></div>
+ <p class="ex">المثال من عندي. لاحظ الترتيب: البيانات الأول، بعدها البيع، بعدها العميل الحالي.</p>
+ <h3>اكتب بتاعتك</h3>
+ <div class="field"><label for="n1">الرؤية</label><input class="ar" type="text" id="n1" placeholder="مثلًا: نضاعف الإيراد من غير ما نضاعف الفريق"></div>
+ <div class="field"><label for="n2">هدف الربع ده</label><input class="ar" type="text" id="n2" placeholder="مثلًا: نقلل وقت الرد على الـ Lead"></div>
+ <div class="field"><label for="n3">الرقم اللي هيثبت إنه حصل</label><input class="ar" type="text" id="n3" placeholder="مثلًا: من 20 ساعة لـ 2 ساعة"></div>
+ <div class="field"><label for="n4">أول مهمة بكرة الصبح</label><input class="ar" type="text" id="n4" placeholder="مثلًا: أطلع تقرير وقت الرد لآخر 30 يوم"></div>
+ <div class="sum" id="nN" aria-live="polite"></div>
+ <p class="ex">اللي بتكتبه مش بيتحفظ. انقله عندك قبل ما تقفل الصفحة.</p>
+</div></section>
+
+<section class="band" id="course"><div class="in read">
+ <h2>الكورس كله في 9 سطور</h2>
+ <p>علّم على اللي تقدر تشرحه لحد في دقيقة:</p>
+ <div id="cr"></div>
+ <div class="sum" id="crN" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="recap"><div class="in read">
+ <h2>الخلاصة في ١٠ نقط</h2>
+ <ol class="steps">
+  <li><span>بيانات، ثم توصيل، ثم توحيد. وكرّر.</span></li>
+  <li><span>النتيجة وحشة؟ ارجع بالعكس لحد الفجوة.</span></li>
+  <li><span>اسأل فريقك، غالبًا عارفين.</span></li>
+  <li><span>الفرص متساوية؟ ابدأ باللي ليها رقم.</span></li>
+  <li><span>عملية البيع دايمًا في دايرة اهتمامك.</span></li>
+  <li><span>ارسم رحلة العميل كل 12 شهر على الأقل.</span></li>
+  <li><span>العائد من سنة لـ 3 سنين، فقول ده بدري.</span></li>
+  <li><span>كسّر الرؤية لأهداف سنة، ثم ربع سنة، ثم يوم.</span></li>
+  <li><span>3 أولويات في اليوم، وأي طلب جديد بمقايضة.</span></li>
+  <li><span>الـ Stop-doing list أقوى من الـ To-do list.</span></li>
+ </ol>
+</div></section>
+
+<section class="band" id="quiz"><div class="in read">
+ <h2>اختبر نفسك</h2>
+ <p>10 أسئلة من تأليفي على الدرس (مش أسئلة الامتحان الرسمي). <span id="score">0 / 10</span></p>
+ <div id="qs"></div>
+</div></section>
+
+<section class="band ext" id="outside"><div class="in read">
+ <div class="kicker" style="color:var(--hot)">بحث خارجي</div>
+ <h2>برّه الكورس: معلومات وأمثلة إضافية</h2>
+ <p>الجزء ده من بحث خارجي مش من HubSpot Academy. قريت ملخصات نتايج البحث مش الصفحات كاملة، فافتح المصدر قبل ما تستشهد بيه.</p>
+
+ <h3>١. RICE: طريقة تختار بيها لما كله مهم</h3>
+ <p>الكورس بيقول ابدأ باللي يتقاس، بس مش بيدي معادلة. طريقة مشهورة طلعت من شركة Intercom، وبتتنسب لـ <b>Sean McBride</b>:</p>
+ <div class="formula">RICE = Reach × Impact × Confidence ÷ Effort</div>
+ <ul>
+  <li><b>Reach:</b> كام عميل هيتأثر في الفترة؟</li>
+  <li><b>Impact:</b> الأثر على كل واحد (من 0.25 قليل لـ 3 ضخم).</li>
+  <li><b>Confidence:</b> واثق قد إيه في تقديرك؟</li>
+  <li><b>Effort:</b> شغل كام شخص في الشهر؟</li>
+ </ul>
+ <div class="tw"><table id="rc"><thead><tr><th>المشروع</th><th>Reach</th><th>Impact</th><th>Confidence %</th><th>Effort</th><th>RICE</th></tr></thead><tbody></tbody></table></div>
+ <div class="sum" id="rcN" aria-live="polite"></div>
+ <p class="ex">المشاريع والأرقام من عندي. النتيجة بتنظّم النقاش، مش بتاخد القرار مكانك.</p>
+
+ <h3>٢. Goodhart's Law: الرقم اللي بيبوّظ نفسه</h3>
+ <p>أول ما المقياس يبقى <b>هدف</b>، الناس بتبدأ تلعب عليه وقيمته بتقل. فاكر قصة الـ eBooks في الدرس التالت؟ نفس الحكاية. والعلاج: <b>كل رقم كمية قصاده رقم جودة</b>.</p>
+ <div class="tw"><table><thead><tr><th>لو قست بس</th><th>ممكن يحصل</th><th>حط قصاده</th></tr></thead><tbody>
+  <tr><td>عدد المكالمات</td><td>مكالمات 20 ثانية</td><td>اجتماعات اتعملت فعلًا</td></tr>
+  <tr><td>سرعة الرد</td><td>رد سريع مش مفيد</td><td>مشاكل اتحلت من أول رد</td></tr>
+  <tr><td>عدد الصفقات</td><td>عملاء مش مناسبين</td><td>نسبة اللي كملوا 6 شهور</td></tr>
+ </tbody></table></div>
+ <p class="ex">الأمثلة في الجدول من عندي.</p>
+
+ <h3>٣. Leading و Lagging</h3>
+ <div class="cols">
+  <div><h4>Lagging</h4><p>النتيجة نفسها، زي الإيراد والـ Churn. مهمة بس بتتحرك ببطء.</p></div>
+  <div><h4>Leading</h4><p>إشارة بدري، زي وقت الرد. تقدر تأثر فيها الأسبوع ده.</p></div>
+ </div>
+ <p>لو هدف الربع كله Lagging، مش هتعرف إنك متأخر غير في آخره. خد واحد من كل نوع.</p>
+
+ <h3>٤. إيقاع المراجعة</h3>
+ <p>الـ Workbook بيسألك "هتراجع كل قد إيه؟". أغلب المصادر بتقسمها طبقات:</p>
+ <div class="tw"><table><thead><tr><th>كل</th><th>تبص على</th><th>القرار</th></tr></thead><tbody>
+  <tr><td><b>أسبوع</b></td><td>مشاكل التنفيذ، و SLA اتكسر</td><td>نصلّح إيه دلوقتي؟</td></tr>
+  <tr><td><b>شهر</b></td><td>الـ Funnel، والتسليمات، وجودة البيانات</td><td>فيه نمط بيتكرر؟</td></tr>
+  <tr><td><b>ربع</b></td><td>دقة التوقعات، والأهداف، والأنظمة</td><td>نكمل ولا نغيّر؟</td></tr>
+  <tr><td><b>سنة</b></td><td>الأهداف والميزانية ورحلة العميل</td><td>رايحين فين؟</td></tr>
+ </tbody></table></div>
+ <p>واختبار حلو لأي اجتماع مراجعة: لو خلص <b>من غير تغيير</b> في عملية أو معيار أو تدريب أو بيانات، يبقى كان تقرير مش مراجعة.</p>
+ <p class="ex">أغلب المصادر دي مدونات شركات، والتقسيمة نقطة بداية مش معيار.</p>
+
+ <h3>٥. مثال: ربع سنة في وكالة Cold email</h3>
+ <div class="tw"><table><thead><tr><th>المستوى</th><th>المكتوب</th></tr></thead><tbody>
+  <tr><td><b>رؤية 3 سنين</b></td><td>30 عميل بفريق من 9 بدل 15</td></tr>
+  <tr><td><b>السنة</b></td><td>متوسط بقاء العميل من 5 لـ 9 شهور</td></tr>
+  <tr><td><b>الربع</b></td><td>أول رد إيجابي للعميل الجديد خلال 30 يوم</td></tr>
+  <tr><td><b>Leading</b></td><td>أيام من التوقيع لأول إرسال</td></tr>
+  <tr><td><b>رقم الجودة</b></td><td>نسبة الردود الإيجابية، مش كل الردود</td></tr>
+  <tr><td><b>النهارده</b></td><td>نحدد أبطأ خطوة في آخر 5 عملاء</td></tr>
+  <tr><td><b>Stop doing</b></td><td>تقرير يومي للعميل محدش بيفتحه</td></tr>
+ </tbody></table></div>
+ <p class="ex">مثال افتراضي من عندي.</p>
+ <p class="src"><b>المصادر:</b>
+  <a href="https://www.productplan.com/glossary/rice-scoring-model">ProductPlan: RICE</a> ·
+  <a href="https://whatfix.com/blog/rice-scoring-model/">Whatfix: RICE</a> ·
+  <a href="https://resources.rework.com/libraries/laws-and-effects/goodharts-law">Rework: Goodhart's law</a> ·
+  <a href="https://blog.logrocket.com/product-management/goodharts-law-product-metrics/">LogRocket: Goodhart's law</a> ·
+  <a href="https://medium.com/@saragomessantos/leading-vs-lagging-indicators-in-okrs-98724960dc8d">Leading vs lagging in OKRs</a> ·
+  <a href="https://resources.rework.com/libraries/revenue-operations/revenue-cadence">Rework: Revenue cadence</a> ·
+  <a href="https://www.pedowitzgroup.com/whats-the-best-cadence-for-business-reviews?hsLang=en">Pedowitz: Review cadence</a>
+ </p>
+</div></section>
+
+<section class="band" id="glossary"><div class="in read">
+ <h2>المصطلحات</h2>
+ <dl>
+  <dt>Iterate</dt><dd>تجرب، وتقيس، وتحسّن، وتعيد.</dd>
+  <dt>Gap</dt><dd>المكان اللي الأداء بيقع فيه في الرحلة.</dd>
+  <dt>Focus group</dt><dd>جلسة مع عملاء تفهم منهم السبب.</dd>
+  <dt>Journey mapping</dt><dd>رسم خطوات العميل ومشاعره في كل مرحلة.</dd>
+  <dt>Quarterly rocks</dt><dd>أهم أهداف كبيرة قليلة للربع.</dd>
+  <dt>Trade-off</dt><dd>حاجة تدخل قصاد حاجة تخرج.</dd>
+  <dt>Stop-doing list</dt><dd>قايمة شغل هتبطله.</dd>
+  <dt>MVP</dt><dd>أبسط نسخة تنفع تتجرب.</dd>
+  <dt>Leading indicator</dt><dd>رقم بيتحرك بدري ويتوقع النتيجة.</dd>
+  <dt>Lagging indicator</dt><dd>النتيجة نفسها بعد ما حصلت.</dd>
+  <dt>RICE</dt><dd>معادلة لترتيب المشاريع.</dd>
+ </dl>
+</div></section>
+</main>
+<section class="band" aria-label="التنقل بين الدروس"><div class="pager"><a class="p" href="lesson-8.html"><small>السابق: الدرس 8</small><b>توظيف الفريق</b></a><a class="n" href="summary.html"><small>خلصت الدروس</small><b>راجع الملخص الكامل</b></a></div></section>
+<footer class="band stage"><div class="in"><a class="brand" href="./"><img src="assets/avatar.jpg" alt="" width="38" height="38"><span>growithkhalaf</span></a>
+<p>شرح عربي مستقل من <a href="https://instagram.com/growithkhalaf">Grow With Khalaf</a> لكورس <bdi dir="ltr">Revenue Operations Certification</bdi>. مش تابع لـ HubSpot ولا معتمد منها، والأسئلة من تأليفنا مش من الامتحان الرسمي. HubSpot علامة تجارية لصاحبتها.</p>
+<p>الكورس الأصلي والشهادة: <a href="https://academy.hubspot.com/courses/revenue-operations">HubSpot Academy</a></p></div></footer>
+
+
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],v=id=>parseFloat($(id).value);
+const usd=n=>isFinite(n)?(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US'):'—';
+const on=(ids,f)=>{ids.forEach(i=>$(i).oninput=f);f();};
+function game(box,score,labels,items){let s=0;items.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${labels.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])s++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$(score).textContent=s+' / '+items.length;});$(box).appendChild(d);});}
+const num=(l,x)=>`<input type="number" min="0" aria-label="${l}" value="${x}">`;
+
+const GP=[['Lead لـ MQL',40,45],['MQL لـ SQL',30,33],['SQL لعرض سعر',50,55],['عرض سعر لعميل',15,25]];
+$('gp').querySelector('tbody').innerHTML=GP.map(r=>`<tr><td>${r[0]}</td><td>${num(r[0]+' دلوقتي',r[1])}</td><td>${num(r[0]+' الهدف',r[2])}</td><td><b></b></td></tr>`).join('');
+function gp(){let m=[0,-1];all('#gp tbody tr').forEach((r,i)=>{const[a,b]=[...r.querySelectorAll('input')].map(x=>parseFloat(x.value)),g=b/a-1;r.querySelector('b').textContent=!isFinite(g)?'—':g<=0?'وصلت':'\u2066+'+Math.round(g*100)+'%\u2069';if(isFinite(g)&&g>m[0])m=[g,i];});$('gpN').textContent=m[1]<0?'كل الخطوات عند الهدف. ارفع الهدف، أو دوّر على فرصة جديدة.':`أكبر فجوة: ${GP[m[1]][0]}. ابدأ منها، واسأل الفريق اللي شغال فيها.`;}
+$('gp').oninput=gp;gp();
+
+game('mGame','mScore',['يتقاس','كلام عام'],[
+['نحسّن تجربة العميل',1,'هدف حلو، بس إزاي هتعرف إنه حصل؟'],
+['نقلل خطوات فورم التواصل من 9 حقول لـ 4',0,'رقم قبل ورقم بعد.'],
+['متوسط وقوف الصفقة عند القانوني ينزل من 12 يوم لـ 6',0,'احتكاك ليه رقم، زي مثال الكورس.'],
+['التسويق والمبيعات يبقوا متفاهمين أكتر',1,'خليه مثلًا: نسبة الـ Leads المرفوضة تقل للنص.']]);
+
+on(['p1','p2','p3'],()=>{const c=v('p1'),w=Math.max(0,v('p2')),g=v('p3'),n=g-c,t=g*(18-Math.min(18,w))-c*18;if(!isFinite(c+w+g)){['r1','r2','r3'].forEach(i=>$(i).textContent='—');$('r4').textContent='دخّل أرقام صحيحة.';return;}
+$('r3').textContent=usd(t);if(n<=0){$('r1').textContent='بيزيد';$('r2').textContent='مش بترجع';$('r4').textContent='الأثر أقل من التكلفة. راجع المشكلة اللي اخترتها.';return;}
+const m=Math.ceil(w+c*w/n);$('r1').textContent=usd(c*w);$('r2').textContent=m;$('r4').textContent=m<=18?`لحد الشهر ${m} هتبان كأنك بتخسر. قول ده للإدارة قبل ما تبدأ.`:'العائد بعد أكتر من 18 شهر. قسّم المشروع، ودوّر على مكسب أسرع في الأول.';});
+
+on(['d1','d2','d3','d4','d5'],()=>{const k=+$('d5').value,n=$('d4').value.trim()||'الطلب الجديد';$('dN').textContent=k?`الرد: "تمام، هعمل (${n}) النهارده، وهيخرج مكانه (${$('d'+k).value.trim()||'أولوية '+k}) لبكرة. موافق؟"`:`الرد: "عندي 3 حاجات متفق عليها النهارده. (${n}) أول حاجة بكرة، إلا لو شايفه أهم من واحدة منهم."`;});
+
+const ST=[['تقرير أسبوعي محدش بيفتحه',3,1],['نقل بيانات يدوي بين أداتين',4,1],['اجتماع متابعة من غير قرارات',2,0],['الرد على نفس السؤال كل مرة',2,0],['مراجعة الـ Pipeline مع المبيعات',2,0]];
+$('st').querySelector('tbody').innerHTML=ST.map(r=>`<tr><td><input type="checkbox" aria-label="أوقف: ${r[0]}"${r[2]?' checked':''}></td><td>${r[0]}</td><td>${num('ساعات: '+r[0],r[1])}</td></tr>`).join('');
+function st(){let h=0,p=0;all('#st tbody tr').forEach((r,i)=>{const[c,n]=r.querySelectorAll('input');if(c.checked){h+=parseFloat(n.value)||0;if(i===4)p=1;}});$('stH').textContent=h*50;$('stN').textContent=p?'فكّر تاني في مراجعة الـ Pipeline: عملية البيع من الأولويات اللي الكورس بيقول متسيبهاش.':h?`${h} ساعات في الأسبوع. احجزهم في الكالندر لهدف الربع، وإلا هيتملوا بطلبات جديدة.`:'اختار حاجة واحدة على الأقل. القايمة الفاضية معناها إن كل حاجة مهمة، وده مستحيل.';}
+$('st').oninput=st;st();
+
+on(['n1','n2','n3','n4'],()=>{const x=['n1','n2','n3','n4'].map(i=>$(i).value.trim());$('nN').textContent=!x[0]&&!x[1]?'اكتب الرؤية وهدف الربع، وهرتبهملك في جملة.':x[1]&&!x[2]?'الهدف من غير رقم مش هتعرف إنه حصل. كمّل الخانة التالتة.':x.every(Boolean)?`عشان (${x[0]})، الربع ده هنشتغل على (${x[1]})، وهنعرف إنه نجح لما (${x[2]}). وبكرة الصبح: ${x[3]}.`:'كمّل الباقي عشان توصل من الرؤية لبكرة الصبح.';});
+
+['RevOps: ناس وعمليات وأنظمة وبيانات بتتحكم في الإيراد','Flywheel: زوّد القوة وقلل الاحتكاك','SLA: التسويق والمبيعات متفقين على أرقام','Sales process: خطوات تمشي مع رحلة المشتري','الأنظمة: العملية، ثم البيانات، ثم الأدوات','الإدارة: اتكلم بلغة الفلوس','الهيكل: رتب الفرق حوالين العميل','التوظيف: حدد المسؤولية، ثم نوع المرشح','التقييم: قيس، وحسّن، وكرّر'].forEach((t,i)=>{const l=document.createElement('label');l.className='ck';l.innerHTML=`<input type="checkbox"> <span>${i+1}. ${t}</span>`;$('cr').appendChild(l);});
+function cr(){const m=all('#cr input').map((x,i)=>x.checked?0:i+1).filter(Boolean);$('crN').textContent=m.length===9?'علّم على اللي فاهمه، وهقولك تراجع إيه.':m.length?'راجع الدروس: '+m.join('، ')+'.':'جاهز. راجع الأسئلة مرة أخيرة، وروح امتحن.';}
+$('cr').onchange=cr;cr();
+
+const RC=[['رد تلقائي على الفورم',400,1,80,0.5],['توحيد نموذج التسليم',60,2,80,1],['تغيير الـ CRM',500,2,50,6]];
+$('rc').querySelector('tbody').innerHTML=RC.map(r=>`<tr><td>${r[0]}</td>${['Reach','Impact','Confidence','Effort'].map((l,i)=>`<td>${num(l+': '+r[0],r[i+1])}</td>`).join('')}<td><b></b></td></tr>`).join('');
+function rc(){let m=[-1,0];all('#rc tbody tr').forEach((r,i)=>{const[a,b,c,e]=[...r.querySelectorAll('input')].map(x=>parseFloat(x.value)),s=a*b*c/100/e;r.querySelector('b').textContent=isFinite(s)?Math.round(s):'—';if(isFinite(s)&&s>m[0])m=[s,i];});$('rcN').textContent=m[0]<0?'دخّل أرقام صحيحة.':`الأعلى: ${RC[m[1]][0]}. اسأل: فيه سبب قوي نبدأ بغيره؟`;}
+$('rc').oninput=rc;rc();
+
+const Q=[
+['العناصر التلاتة لأي استراتيجية RevOps:',['تسويق، بيع، خدمة','بيانات تكشف الفرص، توصيل للإدارة وخطة، توحيد الفرق','توظيف، أدوات، ميزانية','جذب، تفاعل، إسعاد'],1,'وبيتكرروا طول الوقت.'],
+['هدف ماتحققش. أول تصرف:',['تغيّر الفريق','ترجع بالعكس وتلاقي الفجوة','ترفع الميزانية','تلغي الهدف'],1,'واسأل العملاء والموظفين.'],
+['عندك فرص كتير متساوية. تبدأ بـ:',['الأسهل في الشرح','المشكلة اللي تقدر تقيسها','اللي المدير بيحبها','الأغلى'],1,'الرقم بيدي هدف واضح وتقدم بيتشاف.'],
+['إيه اللي لازم يفضل في تركيزك مهما كانت الفرص؟',['الـ Sales process','السوشيال ميديا','عدد الأدوات','الهيكل'],0,'لأنها قلب الإيراد.'],
+['رسم رحلة العميل يتعاد:',['مرة واحدة','كل 5 سنين','كل 12 شهر على الأقل','لما عميل يشتكي'],2,'العملاء والمنتج بيتغيروا.'],
+['حسب Doug Davidoff، عائد الـ RevOps بيظهر في:',['أسبوع','شهر','سنة لـ 3 سنين','10 سنين'],2,'فقول ده للإدارة من البداية.'],
+['الـ Quarterly rocks هي:',['تقارير يومية','أهداف ربع سنوية بتخدم هدف السنة','اجتماعات المبيعات','مشاكل العملاء'],1,'وفوقها أهداف سنة و 3 سنين.'],
+['فريق Chloe بيحدد كل يوم:',['10 مهام','3 أولويات','مهمة واحدة','مفيش تحديد'],1,'وبيبلّغوا بيها الـ CEO والفرق.'],
+['طلب مستعجل دخل على يومك. تعمل إيه؟',['تعمله فوق الباقي','تتجاهله','تعمل مقايضة: يدخل مكان إيه؟','تشتغل بالليل'],2,'الـ Trade-off بيظبط التوقعات.'],
+['ميزة الـ Stop-doing list:',['أطول من الـ To-do','أقصر وأقوى','للمديرين بس','بتلغي الأهداف'],1,'بتفضّي وقت للشغل الأعلى قيمة.']];
+let sc=0;
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map(o=>`<button><bdi>${o}</bdi></button>`).join('')+`<div class="why">${q[3]}</div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,j)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[q[2]].classList.add('ok');if(j===q[2])sc++;else b.classList.add('no');$('score').textContent=sc+' / '+Q.length;});$('qs').appendChild(d);});
+</script>
+</body>
+</html>

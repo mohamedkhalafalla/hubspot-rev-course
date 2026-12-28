@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,"Cairo",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
 .read{max-width:780px}
@@ -369,7 +369,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
  <div class="cols">
   <div><h4>Digital</h4><p>Web-based، مش PDF.</p></div>
   <div><h4>On demand</h4><p>البياع يفتحه في اللحظة اللي محتاجه.</p></div>
-  <div><h4>Cairoactive + فيديو</h4><p>مش نص ساكت.</p></div>
+  <div><h4>Interactive + فيديو</h4><p>مش نص ساكت.</p></div>
   <div><h4>Evergreen</h4><p>بيتحدّث باستمرار، لأن الـ Playbook دايمًا بيتغير.</p></div>
  </div>
 </div></section>
@@ -484,7 +484,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue)}
  <div class="tw"><table>
   <thead><tr><th>المرحلة (Buyer-centric)</th><th>فعل البياع</th><th>Exit criteria (فعل المشتري، يتسجل في الـ CRM)</th></tr></thead>
   <tbody>
-   <tr><td>Cairoest confirmed</td><td>رد على الرد الإيجابي من الـ Cold email</td><td>المشتري حجز Discovery call من اللينك</td></tr>
+   <tr><td>Interest confirmed</td><td>رد على الرد الإيجابي من الـ Cold email</td><td>المشتري حجز Discovery call من اللينك</td></tr>
    <tr><td>Problem agreed</td><td>Discovery call (أسئلة SPIN)</td><td>المشتري أكّد بالإيميل: المشكلة، والهدف بالأرقام، ومين بيقرر</td></tr>
    <tr><td>Plan reviewed</td><td>عرض خطة الحملة والـ ICP</td><td>حضر صاحب القرار، واتحجز ميتنج العرض</td></tr>
    <tr><td>Proposal accepted</td><td>إرسال العرض</td><td>رد بالموافقة أو بتعديلات مكتوبة</td></tr>
@@ -635,7 +635,7 @@ const Q=[
  ['"العميل اتناقش مع فريقه داخليًا" مش مرحلة لأنها مش:',['Required','Factual','Inspectable','Buyer-centric'],2,'بتحصل فعلًا بس مش هتتسجل في الـ CRM.'],
  ['النسخة الـ Buyer-centric من مرحلة "Demo":',['Demo done','Product Evaluated','Follow-up','Pitch'],1,'والـ Exit criteria: حضر، حجز ميتنج تاني، رد على إيميل الملخص.'],
  ['Mark Roberge عايز نسبة العملاء اللي وصلتلهم القيمة الموعودة تبقى:',['فوق 50%','فوق 80–85%','100%','مش مهمة'],1,'لو أقل من كده مينفعش تبني بيزنس.'],
- ['الأجزاء الأربعة للـ Playbook عند Walter Pollard:',['Know · Do · Say · Show','Plan · Do · Check · Act','Attract · Engage · Delight · Repeat','Who · What · When · Where'],0,'وبيبقى Digital و On demand و Cairoactive و Evergreen.'],
+ ['الأجزاء الأربعة للـ Playbook عند Walter Pollard:',['Know · Do · Say · Show','Plan · Do · Check · Act','Attract · Engage · Delight · Repeat','Who · What · When · Where'],0,'وبيبقى Digital و On demand و Interactive و Evergreen.'],
  ['تعريف حالة Humming:',['الفريق بيجرّب حلول جديدة كل أسبوع','أكتر من 80% بيحققوا الـ Quota والجداد بيوصلوا بسرعة ومحدش بيشتكي','نص الفريق بيحقق الهدف','مفيش عملية'],1,'والتنطيط بين الحلول = Thrashing، وده ممنوع.']
 ];
 let sc=0;

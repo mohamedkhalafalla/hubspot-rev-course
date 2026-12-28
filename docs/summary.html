@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,"Cairo",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
 .read{max-width:760px}
@@ -106,9 +106,9 @@ footer{font-size:14px;color:var(--soft)}
      <path d="M0 -130 A130 130 0 0 1 112.6 65" fill="none" stroke="#ffffff" stroke-width="34" opacity=".95"/>
      <path d="M112.6 65 A130 130 0 0 1 -112.6 65" fill="none" stroke="#D2FFFF" stroke-width="34"/>
      <path d="M-112.6 65 A130 130 0 0 1 0 -130" fill="none" stroke="#16ECED" stroke-width="34"/>
-     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t1" startOffset="50%">Attract · جذب</textPath></text>
-     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t2" startOffset="50%">Engage · تفاعل</textPath></text>
-     <text font-family=Cairo font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t3" startOffset="50%">Delight · إسعاد</textPath></text>
+     <text font-family="Cairo" font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t1" startOffset="50%">Attract · جذب</textPath></text>
+     <text font-family="Cairo" font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t2" startOffset="50%">Engage · تفاعل</textPath></text>
+     <text font-family="Cairo" font-size="15" font-weight="600" fill="#00273C" text-anchor="middle"><textPath href="#t3" startOffset="50%">Delight · إسعاد</textPath></text>
      <path id="t1" d="M10 -125 A125 125 0 0 1 112 55" fill="none"/>
      <path id="t3" d="M-112 55 A125 125 0 0 1 -10 -125" fill="none"/>
      <path id="t2" d="M-100 82 A125 125 0 0 0 100 82" fill="none"/>
@@ -409,7 +409,7 @@ footer{font-size:14px;color:var(--soft)}
  <p>كلمة "هنبقى أكفأ" لوحدها كلام فاضي. لازم تربطها بفلوس اتوفرت أو اتكسبت. في Lean Six Sigma بيقولوا <b class="en">Y = f(X)</b>: الـ Y هو هدف الشركة المالي، والـ X هو المبادرة بتاعتك اللي بتأثر عليه.</p>
  <p><b>Cost of Poor Quality (COPQ)</b> بيحسب التكلفة اللي كانت هتختفي لو كل حاجة مثالية، وليه ٤ فئات:</p>
  <div class="cols">
-  <div><h4>Caironal failure · فشل داخلي</h4><p>قبل ما المنتج يوصل للعميل: مشروع اتلغى في النص، أو خشب اتشرخ واترمى، أو هدر.</p></div>
+  <div><h4>Internal failure · فشل داخلي</h4><p>قبل ما المنتج يوصل للعميل: مشروع اتلغى في النص، أو خشب اتشرخ واترمى، أو هدر.</p></div>
   <div><h4>External failure · فشل خارجي</h4><p>بعد الشرا: درس فيه غلط ولازم يتعاد، أو دولاب مقاسه غلط. وكمان بيضيّع ثقة العميل.</p></div>
   <div><h4>Appraisal · الفحص</h4><p>تكلفة إنك تمنع الفشل الداخلي يتحول لخارجي، زي فحص الجودة.</p></div>
   <div><h4>Prevention · الوقاية</h4><p>تكلفة تقليل كل اللي فات. اعرض اقتراحك على إنه وقاية هتوفر أكتر ما بتكلّف.</p></div>
@@ -481,7 +481,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" id="l8"><div class="in read">
  <span class="num">الدرس ٨</span>
- <p class="vids" dir="ltr">How to Prioritize Hiring for RevOps · Identifying RevOps Candidates · Cairoviewing RevOps Candidates</p>
+ <p class="vids" dir="ltr">How to Prioritize Hiring for RevOps · Identifying RevOps Candidates · Interviewing RevOps Candidates</p>
  <h2>توظيف أعضاء فريق الـ RevOps</h2>
  <div class="sum">٣ أنواع مرشحين. القادة للمدى الطويل، والمتخصصين للاحتياج الفوري. وظّف حد يكمّل نقط ضعفك، وخلّي الإنترفيو مقنن وبيشبه الشغل الحقيقي.</div>
  <table class="stack">
@@ -639,7 +639,7 @@ const Q=[
 ['مين يقود الـ Judicial branch؟',['رئيس التسويق','رئيس المبيعات','حد محايد زي الـ COO أو الـ CEO','أحدث بياع'],2,'لازم يكون محايد وكل اللي يهمه مصلحة الشركة كلها.'],
 ['أنهي مرحلة مش "Inspectable" في عملية البيع؟',['المشتري رد على إيميل الملخص','المشتري ناقش الصفقة مع زمايله جوه شركته','المشتري حجز ميتنج تاني','المشتري حضر الديمو'],1,'اللي بيحصل جوه شركة المشتري ملوش سجل في الـ CRM، فميدخلش في المراحل.'],
 ['ترتيب الاستثمار في البيانات الصح هو:',['الأدوات ← العملية ← الحوكمة','العملية ← حوكمة البيانات ← الأدوات','الحوكمة ← الأدوات ← العملية','الأدوات بس'],1,'الأدوات بتسرّع أي عملية موجودة، فلو العملية مش واضحة هتسرّع في الاتجاه الغلط.'],
-['Cost of Poor Quality ليه ٤ فئات. أنهي واحدة مش منهم؟',['Caironal failure','External failure','Appraisal','Marketing spend'],3,'الأربعة هما: فشل داخلي، فشل خارجي، فحص، ووقاية.'],
+['Cost of Poor Quality ليه ٤ فئات. أنهي واحدة مش منهم؟',['Internal failure','External failure','Appraisal','Marketing spend'],3,'الأربعة هما: فشل داخلي، فشل خارجي، فحص، ووقاية.'],
 ['الغلطة الشائعة في قالب الـ A3 هي:',['إنه يبقى فيه رسوم كتير','إنك تملاه بحل مقرر قبل كده بدل ما تستخدمه تطوّر الفكرة','إنك تلم توقيعات','إنك تستخدم Fishbone'],1,'الـ A3 أداة تطوّر بيها الفكرة، مش فورم توثّق بيه قرار خلاص.'],
 ['ترتيب Monroe\'s Motivated Sequence الصح:',['Need, Attention, Action, Satisfaction, Visualization','Attention, Need, Satisfaction, Visualization, Action','Attention, Satisfaction, Need, Action, Visualization','Action, Need, Attention, Visualization, Satisfaction'],1,'شد الانتباه، وبعدين المشكلة، والحل، وصورة النتيجة، وآخر حاجة اطلب حاجة محددة.'],
 ['الـ Prewiring معناه:',['تجهّز الكابلات','تقابل كل واحد من المديرين لوحده قبل الاجتماع الكبير','تبعت الـ A3 بعد الاجتماع','تعمل بروفة مع أهلك'],1,'كده يبقى عندك مؤيدين يردّوا على الاعتراضات، وممكن تاخد Executive sponsor.'],

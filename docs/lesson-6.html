@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Cairo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,"Cairo",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
 .read{max-width:780px}
@@ -247,7 +247,7 @@ textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outlin
  <div class="def" style="border:1px solid var(--line)"><b>Cost of Poor Quality</b> = التكاليف اللي كانت هتختفي لو كل أنظمتك وعملياتك ومنتجاتك <b>مثالية</b>. مستحيل يحصل، بس مفيد جدًا في ترتيب المشاكل.</div>
  <h3>الأنواع الأربعة</h3>
  <div class="cols">
-  <div><h4>Caironal failure</h4><p>خسارة <b>قبل</b> ما المنتج يوصل للعميل. مشروع اتلغى في نصه، أو خشب اتكسر.</p></div>
+  <div><h4>Internal failure</h4><p>خسارة <b>قبل</b> ما المنتج يوصل للعميل. مشروع اتلغى في نصه، أو خشب اتكسر.</p></div>
   <div><h4>External failure</h4><p>خسارة <b>بعد</b> ما العميل يشتري. دولاب اتعمل بمقاس غلط. وكمان بتخسر ثقته.</p></div>
   <div><h4>Appraisal</h4><p>تكلفة <b>الفحص</b> عشان الغلط الداخلي ميوصلش للعميل.</p></div>
   <div><h4>Prevention</h4><p>تكلفة <b>منع</b> الغلط من الأساس. وهنا بتحط مشروعك.</p></div>
@@ -449,7 +449,7 @@ textarea:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outlin
  <h3>٤. مثال: وكالة Cold email عايزة تشتري أداة تنضيف قوايم</h3>
  <p>عندها 3 موظفين، كل واحد بيضيّع ساعة في اليوم ينضّف Leads بإيده:</p>
  <div class="tw"><table><thead><tr><th>البند</th><th>الحسبة</th><th>في السنة</th></tr></thead><tbody>
-  <tr><td>تكلفة المشكلة (Caironal failure)</td><td><span class="en">3 × 1h × 260 × $10</span></td><td><span class="en">$7,800</span></td></tr>
+  <tr><td>تكلفة المشكلة (Internal failure)</td><td><span class="en">3 × 1h × 260 × $10</span></td><td><span class="en">$7,800</span></td></tr>
   <tr><td>الأداة هتشيل 70% بس</td><td><span class="en">$7,800 × 70%</span></td><td><span class="en">$5,460</span></td></tr>
   <tr><td>تكلفة الوقاية</td><td><span class="en">$1,200 + 40h × $10</span></td><td><span class="en">−$1,600</span></td></tr>
   <tr><td><b>الصافي</b></td><td></td><td><b class="en">$3,860</b></td></tr>
@@ -518,7 +518,7 @@ all('[data-t]').forEach(b=>b.onclick=()=>{press('[data-t]',b);tr(+b.dataset.t);}
 on(['iR','iC','iO','iT'],()=>{const g=v('iR')-v('iC'),o=g-v('iO'),n=o-v('iT');$('i1').textContent=usd(g);$('i2').textContent=usd(o);$('i3').textContent=usd(n);const s=v('iO')*.1;$('i4').textContent=!isFinite(n)?'دخّل أرقام صحيحة.':o>0?`لو وفّرت 10% من مصاريف التشغيل (⁦${usd(s)}⁩)، الـ Operating income يزيد ${(s/o*100).toFixed(0)}%.`:'الشركة خسرانة تشغيليًا. ابدأ كلامك من المصاريف.';});
 on(['cN','cD','cW'],()=>{const w=v('cW'),c=v('cN')+v('cD')-w;$('c1').textContent=usd(c);$('c2').textContent=!isFinite(c)?'دخّل أرقام صحيحة.':w>0?'الـ Working capital زاد، يعني فلوس اتحبست (مخزون أو فواتير لسه ماتدفعتش)، فالكاش قلّ.':w<0?'الـ Working capital قلّ، يعني فلوس اتفكّت، فالكاش زاد.':'مفيش تغيّر في الـ Working capital.';});
 
-const CT=['Caironal failure','External failure','Appraisal','Prevention'];
+const CT=['Internal failure','External failure','Appraisal','Prevention'];
 const CQ=[['حملة كاملة اتجهزت واتلغت قبل ما تتبعت',0,'الخسارة حصلت قبل ما توصل للعميل.'],['عميل ألغى لأن الـ Onboarding كان غلط، ورجّعنا فلوسه',1,'حصلت بعد البيع، وكمان خسرنا ثقته.'],['موظف بيراجع كل عرض سعر قبل ما يتبعت',2,'فحص بيمنع الغلط يوصل للعميل.'],['تدريب البياعين و Template موحد لعروض السعر',3,'بيمنع الغلط من الأساس.']];let cs=0;
 CQ.forEach(g=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${g[0]}</p><div class="tabs">${CT.map(c=>`<button>${c}</button>`).join('')}</div><div class="why"></div>`;const bs=[...d.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');bs[g[1]].classList.add('ok');if(i===g[1])cs++;else b.classList.add('no');d.querySelector('.why').textContent=g[2];$('cqScore').textContent=cs+' / '+CQ.length;});$('cqGame').appendChild(d);});
 
@@ -540,8 +540,8 @@ const Q=[
 ['المعادلة الأساسية في المحاسبة:',['Revenue = COGS + Equity','Assets = Liabilities + Equity','Equity = Assets + Liabilities','Cash = Revenue − Taxes'],1,'ولازم الطرفين يتساووا.'],
 ['إيراد 500K، و COGS بـ 200K، ومصاريف تشغيل 220K. الـ Operating income:',['300K','280K','80K','120K'],2,'500 − 200 = 300 (Gross profit)، ناقص 220 = 80.'],
 ['ليه بنضيف D&A في الـ Operating cash flow؟',['لأنها إيراد','لأنها مش فلوس خرجت فعلًا','لأنها ضريبة','لأنها قرض'],1,'نقص قيمة على الورق، فبنرجّعه.'],
-['منتج وصل للعميل بمقاس غلط واتعمل من جديد. ده:',['Caironal failure','External failure','Appraisal','Prevention'],1,'حصل بعد ما العميل اشترى.'],
-['أحسن خانة تعرض فيها تكلفة مشروعك في الـ COPQ:',['Caironal failure','External failure','Appraisal','Prevention'],3,'مصروف بيقلل المصاريف التانية.'],
+['منتج وصل للعميل بمقاس غلط واتعمل من جديد. ده:',['Internal failure','External failure','Appraisal','Prevention'],1,'حصل بعد ما العميل اشترى.'],
+['أحسن خانة تعرض فيها تكلفة مشروعك في الـ COPQ:',['Internal failure','External failure','Appraisal','Prevention'],3,'مصروف بيقلل المصاريف التانية.'],
 ['أشهر غلطة في استخدام الـ A3:',['كتر الرسوم','إنك تملاه بحل مقرره من الأول','إنك تكتبه بإيدك','كتر التوقيعات'],1,'الـ A3 لتطوير الفكرة مش توثيقها.'],
 ['في DARCI، مين الـ Accountable؟',['كل اللي بينفّذوا','اللي بيتحاسب على نجاح المشروع','اللي بناخد رأيهم','صاحب الفيتو'],1,'والفيتو للـ Decision maker.'],
 ['ترتيب Monroe الصح:',['Need, Attention, Action, Satisfaction, Visualization','Attention, Need, Satisfaction, Visualization, Action','Attention, Satisfaction, Need, Action, Visualization','Action, Need, Attention, Visualization, Satisfaction'],1,'والطلب المحدد دايمًا في الآخر.'],
